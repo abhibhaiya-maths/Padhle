@@ -439,6 +439,271 @@
            the critical positioning/stacking/sizing here guarantees it
            actually works regardless of what the prebuilt stylesheet has.
            ============================================================ */
+        /* ============================================================
+           VOICE MODE OVERLAY
+           Plain CSS (not Tailwind utilities) for the same reason noted
+           above: this project ships a PRE-BUILT static Tailwind sheet,
+           so any brand-new utility class has no matching rule and would
+           silently do nothing.
+
+           State is driven by one class on #voice-overlay
+             (.is-idle / .is-listening / .is-thinking)
+           plus a custom property updated from JS every frame:
+             --vo-level  (0-1 live mic RMS -> orb scale, glow, halos)
+           ============================================================ */
+        /* The chat panel must establish a positioning context so the
+           absolutely-positioned overlay below fills exactly IT, not the page. */
+        #chat-window { position: relative; }
+
+        #voice-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 40;
+            display: none;
+            border-radius: inherit;
+            overflow: hidden;
+            --vo-level: 0;
+            --vo-hue-a: #f2a93b;
+            --vo-hue-b: #e0641f;
+        }
+        #voice-overlay.open { display: block; }
+
+        #voice-overlay .vo-backdrop {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 38%, rgba(35,45,60,0.92) 0%, rgba(7,11,25,0.97) 62%, #05070f 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+        }
+
+        #voice-overlay .vo-shell {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 22px 18px 20px;
+            text-align: center;
+        }
+
+        #voice-overlay .vo-head {
+            position: absolute;
+            top: 18px;
+            left: 0; right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+        }
+        #voice-overlay .vo-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: var(--vo-hue-a);
+            animation: voDotPulse 2s ease-out infinite;
+        }
+        @keyframes voDotPulse {
+            0%   { box-shadow: 0 0 0 0 rgba(242,169,59,0.5); }
+            70%  { box-shadow: 0 0 0 9px rgba(242,169,59,0); }
+            100% { box-shadow: 0 0 0 0 rgba(242,169,59,0); }
+        }
+        #voice-overlay .vo-status {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(236,240,236,0.72);
+        }
+
+        #voice-overlay .vo-orb {
+            position: relative;
+            width: 148px; height: 148px;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @media (max-width: 380px) {
+            #voice-overlay .vo-orb { width: 128px; height: 128px; }
+        }
+
+        #voice-overlay .vo-core {
+            position: relative;
+            width: 82px; height: 82px;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 34% 28%, rgba(255,255,255,0.55), rgba(255,255,255,0) 46%),
+                linear-gradient(150deg, var(--vo-hue-a), var(--vo-hue-b));
+            box-shadow: 0 0 46px rgba(242,169,59,0.42), inset 0 -12px 26px rgba(0,0,0,0.30);
+            transform: scale(calc(1 + (var(--vo-level) * 0.30)));
+            transition: transform 90ms ease-out, box-shadow 160ms ease-out, background 600ms ease;
+        }
+        #voice-overlay .vo-core-sheen {
+            position: absolute; inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, rgba(255,255,255,0.20), rgba(255,255,255,0) 28%, rgba(255,255,255,0.14) 55%, rgba(255,255,255,0) 82%);
+            opacity: 0;
+            transition: opacity 400ms ease;
+        }
+
+        #voice-overlay .vo-halo {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(242,169,59,0.24);
+            transition: transform 130ms ease-out, opacity 260ms ease, border-color 600ms ease;
+        }
+        #voice-overlay .vo-halo-1 { width: 110px; height: 110px; transform: scale(calc(1 + (var(--vo-level) * 0.26))); }
+        #voice-overlay .vo-halo-2 { width: 132px; height: 132px; opacity: 0.62; transform: scale(calc(1 + (var(--vo-level) * 0.18))); }
+        #voice-overlay .vo-halo-3 { width: 148px; height: 148px; opacity: 0.34; transform: scale(calc(1 + (var(--vo-level) * 0.12))); }
+
+        /* IDLE — slow breathing, nothing reactive */
+        #voice-overlay.is-idle .vo-core { animation: voBreathe 4.2s ease-in-out infinite; }
+        #voice-overlay.is-idle .vo-halo { animation: voBreatheHalo 4.2s ease-in-out infinite; }
+        @keyframes voBreathe {
+            0%,100% { transform: scale(1);    box-shadow: 0 0 40px rgba(242,169,59,0.34), inset 0 -12px 26px rgba(0,0,0,0.30); }
+            50%     { transform: scale(1.055); box-shadow: 0 0 62px rgba(242,169,59,0.50), inset 0 -12px 26px rgba(0,0,0,0.30); }
+        }
+        @keyframes voBreatheHalo {
+            0%,100% { transform: scale(1); }
+            50%     { transform: scale(1.045); }
+        }
+
+        /* LISTENING — volume-reactive */
+        #voice-overlay.is-listening .vo-core {
+            animation: none;
+            box-shadow:
+                0 0 calc(44px + (var(--vo-level) * 90px)) rgba(242,169,59, calc(0.40 + (var(--vo-level) * 0.42))),
+                inset 0 -12px 26px rgba(0,0,0,0.30);
+        }
+        #voice-overlay.is-listening .vo-halo { animation: none; }
+
+        /* THINKING — amber shifts to blue/purple, sheen rotates, particles orbit */
+        #voice-overlay.is-thinking {
+            --vo-hue-a: #6aa8ff;
+            --vo-hue-b: #a06bff;
+        }
+        #voice-overlay.is-thinking .vo-core {
+            animation: voThinkPulse 2.6s ease-in-out infinite;
+            box-shadow: 0 0 58px rgba(140,140,255,0.46), inset 0 -12px 26px rgba(0,0,0,0.32);
+        }
+        #voice-overlay.is-thinking .vo-core-sheen { opacity: 1; animation: voSpin 2.6s linear infinite; }
+        #voice-overlay.is-thinking .vo-halo { border-color: rgba(150,150,255,0.28); animation: voBreatheHalo 3s ease-in-out infinite; }
+        #voice-overlay.is-thinking .vo-dot { background: #9a86ff; }
+        @keyframes voSpin { to { transform: rotate(360deg); } }
+        @keyframes voThinkPulse {
+            0%,100% { transform: scale(1); }
+            50%     { transform: scale(1.04); }
+        }
+
+        #voice-overlay .vo-particles { position: absolute; inset: 0; opacity: 0; transition: opacity 400ms ease; }
+        #voice-overlay.is-thinking .vo-particles { opacity: 1; }
+        #voice-overlay .vo-particles i {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 4px; height: 4px;
+            margin: -2px 0 0 -2px;
+            border-radius: 50%;
+            background: rgba(180,170,255,0.85);
+            animation: voOrbit 3.4s linear infinite;
+        }
+        #voice-overlay .vo-particles i:nth-child(1) { animation-delay: 0s;     }
+        #voice-overlay .vo-particles i:nth-child(2) { animation-delay: -0.57s; }
+        #voice-overlay .vo-particles i:nth-child(3) { animation-delay: -1.13s; }
+        #voice-overlay .vo-particles i:nth-child(4) { animation-delay: -1.70s; }
+        #voice-overlay .vo-particles i:nth-child(5) { animation-delay: -2.27s; }
+        #voice-overlay .vo-particles i:nth-child(6) { animation-delay: -2.83s; }
+        @keyframes voOrbit {
+            from { transform: rotate(0deg)   translateX(62px) rotate(0deg);    opacity: 0; }
+            15%  { opacity: 1; }
+            85%  { opacity: 1; }
+            to   { transform: rotate(360deg) translateX(62px) rotate(-360deg); opacity: 0; }
+        }
+
+        #voice-overlay .vo-wave {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            height: 30px;
+            opacity: 0;
+            transition: opacity 300ms ease;
+        }
+        #voice-overlay.is-listening .vo-wave { opacity: 1; }
+        #voice-overlay .vo-wave i {
+            width: 3px;
+            border-radius: 2px;
+            background: linear-gradient(to top, rgba(242,169,59,0.45), rgba(242,169,59,0.95));
+            height: 5px;
+            transition: height 90ms ease-out;
+        }
+
+        #voice-overlay .vo-transcript {
+            min-height: 42px;
+            max-width: 320px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.55;
+            font-weight: 500;
+            color: rgba(236,240,236,0.95);
+            padding: 0 8px;
+        }
+        #voice-overlay .vo-transcript:empty::before {
+            content: attr(data-hint);
+            color: rgba(236,240,236,0.38);
+            font-weight: 400;
+        }
+
+        #voice-overlay .vo-actions {
+            position: absolute;
+            bottom: 18px;
+            left: 0; right: 0;
+            display: flex;
+            justify-content: center;
+        }
+        #voice-overlay .vo-close {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(255,255,255,0.06);
+            color: rgba(236,240,236,0.86);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 200ms ease, border-color 200ms ease;
+        }
+        #voice-overlay .vo-close:hover {
+            background: rgba(255,255,255,0.11);
+            border-color: rgba(255,255,255,0.24);
+        }
+
+        /* When the chat panel is maximised there's far more room, so scale the
+           orb back up rather than leaving it marooned in a large empty panel. */
+        #chat-window.maximized #voice-overlay .vo-orb { width: 200px; height: 200px; }
+        #chat-window.maximized #voice-overlay .vo-core { width: 112px; height: 112px; }
+        #chat-window.maximized #voice-overlay .vo-halo-1 { width: 148px; height: 148px; }
+        #chat-window.maximized #voice-overlay .vo-halo-2 { width: 176px; height: 176px; }
+        #chat-window.maximized #voice-overlay .vo-halo-3 { width: 200px; height: 200px; }
+        #chat-window.maximized #voice-overlay .vo-transcript { font-size: 16px; max-width: 480px; }
+        #chat-window.maximized #voice-overlay .vo-wave { height: 40px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            #voice-overlay .vo-core,
+            #voice-overlay .vo-halo,
+            #voice-overlay .vo-core-sheen,
+            #voice-overlay .vo-particles i,
+            #voice-overlay .vo-dot { animation: none !important; }
+            #voice-overlay .vo-core,
+            #voice-overlay .vo-halo { transition: none !important; }
+        }
+
         #chat-image-menu-overlay {
             position: fixed;
             inset: 0;
@@ -1642,6 +1907,51 @@ transform-origin: center center;
                     <i data-lucide="send" class="w-4 h-4"></i>
                 </button>
             </div>
+
+    <!-- ============================================================
+         VOICE MODE OVERLAY
+         A dedicated voice experience that covers the chat panel while
+         active. Placed as the LAST CHILD of #chat-window and positioned
+         absolute/inset-0, so it fills exactly the chat box and is clipped
+         to its rounded bounds — the chat's own overflow:hidden does the
+         masking. Driven by the SAME Web Audio analyser the silence
+         detector already runs, so the orb reacts to genuine microphone
+         volume rather than a decorative fake animation.
+         ============================================================ -->
+    <div id="voice-overlay" aria-hidden="true">
+        <div class="vo-backdrop"></div>
+
+        <div class="vo-shell" role="dialog" aria-modal="true" aria-label="Voice mode">
+            <div class="vo-head">
+                <span class="vo-dot" id="vo-dot"></span>
+                <span class="vo-status" id="vo-status">Tap to start talking</span>
+            </div>
+
+            <button type="button" id="vo-orb" class="vo-orb" aria-label="Start or stop listening">
+                <span class="vo-halo vo-halo-3"></span>
+                <span class="vo-halo vo-halo-2"></span>
+                <span class="vo-halo vo-halo-1"></span>
+                <span class="vo-core"><span class="vo-core-sheen"></span></span>
+                <span class="vo-particles" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+            </button>
+
+            <div class="vo-wave" id="vo-wave" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+
+            <div class="vo-transcript" id="vo-transcript" aria-live="polite"></div>
+
+            <div class="vo-actions">
+                <button type="button" id="vo-close" class="vo-close" aria-label="Close voice mode">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                    <span>Close</span>
+                </button>
+            </div>
+        </div>
+    </div>
         </div>
     </div>
 
@@ -1650,6 +1960,7 @@ transform-origin: center center;
          dedicated #chat-image-menu-overlay CSS rule above), so it can NEVER
          be clipped by the chat window's overflow:hidden container, and is
          guaranteed to render on top regardless of the static Tailwind build. -->
+
     <div id="chat-image-menu-overlay">
         <div id="chat-image-menu">
             <div class="px-4 py-3 border-b border-white/5">
@@ -4502,6 +4813,10 @@ transform-origin: center center;
                     const rms = Math.sqrt(sumSquares / buffer.length);
                     const now = performance.now();
 
+                    // Drive the Voice Mode orb + waveform from this SAME
+                    // reading — no second analyser, no duplicated audio work.
+                    setVoiceLevel(rms);
+
                     if (rms > SILENCE_VOLUME_THRESHOLD) {
                         hasDetectedSpeech = true;
                         silenceStartedAt = null;
@@ -4532,6 +4847,106 @@ transform-origin: center center;
                 }
                 analyserNode = null;
             }
+
+            // ============================================================
+            // VOICE MODE CONTROLLER
+            //
+            // A presentation layer over the EXISTING recording logic. It
+            // deliberately does not duplicate any recording, silence
+            // detection, or transcription code — it only reflects that
+            // machinery's state visually. setVoiceLevel() is called from
+            // the analyser loop that already computes RMS for silence
+            // detection, so the orb reacts to genuine microphone volume
+            // instead of a decorative fake animation, at no extra CPU cost.
+            //
+            // States: idle -> listening -> thinking -> (auto-sends, closes)
+            // ============================================================
+            const voiceOverlay    = document.getElementById('voice-overlay');
+            const voiceOrb        = document.getElementById('vo-orb');
+            const voiceStatus     = document.getElementById('vo-status');
+            const voiceTranscript = document.getElementById('vo-transcript');
+            const voiceWaveEl     = document.getElementById('vo-wave');
+            const voiceCloseBtn   = document.getElementById('vo-close');
+            const voiceWaveBars   = voiceWaveEl ? Array.from(voiceWaveEl.querySelectorAll('i')) : [];
+
+            let voiceModeActive = false;
+            let voiceSmoothLevel = 0; // eased RMS so the orb glides, not jitters
+            const VOICE_STATUS_TEXT = {
+                idle:      'Tap to start talking',
+                listening: 'Listening…',
+                thinking:  'Thinking…'
+            };
+
+            function setVoiceState(state) {
+                if (!voiceOverlay) return;
+                voiceOverlay.classList.remove('is-idle', 'is-listening', 'is-thinking');
+                voiceOverlay.classList.add('is-' + state);
+                if (voiceStatus) voiceStatus.textContent = VOICE_STATUS_TEXT[state] || '';
+                if (state !== 'listening') setVoiceLevel(0);
+            }
+
+            function setVoiceLevel(rms) {
+                if (!voiceModeActive || !voiceOverlay) return;
+                // Typical speech RMS sits around 0.03-0.25, so scale up and
+                // clamp, then ease toward the target for a smooth glide.
+                const target = Math.max(0, Math.min(1, rms * 4.2));
+                voiceSmoothLevel += (target - voiceSmoothLevel) * 0.28;
+                voiceOverlay.style.setProperty('--vo-level', voiceSmoothLevel.toFixed(3));
+
+                for (let i = 0; i < voiceWaveBars.length; i++) {
+                    // Centre bars taller than edge bars for a natural envelope.
+                    const centreBias = 1 - Math.abs((i / (voiceWaveBars.length - 1)) - 0.5) * 1.5;
+                    const jitter = 0.75 + Math.random() * 0.5;
+                    const h = 4 + (voiceSmoothLevel * 24 * Math.max(0.15, centreBias) * jitter);
+                    voiceWaveBars[i].style.height = h.toFixed(1) + 'px';
+                }
+            }
+
+            function setVoiceTranscript(text) {
+                if (voiceTranscript) voiceTranscript.textContent = text || '';
+            }
+
+            function openVoiceMode() {
+                if (!voiceOverlay) return;
+                voiceModeActive = true;
+                voiceSmoothLevel = 0;
+                voiceOverlay.classList.add('open');
+                voiceOverlay.setAttribute('aria-hidden', 'false');
+                setVoiceTranscript('');
+                if (voiceTranscript) voiceTranscript.setAttribute('data-hint', 'Apna sawaal boliye…');
+                setVoiceState('idle');
+                startRecording();
+            }
+
+            function closeVoiceMode() {
+                if (!voiceOverlay) return;
+                if (isRecording) stopRecording();
+                voiceModeActive = false;
+                voiceOverlay.classList.remove('open');
+                voiceOverlay.setAttribute('aria-hidden', 'true');
+                setVoiceLevel(0);
+            }
+
+            if (voiceOrb) {
+                voiceOrb.addEventListener('click', () => {
+                    // Tapping the orb stops early, or restarts after a stop.
+                    if (isRecording) {
+                        stopRecording();
+                    } else if (voiceModeActive) {
+                        setVoiceTranscript('');
+                        startRecording();
+                    }
+                });
+            }
+            if (voiceCloseBtn) voiceCloseBtn.addEventListener('click', closeVoiceMode);
+            if (voiceOverlay) {
+                voiceOverlay.addEventListener('click', (e) => {
+                    if (e.target === voiceOverlay || e.target.classList.contains('vo-backdrop')) closeVoiceMode();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && voiceModeActive) closeVoiceMode();
+            });
 
             async function startRecording() {
                 if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
@@ -4574,6 +4989,7 @@ transform-origin: center center;
                 isRecording = true;
                 setMicBusyState(true);
                 if (chatInput) chatInput.placeholder = "🎙️ Sun raha hoon... bolo!";
+                if (voiceModeActive) setVoiceState('listening');
                 startSilenceWatcher(mediaStream);
 
                 // Absolute safety net regardless of the silence watcher.
@@ -4654,6 +5070,7 @@ transform-origin: center center;
             async function handleRecordingStopped() {
                 setMicBusyState(true); // keep the busy visual on while transcribing
                 if (chatInput) chatInput.placeholder = "⏳ Samajh raha hoon...";
+                if (voiceModeActive) setVoiceState('thinking');
                 const usedMimeType = (mediaRecorder && mediaRecorder.mimeType) || 'audio/webm';
                 let blob = new Blob(recordedChunks, { type: usedMimeType });
                 recordedChunks = [];
@@ -4661,6 +5078,7 @@ transform-origin: center center;
                 if (blob.size === 0) {
                     setMicBusyState(false);
                     if (chatInput) chatInput.placeholder = "Ask a math query or syllabus doubt...";
+                    if (voiceModeActive) setVoiceState('idle');
                     return; // nothing recorded (e.g. instantly tapped stop) — silently ignore
                 }
 
@@ -4700,16 +5118,39 @@ transform-origin: center center;
                     removeLoader(loaderId);
 
                     if (data.transcript && data.transcript.trim()) {
-                        chatInput.value = (chatInput.value ? chatInput.value.trim() + " " : "") + data.transcript.trim();
-                        chatInput.focus();
+                        const spoken = data.transcript.trim();
+                        chatInput.value = (chatInput.value ? chatInput.value.trim() + " " : "") + spoken;
+
+                        if (voiceModeActive) {
+                            // Show what was heard, hold briefly so the student
+                            // can read it back, then send and hand off to the
+                            // normal chat view where the answer renders.
+                            setVoiceTranscript(spoken);
+                            setTimeout(() => {
+                                closeVoiceMode();
+                                sendMessage();
+                            }, 900);
+                        } else {
+                            chatInput.focus();
+                        }
                     } else if (data.error) {
                         // A real backend/API failure (bad audio, Whisper error,
                         // missing key, etc.) — distinct from genuine silence,
                         // so it doesn't get mistaken for "just speak clearer".
                         console.error("Transcription backend error:", data.error);
-                        appendBubble("bot", "Voice process karne me technical issue aa gaya. Thodi der baad try karo, ya text me pooch lo!" + (data.debug ? ("\n\n🔧 Debug info: " + data.debug) : ""));
+                        if (voiceModeActive) {
+                            setVoiceTranscript("Sunne me dikkat aa gayi. Orb dabake dobara try karo.");
+                            setVoiceState('idle');
+                        } else {
+                            appendBubble("bot", "Voice process karne me technical issue aa gaya. Thodi der baad try karo, ya text me pooch lo!" + (data.debug ? ("\n\n🔧 Debug info: " + data.debug) : ""));
+                        }
                     } else {
-                        appendBubble("bot", "Kuch sunayi nahi diya, thoda paas se aur clearly bolke dekho! 🎤");
+                        if (voiceModeActive) {
+                            setVoiceTranscript("Kuch sunayi nahi diya — orb dabake dobara boliye.");
+                            setVoiceState('idle');
+                        } else {
+                            appendBubble("bot", "Kuch sunayi nahi diya, thoda paas se aur clearly bolke dekho! 🎤");
+                        }
                     }
                 } catch (error) {
                     console.error("Transcription error:", error);
@@ -4722,10 +5163,13 @@ transform-origin: center center;
             }
 
             chatMicBtn.addEventListener('click', () => {
-                if (isRecording) {
-                    stopRecording();
+                // The mic button is now the entry point into the dedicated
+                // Voice Mode experience rather than an inline record toggle —
+                // openVoiceMode() starts the recording itself.
+                if (voiceModeActive) {
+                    closeVoiceMode();
                 } else {
-                    startRecording();
+                    openVoiceMode();
                 }
             });
 
@@ -4905,21 +5349,38 @@ transform-origin: center center;
                     return result;
                 }).join('\n');
             }
+            // v8.7 CORRECTED: a dot separator inside \text{...} is invalid in
+            // BOTH forms — "\text{T\cdot m/A}" (math command in text mode) AND
+            // "\text{T·m/A}" (KaTeX maps the Unicode · back to \cdotp, which is
+            // also math-mode-only). Verified against real KaTeX 0.16.8: both
+            // throw "Undefined control sequence: \cdotp". The previous version
+            // converted the first form into the second, which fixed nothing.
+            // The real repair is to break OUT of text mode for the dot itself:
+            // "\text{T·m/A}" -> "\text{T}\cdot \text{m/A}".
             function fixCdotInsideText(text) {
                 if (!text) return text;
                 return text.replace(/\\text\{([^{}]*)\}/g, (match, inner) => {
-                    const fixed = inner.replace(/\\cdotp|\\cdot/g, '·');
-                    return '\\text{' + fixed + '}';
+                    if (!/·|\\cdotp|\\cdot/.test(inner)) return match;
+                    const parts = inner
+                        .split(/\s*(?:·|\\cdotp|\\cdot)\s*/)
+                        .map(p => p.trim())
+                        .filter(Boolean);
+                    if (parts.length < 2) return match;
+                    return parts.map(p => '\\text{' + p + '}').join('\\cdot ');
                 });
             }
             function deglueMathOperators(text) {
                 if (!text) return text;
                 const CDOTS = "\uE000", CDOTP = "\uE001";
+                // v8.7: lookaheads now include 0-9, not just letters — the model
+                // writes numeric products like "2\cdot3" (seen in production
+                // inside \frac{}{}), which fails the same way "\cdotm/A" did.
+                // Digits were simply an oversight in the original pattern.
                 return text
                     .replace(/\\cdots/g, CDOTS)                                   // shield ⋯
                     .replace(/\\cdotp/g, CDOTP)                                   // shield \cdotp fully so \cdot can't corrupt it
-                    .replace(/\\(cdot|times)(?=[a-zA-Z])/g, "\\$1 ")             // de-glue \cdot / \times
-                    .replace(new RegExp(CDOTP + "(?=[a-zA-Z])", "g"), "\\cdotp ")// de-glue \cdotp
+                    .replace(/\\(cdot|times)(?=[a-zA-Z0-9])/g, "\\$1 ")           // de-glue \cdot / \times
+                    .replace(new RegExp(CDOTP + "(?=[a-zA-Z0-9])", "g"), "\\cdotp ")// de-glue \cdotp
                     .replace(new RegExp(CDOTP, "g"), "\\cdotp")                   // restore \cdotp
                     .replace(new RegExp(CDOTS, "g"), "\\cdots");                  // restore ⋯
             }
@@ -4962,6 +5423,20 @@ transform-origin: center center;
                 };
                 return text.split('\n').map(line => {
                     if (!line.includes('$')) return line;
+
+                    // v8.7: leave a well-formed single-line $$...$$ DISPLAY block
+                    // alone. Without this, the $...$ matcher below sees the
+                    // opening and closing "$$" as two EMPTY fragments with
+                    // math-looking text between them, trips GAP_LOOKS_LIKE_MATH,
+                    // strips every $, and rewraps as inline $...$ — silently
+                    // demoting centred display math to inline. The content still
+                    // rendered, which is why this went unnoticed for so long.
+                    const trimmedLine = line.trim();
+                    if (trimmedLine.startsWith('$$') && trimmedLine.endsWith('$$') && trimmedLine.length > 4) {
+                        const innerDisplay = trimmedLine.slice(2, -2);
+                        if (!innerDisplay.includes('$')) return line;
+                    }
+
                     const frags = [...line.matchAll(/\$([^\$\n]*)\$/g)];
                     if (!frags.length) return line;
                     let triggered;
