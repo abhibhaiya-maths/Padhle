@@ -1,215 +1,185 @@
 /* =====================================================================
-   PADHLE INDIA — v2 THEME LAYER ("Graph-paper Glass")
-   Loaded AFTER the original styles. It only restyles: every section,
-   id, form and script of the original page is untouched.
+   PADHLE INDIA — v2 design layer
+   Loaded after the original styles. Every id, form and script of the
+   original page keeps working; the contact "gear machine" is untouched.
    ===================================================================== */
 :root{
-  --v2-glass: rgba(16,34,27,.58);
-  --v2-glass-strong: rgba(14,31,24,.82);
-  --v2-edge: rgba(236,240,236,.18);
-  --v2-edge-hi: rgba(236,240,236,.30);
+  --v2-surface: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  --v2-edge: rgba(236,240,236,.14);
+  --v2-edge-hi: rgba(236,240,236,.26);
+  --v2-amber: #F2A93B;
   --v2-amber-edge: rgba(242,169,59,.55);
-  --v2-shadow: 0 24px 60px -28px rgba(0,0,0,.75);
-  --v2-inner: inset 0 1px 0 rgba(255,255,255,.08);
+  --v2-inner: inset 0 1px 0 rgba(255,255,255,.07);
+  --v2-shadow: 0 30px 60px -40px rgba(0,0,0,.95);
 }
 
-/* ---------- page-level: no sideways scroll anywhere ---------- */
+/* ---------- page ---------- */
 html, body { overflow-x: clip; }
-body{
-  background-image:
-    linear-gradient(rgba(236,240,236,.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(236,240,236,.032) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
 img, svg, video { max-width: 100%; }
+section p { text-wrap: pretty; }
+section h2, section h3 { text-wrap: balance; }
+
+@media (min-width:1024px){
+  #about, #results, #voices, #programs, #ncert-library, #featured-classes, #ecosystem, #resources{
+    padding-top: 104px !important; padding-bottom: 104px !important;
+  }
+}
 
 /* ---------- NAV: floating glass pill with icons ---------- */
 .v2-nav{
   top: 12px; left: 50%; transform: translateX(-50%);
   width: calc(100% - 24px); max-width: 1280px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 8px 8px 8px 16px;
-  border-radius: 999px;
-  background: rgba(8,22,17,.62);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  padding: 8px 8px 8px 18px; border-radius: 999px;
+  background: rgba(8,22,17,.6);
+  backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid var(--v2-edge);
-  box-shadow: var(--v2-inner), 0 18px 50px -24px rgba(0,0,0,.8);
-  transition: background .3s ease, border-color .3s ease, top .3s ease;
+  box-shadow: var(--v2-inner), 0 18px 50px -24px rgba(0,0,0,.85);
+  transition: background .3s ease, border-color .3s ease;
 }
-.v2-nav.is-scrolled{ background: rgba(6,18,13,.86); border-color: var(--v2-edge-hi); }
+.v2-nav.is-scrolled{ background: rgba(6,18,13,.88); border-color: var(--v2-edge-hi); }
 .v2-logo img{ height: 38px; width: auto; display: block; }
 @media (min-width:768px){ .v2-logo img{ height: 44px; } }
 .v2-links{ position: relative; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.03); border: 1px solid rgba(236,240,236,.08); }
-.v2-navlink{
-  position: relative; z-index: 1;
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 9px 14px; border-radius: 999px;
-  font: 600 13.5px/1 'Inter', sans-serif; color: #C3D0C8;
-  transition: color .2s ease;
-  white-space: nowrap;
-}
+.v2-navlink{ position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 999px; font: 600 13.5px/1 'Inter', sans-serif; color: #C3D0C8; white-space: nowrap; transition: color .2s ease; }
 .v2-navlink svg{ opacity: .8; }
 .v2-navlink:hover{ color: #fff; }
-.v2-navlink.is-active{ color: var(--signal); }
+.v2-navlink.is-active{ color: var(--v2-amber); }
 .v2-navlink.is-active svg{ opacity: 1; }
-.v2-indicator{
-  position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0;
-  border-radius: 999px;
-  background: rgba(242,169,59,.14);
-  box-shadow: inset 0 0 0 1px rgba(242,169,59,.45), 0 0 18px -4px rgba(242,169,59,.45);
-  transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), opacity .2s;
-  opacity: 0;
-}
-.v2-cta{
-  align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px;
-  background: var(--signal); color: #1A1206; font: 700 14px 'Inter', sans-serif;
-  box-shadow: 0 0 0 4px rgba(242,169,59,.16), 0 10px 30px -10px rgba(242,169,59,.6);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-.v2-cta:hover{ transform: translateY(-1px); box-shadow: 0 0 0 5px rgba(242,169,59,.22), 0 14px 34px -10px rgba(242,169,59,.7); }
-.v2-cta{ display: none; }
+.v2-indicator{ position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; background: rgba(242,169,59,.14); box-shadow: inset 0 0 0 1px rgba(242,169,59,.45), 0 0 18px -4px rgba(242,169,59,.45); transition: transform .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), opacity .2s; opacity: 0; }
+.v2-cta{ display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--v2-amber); color: #1A1206; font: 700 14px 'Inter', sans-serif; box-shadow: 0 10px 30px -10px rgba(242,169,59,.7); transition: transform .2s ease; }
+.v2-cta:hover{ transform: translateY(-1px); }
 @media (min-width:768px){ .v2-cta{ display: inline-flex; } }
+.v2-menu-btn{ width: 44px; height: 44px; border-radius: 999px; color: #fff; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--v2-edge); background: rgba(255,255,255,.05); }
 @media (min-width:1280px){ .v2-menu-btn{ display: none !important; } }
-.v2-menu-btn{
-  width: 44px; height: 44px; border-radius: 999px; color: #fff;
-  display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--v2-edge); background: rgba(255,255,255,.05);
-}
 
 /* ---------- HERO ---------- */
-.v2-hero-title{
-  padding: .3em .45em; margin-inline: -.1em;
-  font-size: clamp(1.85rem, 7.4vw, 2.6rem) !important;
-  text-wrap: balance;
-  border-radius: 28px;
-  background: var(--v2-glass);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--v2-edge);
-  box-shadow: var(--v2-inner), var(--v2-shadow);
+.v2-hero::before{
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(rgba(236,240,236,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(236,240,236,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
 }
-.v2-hero-lead{
-  max-width: 34em; text-wrap: pretty;
-  color: #B6C5BC !important;
+.v2-hero-title{ font-size: clamp(1.6rem, 7.3vw, 3rem) !important; line-height: 1.02 !important; letter-spacing: -0.035em !important; text-wrap: balance; }
+@media (min-width:1024px){ .v2-hero-title{ font-size: clamp(3.2rem, 4.2vw, 3.8rem) !important; } }
+.v2-hero-title .text-signal{ background: linear-gradient(92deg, #FFD08A 0%, #F2A93B 45%, #E58A1F 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.v2-hero-lead{ max-width: 36em; color: #B6C5BC !important; }
+@media (min-width:1024px){ .v2-hero-lead{ text-align: justify !important; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; } }
+.v2-curve{ position: absolute; inset: 0; width: 100%; height: 100%; color: var(--v2-amber); opacity: .14; pointer-events: none; z-index: 0; }
+.v2-hero .hero-content .card{ background: rgba(12,28,22,.72) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: rgba(242,169,59,.4) !important; border-radius: 22px !important; box-shadow: var(--v2-inner), 0 30px 60px -30px rgba(0,0,0,.9); }
+.v2-photo::before{
+  content: ""; position: absolute; left: 50%; top: 52%; width: min(520px, 110%); aspect-ratio: 1; transform: translate(-50%,-50%);
+  border-radius: 50%; border: 1px solid rgba(242,169,59,.18);
+  box-shadow: 0 0 0 40px rgba(242,169,59,.03), 0 0 0 41px rgba(242,169,59,.10), 0 0 120px 10px rgba(36,201,130,.18);
+  pointer-events: none;
 }
-@media (min-width:768px){
-  .v2-hero-title{ font-size: clamp(2.6rem, 3.6vw, 3.3rem) !important; }
-  /* even right edge on wider screens (fixes the ragged paragraph) */
-  .v2-hero-lead{ text-align: justify !important; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
-}
-.v2-curve{
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  color: var(--signal); opacity: .16; pointer-events: none; z-index: 0;
-}
+.v2-ledger{ background: rgba(12,28,22,.72) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 22px !important; border-color: var(--v2-edge-hi) !important; }
 
-/* ---------- SECTION HEADINGS: glass plate behind every h2 ---------- */
-section h2.f-display{
-  display: inline-block;
-  padding: .28em .55em;
-  border-radius: 22px;
-  background: var(--v2-glass);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--v2-edge);
-  box-shadow: var(--v2-inner), var(--v2-shadow);
-  text-wrap: balance;
+/* ---------- SECTION HEADER (shared by every section) ---------- */
+.v2-sh{
+  display: grid; grid-template-columns: minmax(0,1fr); gap: 18px;
+  margin: 0 0 44px; padding: 0 0 28px; border-bottom: 1px solid var(--v2-edge);
+  text-align: left;
 }
-section p{ text-wrap: pretty; }
+@media (min-width:1024px){
+  .v2-sh{ grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); align-items: end; gap: 64px; margin-bottom: 56px; }
+}
+.v2-sh-main{ display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.v2-eyebrow{ display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; font: 600 12px/1 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--v2-amber); }
+.v2-eyebrow-n{ display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 24px; padding: 0 8px; border-radius: 8px; border: 1px solid rgba(242,169,59,.45); background: rgba(242,169,59,.08); letter-spacing: .04em; }
+.v2-h2{ margin: 0; font-size: clamp(2rem, 7.2vw, 2.6rem); line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; color: #fff; }
+@media (min-width:1024px){ .v2-h2{ font-size: clamp(2.8rem, 4vw, 3.6rem); } }
+.v2-sh-p{ margin: 0; color: #A9B9B0; font-size: 16px; line-height: 1.7; max-width: 46ch; }
+@media (min-width:1024px){ .v2-sh-p{ justify-self: end; font-size: 17px; } }
 
-/* ---------- CARDS & BORDERS: clearly visible edges ---------- */
+/* ---------- CARDS: one surface language ---------- */
 .card, .fv-card, .ncert-card{
-  border-color: var(--v2-edge) !important;
-  box-shadow: var(--v2-inner), 0 18px 40px -30px rgba(0,0,0,.9);
+  background: var(--v2-surface), #0B1A14 !important;
+  border: 1px solid var(--v2-edge) !important;
+  box-shadow: var(--v2-inner), var(--v2-shadow);
 }
 .card:hover, .fv-card:hover, .ncert-card:hover{ border-color: var(--v2-amber-edge) !important; }
-.border-white\/\[0\.06\]{ border-color: rgba(236,240,236,.14) !important; }
-.border-white\/\[0\.08\]{ border-color: rgba(236,240,236,.16) !important; }
-.border-white\/10{ border-color: rgba(236,240,236,.2) !important; }
-.border-white\/15{ border-color: rgba(236,240,236,.26) !important; }
+.card-highlight{ background: linear-gradient(180deg, rgba(242,169,59,.09), rgba(242,169,59,.015)), #0B1A14 !important; border-color: rgba(242,169,59,.35) !important; }
+.border-white\/\[0\.06\]{ border-color: rgba(236,240,236,.12) !important; }
 
-/* hero lead form + all inputs: strong, obvious outlines */
-.hero-content .card{ border-color: rgba(242,169,59,.45) !important; }
-input[type="tel"], input[type="text"], input[type="email"], textarea, select{
-  border-color: rgba(236,240,236,.32);
-}
-.contact-form-container input[type="text"],
-.contact-form-container input[type="email"],
-.contact-form-container input[type="tel"],
-.contact-form-container textarea{
-  border: 1.5px solid rgba(242,169,59,.55) !important;
-  box-shadow: 0 0 0 3px rgba(242,169,59,.07);
-}
-.contact-checkbox{ border-color: rgba(242,169,59,.6) !important; }
-.contact-machine-svg{ stroke: #DDE7E1; }
+/* ---------- ABOUT: bento ---------- */
+.v2-about-grid{ display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; }
+.v2-about-cards{ display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; }
+@media (min-width:768px){ .v2-about-cards{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width:1024px){ .v2-about-grid{ grid-template-columns: minmax(0,.9fr) minmax(0,2fr); } }
+.v2-quote{ margin: 0; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; position: relative; overflow: hidden;
+  background: radial-gradient(120% 80% at 0% 0%, rgba(242,169,59,.16), transparent 55%), #0B1A14 !important; border-color: rgba(242,169,59,.35) !important; }
+.v2-quote-mark{ width: 40px; height: 40px; color: var(--v2-amber); }
+.v2-quote blockquote{ margin: 0; font: 600 clamp(1.25rem, 2vw, 1.6rem)/1.4 'Space Grotesk', sans-serif; letter-spacing: -0.01em; color: #fff; }
+.v2-quote figcaption{ display: flex; align-items: center; gap: 12px; font-size: 13px; color: #A9B9B0; line-height: 1.4; }
+.v2-quote figcaption img{ width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid rgba(242,169,59,.5); background: #0d4a30; }
+.v2-quote figcaption b{ color: #fff; font-weight: 700; }
 
-/* ---------- FEATURED CLASSES: stacked, never sideways-scrolling ---------- */
-.fv-track{
-  display: grid !important;
-  grid-template-columns: 1fr;
-  gap: 16px; overflow: visible !important; scroll-snap-type: none !important;
-}
+/* ---------- RESULTS: stats beside the heading ---------- */
+.v2-stats{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+@media (min-width:1024px){ .v2-stats{ justify-self: end; width: 100%; max-width: 440px; } }
+.v2-stat{ padding: 18px 20px; border-radius: 18px; background: var(--v2-surface), #0B1A14; border: 1px solid var(--v2-edge); box-shadow: var(--v2-inner); display: flex; flex-direction: column; gap: 6px; }
+.v2-stat b{ font: 700 clamp(2rem, 4vw, 2.75rem)/1 'Space Grotesk', sans-serif; color: #fff; letter-spacing: -0.03em; }
+.v2-stat b span{ color: var(--v2-amber); }
+.v2-stat > span{ font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #A9B9B0; }
+#results-carousel{ max-width: none !important; }
+
+/* ---------- FEATURED CLASSES: a grid, never sideways-scrolling ---------- */
+.fv-track{ display: grid !important; grid-template-columns: minmax(0,1fr); gap: 18px; overflow: visible !important; scroll-snap-type: none !important; padding: 0 !important; }
 .fv-track .fv-card{ max-width: none !important; flex: none !important; }
 @media (min-width:640px){ .fv-track{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (min-width:1024px){ .fv-track{ grid-template-columns: repeat(3, minmax(0,1fr)); } }
 @media (min-width:1280px){ .fv-track{ grid-template-columns: repeat(5, minmax(0,1fr)); } }
 
-/* ---------- QR CARDS (contact + footer) ---------- */
-.v2-qr-row{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; width: 100%; max-width: 420px; margin-top: 28px; }
-.v2-qr{
-  display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 12px;
-  border-radius: 22px; background: var(--v2-glass-strong);
-  border: 1px solid var(--v2-edge); box-shadow: var(--v2-inner), var(--v2-shadow);
-  color: var(--ink-text); text-align: left;
-  transition: transform .2s ease, border-color .2s ease;
-}
+/* ---------- CONTACT: QR cards (only here) ---------- */
+.v2-qr-row{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; width: 100%; max-width: 400px; margin-top: 32px; }
+.v2-qr{ display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 12px; border-radius: 20px; background: var(--v2-surface), #0B1A14; border: 1px solid var(--v2-edge); box-shadow: var(--v2-inner), var(--v2-shadow); color: var(--ink-text); text-align: left; transition: transform .2s ease; }
 .v2-qr:hover{ transform: translateY(-3px); }
-.v2-qr-tg{ border-color: rgba(42,171,238,.5); }
-.v2-qr-ig{ border-color: rgba(225,48,108,.5); }
-.v2-qr img{ width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 14px; background: #fff; display: block; }
+.v2-qr-tg{ border-color: rgba(42,171,238,.45); }
+.v2-qr-ig{ border-color: rgba(225,48,108,.45); }
+.v2-qr img{ width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; background: #fff; display: block; }
 .v2-qr-name{ display: inline-flex; align-items: center; gap: 6px; font: 700 14px 'Space Grotesk', sans-serif; margin-top: 4px; padding-inline: 4px; }
 .v2-qr-handle{ font-size: 10.5px; color: var(--ink-text-dim); padding-inline: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .v2-qr-tg .v2-qr-name{ color: #8FD3FA; }
 .v2-qr-ig .v2-qr-name{ color: #F59BBD; }
-.v2-qr-footer{ max-width: 340px; }
 @media (max-width:1023px){ #contact .v2-qr-row{ margin-inline: auto; } }
 
-/* ---------- CONTACT MACHINE: keep it inside its own section ---------- */
-/* The gear machine is drawn bigger than its box and spills upward. Lift the
-   section above it so the spill tucks behind that section instead of
-   drawing over its cards (the machine itself is unchanged). */
-#resources{ z-index: 11 !important; }
-/* phones/tablets: the machine form used to be scaled wider than the screen and
-   slid up over the content above it. Keep it centred, fully on-screen, and
-   clip the decorative gears to its own box. */
-@media (max-width:1023px){
-  #contact .contact-machine-container{ height: 540px; overflow: hidden; margin-top: 8px; }
-  #contact .contact-machine-scaler{ transform: translate(-50%, -50%) scale(1.2) !important; }
-}
-@media (max-width:359px){
-  #contact .contact-machine-scaler{ transform: translate(-50%, -50%) scale(1.08) !important; }
-}
-
-/* ---------- MOBILE DOCK: floating glass pill ---------- */
+/* ---------- MOBILE DOCK ---------- */
 #v2-dock{
   left: 10px !important; right: 10px !important; bottom: 10px !important;
   border-radius: 22px; padding: 6px 8px !important;
-  background: rgba(8,22,17,.78) !important;
+  background: rgba(8,22,17,.8) !important;
   backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid var(--v2-edge) !important;
+  border: 1px solid var(--v2-edge-hi) !important;
   box-shadow: var(--v2-inner), 0 18px 40px -16px rgba(0,0,0,.9);
 }
 #v2-dock a{ flex: 1; min-height: 50px; justify-content: center; border-radius: 16px; color: #B6C5BC; }
-#v2-dock a.is-active{ color: var(--signal); background: rgba(242,169,59,.14); box-shadow: inset 0 0 0 1px rgba(242,169,59,.4); }
+#v2-dock a.is-active{ color: var(--v2-amber); background: rgba(242,169,59,.14); box-shadow: inset 0 0 0 1px rgba(242,169,59,.4); }
 @media (max-width:767px){
   body{ padding-bottom: 92px; }
   #ai-chat-container{ bottom: 96px !important; right: 14px !important; }
 }
 
-/* ---------- mobile typography ---------- */
-@media (max-width:640px){
-  .v2-hero-title{ border-radius: 20px; }
-  section h2.f-display{ border-radius: 16px; }
-}
+@media (prefers-reduced-motion: reduce){ .v2-indicator, .v2-nav, .v2-qr, .v2-cta{ transition: none; } }
 
-@media (prefers-reduced-motion: reduce){
-  .v2-indicator, .v2-nav, .v2-qr, .v2-cta{ transition: none; }
+/* ---------- JUSTIFIED TEXT: even left AND right edges for every paragraph ---------- */
+/* (justify only stretches full lines; a paragraph's last line stays natural) */
+section p, footer p, .card p, .fv-card p, .ncert-card p, .v2-sh-p, .v2-quote blockquote, .legal-modal p{
+  text-align: justify !important;
+  text-justify: inter-word;
+  hyphens: auto; -webkit-hyphens: auto;
 }
+.v2-hero-lead{ text-align: justify !important; }
+
+/* The contact gear-machine is drawn larger than its box and spills upward over the
+   Resources cards on wide screens. Keep the machine exactly as designed, but let the
+   Resources section sit above that spill so its cards are never covered. */
+#resources{ z-index: 11 !important; }
+/* phones/tablets: the (unchanged) gear-machine form rises ~90px above its box,
+   so leave room under the QR cards for it */
+@media (max-width:1023px){ #contact .v2-qr-row{ margin-bottom: 96px; } }
+@media (max-width:640px){ .card.p-6, .card.p-5{ padding-left: 20px !important; padding-right: 20px !important; } }
+
+@media (max-width:767px){ .v2-hero-title{ white-space: nowrap; } }
+.v2-trust p{ text-align: center !important; hyphens: manual !important; }

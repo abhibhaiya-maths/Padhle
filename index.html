@@ -2181,7 +2181,7 @@ transform-origin: center center;
             <div id="legal-modal-body" class="legal-body overflow-y-auto custom-scrollbar p-5 sm:p-7 text-[var(--ink-text-dim)]"></div>
             <div class="px-5 sm:px-7 py-4 border-t border-white/[0.08] bg-white/[0.02] flex items-center justify-between gap-3">
                 <span class="text-[10px] text-gray-500 font-medium flex items-center gap-1.5"><i data-lucide="lock" class="w-3 h-3"></i> Last updated 2026</span>
-                <button id="legal-modal-ok" class="bg-[var(--signal)] hover:bg-[var(--signal-dim)] text-black font-bold text-sm py-2.5 px-6 rounded-xl transition-all">Got it</button>
+                <button id="legal-modal-ok" class="bg-[var(--signal)] hover:bg-[var(--signal-dim)] text-black font-bold text-sm py-2.5 px-6 rounded-xl transition-all">Got It</button>
             </div>
         </div>
     </div>
@@ -2373,7 +2373,7 @@ transform-origin: center center;
     </div>
 
     <!-- HERO -->
-    <section class="relative min-h-screen flex items-center pt-28 pb-10 md:pt-24 lg:pb-0 z-10 px-6 overflow-hidden grain">
+    <section class="v2-hero relative min-h-screen flex items-center pt-28 pb-10 md:pt-24 lg:pb-0 z-10 px-6 overflow-hidden grain">
         <!-- ambient signal glow, no JS-driven floating symbols -->
         <div class="absolute top-[-15%] right-[-10%] w-[55vw] h-[55vw] rounded-full bg-[var(--signal)]/[0.06] blur-[120px] pointer-events-none"></div>
         <div class="absolute bottom-[-20%] left-[-10%] w-[45vw] h-[45vw] rounded-full bg-[var(--cobalt)]/[0.05] blur-[120px] pointer-events-none"></div>
@@ -2428,23 +2428,23 @@ transform-origin: center center;
 
             <!-- Right: photo + ledger-style proof strip (signature element) -->
             <div class="relative w-full flex flex-col items-center gap-5 hero-visual mt-8 lg:mt-0">
-                <div class="relative h-[340px] sm:h-[400px] lg:h-[440px] w-full flex justify-center">
+                <div class="v2-photo relative h-[340px] sm:h-[400px] lg:h-[440px] w-full flex justify-center">
                     <div class="absolute inset-x-8 bottom-0 h-[70%] rounded-[2rem] bg-[#0d4a30]/40 blur-2xl"></div>
                     <img loading="eager" fetchpriority="high" decoding="async" src="hero-photo.webp" alt="Abhinay Rai" class="relative h-full object-contain z-10" onerror="this.onerror=null;this.src='hero-photo.png';this.onerror=function(){this.src='https://via.placeholder.com/400x500'}">
                 </div>
 
                 <!-- Signature: ledger proof-strip instead of floating glass chips -->
-                <div class="w-full max-w-md card rounded-2xl px-5 py-1 f-mono">
+                <div class="v2-ledger w-full max-w-md card rounded-2xl px-5 py-1 f-mono">
                     <div class="ledger-row">
-                        <span class="text-[11px] uppercase tracking-widest text-[var(--ink-text-dim)]">Students mentored</span>
+                        <span class="text-[11px] uppercase tracking-widest text-[var(--ink-text-dim)]">Students Mentored</span>
                         <span class="text-lg font-semibold text-white num-tick">3.8M<span class="text-signal">+</span></span>
                     </div>
                     <div class="ledger-row">
-                        <span class="text-[11px] uppercase tracking-widest text-[var(--ink-text-dim)]">YouTube community</span>
+                        <span class="text-[11px] uppercase tracking-widest text-[var(--ink-text-dim)]">YouTube Community</span>
                         <span class="text-lg font-semibold text-white num-tick">100K<span class="text-signal">+</span></span>
                     </div>
                     <div class="ledger-row">
-                        <span class="text-[11px] uppercase tracking-widest text-[var(--ink-text-dim)]">Years teaching</span>
+                        <span class="text-[11px] uppercase tracking-widest text-[var(--ink-text-dim)]">Years Teaching</span>
                         <span class="text-lg font-semibold text-white num-tick">10<span class="text-signal">+</span></span>
                     </div>
                 </div>
@@ -2453,7 +2453,7 @@ transform-origin: center center;
     </section>
 
     <!-- TRUST SECTION -->
-    <section class="py-10 md:py-14 border-y border-white/[0.06] bg-[var(--ink)] relative z-10 overflow-hidden">
+    <section class="v2-trust py-10 md:py-14 border-y border-white/[0.06] bg-[var(--ink)] relative z-10 overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 text-center relative z-10 mb-8 md:mb-12">
             <p class="text-xs md:text-sm font-bold tracking-[0.2em] text-[var(--ink-text-dim)] uppercase f-display">
                 Delivered Quality Education Across India's Leading Platforms
@@ -2504,15 +2504,25 @@ transform-origin: center center;
 
     <!-- ABOUT MENTOR — numbered ledger (a real chronological career path, so the numbering carries information) -->
     <section id="about" class="py-12 lg:py-16 px-6 bg-[var(--ink-2)] relative z-10 border-t border-white/[0.06]">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-10 md:mb-12 gs-reveal max-w-2xl mx-auto">
-                <span class="text-cobalt font-bold tracking-[0.2em] uppercase text-sm f-display mb-4 block">About Your Mentor</span>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 f-display leading-tight tracking-tight text-white">A Legacy of Academic <span class="text-signal">Excellence and Mentorship</span></h2>
-                <p class="text-[var(--ink-text-dim)] text-base md:text-lg leading-relaxed mb-6 font-medium">From clearing national competitive engineering exams to designing mathematics curriculums at India's largest learning platforms, Abhinay Rai brings over a decade of profound pedagogical expertise.</p>
-                <p class="text-[var(--ink-text-dim)] text-base md:text-lg font-medium italic">"True education is not about memorizing formulas; it is about cultivating analytical thinking and problem-solving skills that last a lifetime."</p>
-            </div>
+        <div class="max-w-7xl mx-auto">
+            <header class="v2-sh gs-reveal">
+                <div class="v2-sh-main">
+                    <span class="v2-eyebrow"><span class="v2-eyebrow-n">01</span>About Your Mentor</span>
+                    <h2 class="v2-h2 f-display">A Legacy of Academic <span class="text-signal">Excellence and Mentorship</span></h2>
+                </div>
+                <p class="v2-sh-p">From clearing national competitive engineering exams to designing mathematics curriculums at India's largest learning platforms, Abhinay Rai brings over a decade of profound pedagogical expertise.</p>
+            </header>
 
-            <div class="grid md:grid-cols-2 gap-5">
+            <div class="v2-about-grid">
+                <figure class="v2-quote card gs-reveal">
+                    <i data-lucide="quote" class="v2-quote-mark"></i>
+                    <blockquote>True education is not about memorizing formulas; it is about cultivating analytical thinking and problem-solving skills that last a lifetime.</blockquote>
+                    <figcaption>
+                        <img src="hero-photo-tiny.webp" alt="" width="48" height="48" loading="lazy">
+                        <span><b>Abhinay Kumar Rai</b><br>Abhi Bhaiya · Founder, Padhle India</span>
+                    </figcaption>
+                </figure>
+                <div class="v2-about-cards">
                 <div class="card rounded-2xl p-6 md:p-7 gs-reveal">
                     <div class="flex items-baseline justify-between mb-4">
                         <span class="f-mono text-3xl font-semibold text-signal">01</span>
@@ -2552,108 +2562,26 @@ transform-origin: center center;
                     <p class="text-[var(--ink-text-dim)] text-sm leading-relaxed font-medium">A dedicated platform providing structured, high-quality, and accessible education to millions of students nationwide.</p>
                 </div>
             </div>
+            </div>
         </div>
     </section>
 
     <!-- RESULTS SHOWCASE -->
-    <section id="results" class="py-12 lg:py-16 px-4 sm:px-6 relative z-10 bg-[var(--ink)] border-y border-white/[0.06] overflow-hidden">
-        <div class="max-w-7xl mx-auto w-full relative z-10">
-            <div class="text-center mb-8 md:mb-10 gs-reveal">
-                <span class="text-signal font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs f-display mb-2 md:mb-3 block inline-flex items-center gap-2">
-                    <i data-lucide="award" class="w-3.5 h-3.5"></i> Results &amp; Achievements
-                </span>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 f-display leading-tight tracking-tight text-white">
-                    Results That Speak <span class="text-signal">Louder</span>
-                </h2>
-                <div class="flex items-center justify-center gap-6 sm:gap-10 f-mono">
-                    <span class="text-[var(--ink-text-dim)] text-xs sm:text-sm uppercase tracking-widest">Scored above 90% <span class="text-white font-semibold num-tick">610<span class="text-signal">+</span></span></span>
-                    <span class="w-px h-4 bg-white/15"></span>
-                    <span class="text-[var(--ink-text-dim)] text-xs sm:text-sm uppercase tracking-widest">Perfect scores <span class="text-white font-semibold num-tick">40<span class="text-signal">+</span></span></span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- STUDENT VOICES (auto-scrolling marquee, same mechanism as the trust-logo
-         strip — not a click-through carousel) -->
-    <section class="py-12 md:py-14 bg-[var(--ink-2)] border-t border-white/[0.06] relative z-10 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6 text-center mb-10 md:mb-12">
-            <span class="text-signal font-bold tracking-[0.2em] uppercase text-[10px] md:text-xs f-display mb-3 block">Student Voices</span>
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold f-display tracking-tight text-white mb-3">What Students Say</h2>
-            <p class="text-[var(--ink-text-dim)] text-sm sm:text-base max-w-2xl mx-auto font-medium">Thousands of students trusted ABHI Bhaiya with their Board preparation. These are just a few of the stories that make every hour of teaching worthwhile.</p>
-        </div>
-
-        <div style="width:100%;overflow:hidden;mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);">
-            <div class="marquee-track-slow gap-5 items-stretch pl-6">
-                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
-                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
-                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">SOUNJAY</p>
-                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"I genuinely believed scoring high in Mathematics wasn't for me. But ABHI Bhaiya completely changed that belief. His way of teaching made every chapter feel simple, and I walked into my Board Exam with confidence I never had before."</p>
-                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Sounjay, CBSE Class 10</p>
-                </div>
-                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
-                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
-                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">STUTI PRABHA</p>
-                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"ABHI Bhaiya doesn't just teach Mathematics—he makes you fall in love with it. The fear I carried for years disappeared within a few classes, and the results spoke for themselves."</p>
-                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Stuti Prabha, CBSE Class 10</p>
-                </div>
-                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
-                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
-                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">KASHISH AGGARWAL</p>
-                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"I tried learning Maths from many places, but nothing matched the clarity I found in ABHI Bhaiya's classes. Every lecture boosted my confidence, and Board preparation finally became stress-free."</p>
-                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Kashish Aggarwal, CBSE Class 10</p>
-                </div>
-                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
-                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
-                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">NAYANA PRASHANNA</p>
-                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"The biggest change wasn't just my marks—it was my confidence. ABHI Bhaiya made even the toughest concepts feel natural, and that's what helped me perform in the Board Exam."</p>
-                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Nayana Prashanna, CBSE Class 10</p>
-                </div>
-                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
-                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
-                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">POORVI</p>
-                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"If I had found ABHI Bhaiya earlier, my Maths journey would have been so much easier. His concepts, revision strategy and motivation made Board preparation smoother than I ever imagined."</p>
-                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Poorvi, CBSE Class 10</p>
-                </div>
-                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
-                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
-                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">SOUNJAY</p>
-                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"I genuinely believed scoring high in Mathematics wasn't for me. But ABHI Bhaiya completely changed that belief. His way of teaching made every chapter feel simple, and I walked into my Board Exam with confidence I never had before."</p>
-                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Sounjay, CBSE Class 10</p>
-                </div>
-                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
-                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
-                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">STUTI PRABHA</p>
-                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"ABHI Bhaiya doesn't just teach Mathematics—he makes you fall in love with it. The fear I carried for years disappeared within a few classes, and the results spoke for themselves."</p>
-                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Stuti Prabha, CBSE Class 10</p>
-                </div>
-                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
-                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
-                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">KASHISH AGGARWAL</p>
-                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"I tried learning Maths from many places, but nothing matched the clarity I found in ABHI Bhaiya's classes. Every lecture boosted my confidence, and Board preparation finally became stress-free."</p>
-                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Kashish Aggarwal, CBSE Class 10</p>
-                </div>
-                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
-                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
-                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">NAYANA PRASHANNA</p>
-                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"The biggest change wasn't just my marks—it was my confidence. ABHI Bhaiya made even the toughest concepts feel natural, and that's what helped me perform in the Board Exam."</p>
-                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Nayana Prashanna, CBSE Class 10</p>
-                </div>
-                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
-                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
-                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">POORVI</p>
-                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"If I had found ABHI Bhaiya earlier, my Maths journey would have been so much easier. His concepts, revision strategy and motivation made Board preparation smoother than I ever imagined."</p>
-                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Poorvi, CBSE Class 10</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Results carousel: kept as its own section purely so Student Voices can
+            <!-- Results carousel: kept as its own section purely so Student Voices can
          sit between the results heading and this carousel; spacing matches
          its sibling sections so it doesn't read as an accidental gap. -->
-    <section id="results-carousel-section" class="pt-2 pb-12 lg:pb-16 px-4 sm:px-6 relative z-10 bg-[var(--ink)] overflow-hidden">
+    <section id="results" class="py-12 lg:py-16 px-4 sm:px-6 relative z-10 bg-[var(--ink)] border-t border-white/[0.06] overflow-hidden">
         <div class="max-w-7xl mx-auto w-full relative z-10">
+            <header class="v2-sh gs-reveal">
+                <div class="v2-sh-main">
+                    <span class="v2-eyebrow"><span class="v2-eyebrow-n">02</span>Results &amp; Achievements</span>
+                    <h2 class="v2-h2 f-display">Results That Speak <span class="text-signal">Louder</span></h2>
+                </div>
+                <div class="v2-stats">
+                    <div class="v2-stat"><b class="num-tick">610<span>+</span></b><span>Scored Above 90%</span></div>
+                    <div class="v2-stat"><b class="num-tick">40<span>+</span></b><span>Perfect Scores</span></div>
+                </div>
+            </header>
 
             <div class="relative w-full max-w-6xl mx-auto gs-reveal group" id="results-carousel">
                 <button id="prev-btn" class="absolute left-2 sm:-left-6 top-[40%] md:top-[45%] -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/15 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all z-20 bg-black/50 backdrop-blur-md">
@@ -2722,14 +2650,95 @@ transform-origin: center center;
         </div>
     </section>
 
+    <!-- STUDENT VOICES (auto-scrolling marquee, same mechanism as the trust-logo
+         strip — not a click-through carousel) -->
+    <section id="voices" class="py-12 md:py-14 bg-[var(--ink-2)] border-t border-white/[0.06] relative z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <header class="v2-sh gs-reveal">
+                <div class="v2-sh-main">
+                    <span class="v2-eyebrow"><span class="v2-eyebrow-n">03</span>Student Voices</span>
+                    <h2 class="v2-h2 f-display">What Students <span class="text-signal">Say</span></h2>
+                </div>
+                <p class="v2-sh-p">Thousands of students trusted ABHI Bhaiya with their Board preparation. These are just a few of the stories that make every hour of teaching worthwhile.</p>
+            </header>
+        </div>
+
+        <div style="width:100%;overflow:hidden;mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);">
+            <div class="marquee-track-slow gap-5 items-stretch pl-6">
+                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
+                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
+                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">SOUNJAY</p>
+                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"I genuinely believed scoring high in Mathematics wasn't for me. But ABHI Bhaiya completely changed that belief. His way of teaching made every chapter feel simple, and I walked into my Board Exam with confidence I never had before."</p>
+                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Sounjay, CBSE Class 10</p>
+                </div>
+                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
+                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
+                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">STUTI PRABHA</p>
+                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"ABHI Bhaiya doesn't just teach Mathematics—he makes you fall in love with it. The fear I carried for years disappeared within a few classes, and the results spoke for themselves."</p>
+                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Stuti Prabha, CBSE Class 10</p>
+                </div>
+                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
+                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
+                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">KASHISH AGGARWAL</p>
+                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"I tried learning Maths from many places, but nothing matched the clarity I found in ABHI Bhaiya's classes. Every lecture boosted my confidence, and Board preparation finally became stress-free."</p>
+                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Kashish Aggarwal, CBSE Class 10</p>
+                </div>
+                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
+                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
+                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">NAYANA PRASHANNA</p>
+                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"The biggest change wasn't just my marks—it was my confidence. ABHI Bhaiya made even the toughest concepts feel natural, and that's what helped me perform in the Board Exam."</p>
+                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Nayana Prashanna, CBSE Class 10</p>
+                </div>
+                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
+                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
+                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">POORVI</p>
+                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"If I had found ABHI Bhaiya earlier, my Maths journey would have been so much easier. His concepts, revision strategy and motivation made Board preparation smoother than I ever imagined."</p>
+                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Poorvi, CBSE Class 10</p>
+                </div>
+                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
+                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
+                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">SOUNJAY</p>
+                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"I genuinely believed scoring high in Mathematics wasn't for me. But ABHI Bhaiya completely changed that belief. His way of teaching made every chapter feel simple, and I walked into my Board Exam with confidence I never had before."</p>
+                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Sounjay, CBSE Class 10</p>
+                </div>
+                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
+                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
+                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">STUTI PRABHA</p>
+                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"ABHI Bhaiya doesn't just teach Mathematics—he makes you fall in love with it. The fear I carried for years disappeared within a few classes, and the results spoke for themselves."</p>
+                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Stuti Prabha, CBSE Class 10</p>
+                </div>
+                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
+                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
+                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">KASHISH AGGARWAL</p>
+                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"I tried learning Maths from many places, but nothing matched the clarity I found in ABHI Bhaiya's classes. Every lecture boosted my confidence, and Board preparation finally became stress-free."</p>
+                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Kashish Aggarwal, CBSE Class 10</p>
+                </div>
+                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
+                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
+                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">NAYANA PRASHANNA</p>
+                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"The biggest change wasn't just my marks—it was my confidence. ABHI Bhaiya made even the toughest concepts feel natural, and that's what helped me perform in the Board Exam."</p>
+                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Nayana Prashanna, CBSE Class 10</p>
+                </div>
+                <div class="w-[300px] sm:w-[360px] md:w-[400px] flex-shrink-0 card rounded-2xl p-6 md:p-7 flex flex-col">
+                    <div class="w-10 h-10 rounded-full bg-[var(--signal)]/10 border border-[var(--signal)]/30 flex items-center justify-center mb-4 text-lg">💬</div>
+                    <p class="text-[var(--ink-text-dim)] text-[10px] font-bold tracking-widest uppercase mb-3">POORVI</p>
+                    <p class="text-[var(--ink-text)] text-sm leading-relaxed font-medium mb-4 flex-grow">"If I had found ABHI Bhaiya earlier, my Maths journey would have been so much easier. His concepts, revision strategy and motivation made Board preparation smoother than I ever imagined."</p>
+                    <p class="text-signal text-xs font-bold uppercase tracking-wider">— Poorvi, CBSE Class 10</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- FEATURED COURSES -->
     <section id="programs" class="py-12 lg:py-16 px-4 sm:px-6 relative z-10 bg-[var(--ink-2)] border-t border-white/[0.06]">
         <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-10 md:mb-12 gs-reveal">
-                <span class="text-cobalt font-bold tracking-[0.2em] uppercase text-xs md:text-sm f-display mb-3 block">Batches</span>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 f-display tracking-tight text-white">Featured <span class="text-signal">Courses</span></h2>
-                <p class="text-[var(--ink-text-dim)] max-w-2xl mx-auto text-sm md:text-base leading-relaxed font-medium">Join ABHI Bhaiya's official structured cohorts on Unacademy. Complete syllabus coverage, robust practice materials, and strategic counseling.</p>
-            </div>
+            <header class="v2-sh gs-reveal">
+                <div class="v2-sh-main">
+                    <span class="v2-eyebrow"><span class="v2-eyebrow-n">04</span>Batches</span>
+                    <h2 class="v2-h2 f-display">Featured <span class="text-signal">Courses</span></h2>
+                </div>
+                <p class="v2-sh-p">Join ABHI Bhaiya's official structured cohorts on Unacademy. Complete syllabus coverage, robust practice materials, and strategic counseling.</p>
+            </header>
 
             <div data-cms-group="programs" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6">
                 <div data-cms-id="programs-1" class="card rounded-2xl overflow-hidden flex flex-col group hover:-translate-y-1.5 transition-transform duration-300 gs-reveal h-full">
@@ -2741,7 +2750,7 @@ transform-origin: center center;
                             <span data-cms="tag" class="bg-[var(--signal)]/15 text-signal text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider border border-[var(--signal)]/25">Class 10</span>
                             <span class="text-[var(--ink-text-dim)] text-[10px] font-semibold flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-27</span>
                         </div>
-                        <h3 data-cms="title" class="text-lg font-bold mb-2 f-display text-white group-hover:text-signal transition-colors leading-tight">Prahaar- Full syllabus batch</h3>
+                        <h3 data-cms="title" class="text-lg font-bold mb-2 f-display text-white group-hover:text-signal transition-colors leading-tight">Prahaar — Full Syllabus Batch</h3>
                         <p data-cms="desc" class="text-[var(--ink-text-dim)] text-xs mb-5 leading-relaxed flex-grow font-medium">An exhaustive curriculum covering the entire CBSE Class 10 mathematics syllabus. Focuses on deep conceptual understanding and CBSE board preparation.</p>
                         <a data-cms="link" href="https://unacademy.com/goal/cbse-class-10/GSZGO/subscribe?plan_type=iconic&referral_code=AKRLIVE" target="_blank" class="w-full flex justify-center items-center gap-1.5 text-black font-bold text-[11px] uppercase tracking-wide transition-colors mt-auto bg-[var(--signal)] hover:bg-amber-300 py-2.5 rounded-xl">
                             Enroll Now <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -2758,7 +2767,7 @@ transform-origin: center center;
                             <span data-cms="tag" class="bg-[var(--signal)]/15 text-signal text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider border border-[var(--signal)]/25">Class 9</span>
                             <span class="text-[var(--ink-text-dim)] text-[10px] font-semibold flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> 2026-27</span>
                         </div>
-                        <h3 data-cms="title" class="text-lg font-bold mb-2 f-display text-white group-hover:text-signal transition-colors leading-tight">Aarambh- Full Syllabus Batch</h3>
+                        <h3 data-cms="title" class="text-lg font-bold mb-2 f-display text-white group-hover:text-signal transition-colors leading-tight">Aarambh — Full Syllabus Batch</h3>
                         <p data-cms="desc" class="text-[var(--ink-text-dim)] text-xs mb-5 leading-relaxed flex-grow font-medium">Designed to bridge the gap between middle school and high school mathematics. Establishes a robust base required for future competitive exams.</p>
                         <a data-cms="link" href="https://unacademy.com/goal/cbse-class-9/SUVLV/subscribe?plan_type=plus&referral_code=AKRLIVE" target="_blank" class="w-full flex justify-center items-center gap-1.5 text-black font-bold text-[11px] uppercase tracking-wide transition-colors mt-auto bg-[var(--signal)] hover:bg-amber-300 py-2.5 rounded-xl">
                             Enroll Now <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -2811,11 +2820,13 @@ transform-origin: center center;
          ========================================================== -->
     <section id="ncert-library" class="py-12 lg:py-16 px-4 sm:px-6 relative z-10 bg-[var(--ink)] border-t border-white/[0.06] overflow-hidden">
         <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-10 md:mb-12 gs-reveal max-w-2xl mx-auto">
-                <span class="text-cobalt font-bold tracking-[0.2em] uppercase text-xs md:text-sm f-display mb-3 block">Official Library</span>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 f-display tracking-tight text-white">NCERT Digital <span class="text-signal">Library</span></h2>
-                <p class="text-[var(--ink-text-dim)] mx-auto text-sm md:text-base leading-relaxed font-medium">The latest official CBSE textbooks — aligned to the 2026–27 curriculum, ready to read.</p>
-            </div>
+            <header class="v2-sh gs-reveal">
+                <div class="v2-sh-main">
+                    <span class="v2-eyebrow"><span class="v2-eyebrow-n">05</span>Official Library</span>
+                    <h2 class="v2-h2 f-display">NCERT Digital <span class="text-signal">Library</span></h2>
+                </div>
+                <p class="v2-sh-p">The latest official CBSE textbooks — aligned to the 2026–27 curriculum, ready to read.</p>
+            </header>
 
             <div id="ncert-cards-grid" class="ncert-grid"></div>
         </div>
@@ -2850,11 +2861,13 @@ transform-origin: center center;
          ========================================================== -->
     <section id="featured-classes" class="py-12 lg:py-16 px-4 sm:px-6 relative z-10 bg-[var(--ink-2)] border-t border-white/[0.06]">
         <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-10 md:mb-12 gs-reveal max-w-2xl mx-auto">
-                <span class="text-cobalt font-bold tracking-[0.2em] uppercase text-xs md:text-sm f-display mb-3 block">Top Picks</span>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 f-display tracking-tight text-white">Most Watched <span class="text-signal">Classes</span></h2>
-                <p class="text-[var(--ink-text-dim)] mx-auto text-sm md:text-base leading-relaxed font-medium">The five sessions Warriors keep coming back to — hand-picked by Abhi Bhaiya from thousands of hours of free YouTube teaching.</p>
-            </div>
+            <header class="v2-sh gs-reveal">
+                <div class="v2-sh-main">
+                    <span class="v2-eyebrow"><span class="v2-eyebrow-n">06</span>Top Picks</span>
+                    <h2 class="v2-h2 f-display">Most Watched <span class="text-signal">Classes</span></h2>
+                </div>
+                <p class="v2-sh-p">The five sessions Warriors keep coming back to — hand-picked by Abhi Bhaiya from thousands of hours of free YouTube teaching.</p>
+            </header>
 
             <!-- Cards are injected here by renderFeaturedVideos(). Do not edit by hand. -->
             <div id="featured-videos-track" class="fv-track gs-reveal" aria-label="Featured YouTube classes"></div>
@@ -2864,13 +2877,13 @@ transform-origin: center center;
     <!-- YOUTUBE ECOSYSTEM -->
     <section id="ecosystem" class="py-12 lg:py-16 px-6 relative z-10 bg-[var(--ink)]">
         <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-10 md:mb-12 gap-6 gs-reveal text-center md:text-left">
-                <div>
-                    <span class="text-cobalt font-bold tracking-[0.2em] uppercase text-sm f-display mb-4 block">YouTube Ecosystem</span>
-                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 f-display tracking-tight text-white">Free, High-Quality <span class="text-signal">Education</span></h2>
-                    <p class="text-[var(--ink-text-dim)] max-w-2xl text-base md:text-lg font-medium text-left">Structured video lectures across dedicated channels, ensuring premium educational content is accessible to millions of students.</p>
+            <header class="v2-sh gs-reveal">
+                <div class="v2-sh-main">
+                    <span class="v2-eyebrow"><span class="v2-eyebrow-n">07</span>YouTube Ecosystem</span>
+                    <h2 class="v2-h2 f-display">Free, High-Quality <span class="text-signal">Education</span></h2>
                 </div>
-            </div>
+                <p class="v2-sh-p">Structured video lectures across dedicated channels, ensuring premium educational content is accessible to millions of students.</p>
+            </header>
             <div data-cms-group="channels" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <a data-cms-id="channels-1" data-cms-self="link" href="https://www.youtube.com/@10thTitansbyUnacademy" target="_blank" class="card p-6 rounded-3xl flex flex-col group hover:-translate-y-1.5 transition-transform duration-300 gs-reveal items-start text-left">
                     <div class="w-16 h-16 rounded-full bg-black flex items-center justify-center border border-white/10 mb-4 overflow-hidden">
@@ -2911,11 +2924,13 @@ transform-origin: center center;
     <!-- FREE RESOURCES GATED -->
     <section id="resources" class="py-12 lg:py-16 px-6 bg-[var(--ink-2)] z-10 relative border-t border-white/[0.06]">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-10 md:mb-12 gs-reveal">
-                <span class="text-cobalt font-bold tracking-[0.2em] uppercase text-sm f-display mb-4 block">Study Material</span>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 f-display tracking-tight text-white">Essential Resources. <span class="text-signal">Curated by Experts</span></h2>
-                <p class="text-[var(--ink-text-dim)] max-w-2xl mx-auto text-base md:text-lg font-medium">High-yield revision notes, past year question archives, and formula sheets designed for efficient academic preparation.</p>
-            </div>
+            <header class="v2-sh gs-reveal">
+                <div class="v2-sh-main">
+                    <span class="v2-eyebrow"><span class="v2-eyebrow-n">08</span>Study Material</span>
+                    <h2 class="v2-h2 f-display">Essential Resources. <span class="text-signal">Curated by Experts</span></h2>
+                </div>
+                <p class="v2-sh-p">High-yield revision notes, past year question archives, and formula sheets designed for efficient academic preparation.</p>
+            </header>
 
             <div data-cms-group="resources" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
                 <div data-cms-id="resources-1" class="card p-6 md:p-8 rounded-3xl hover:-translate-y-1.5 transition-transform duration-300 gs-reveal flex flex-col">
@@ -2960,9 +2975,9 @@ transform-origin: center center;
 
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
             <div class="gs-reveal text-center lg:text-left">
-                <span class="text-signal font-bold tracking-[0.2em] uppercase text-sm f-display mb-4 block inline-flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> Get In Touch</span>
-                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 f-display leading-[1.1] tracking-tight text-white">Doubts? Questions?<br><span class="text-signal">Bata Do</span></h2>
-                <p class="text-[var(--ink-text-dim)] text-base md:text-lg mb-8 md:mb-12 leading-relaxed max-w-md text-left font-medium">Batches, content ya collaborations ke baare me kuch bhi poochna hai — neeche likh dijiye, meri team jaldi aapse connect karegi.</p>
+                <span class="text-signal font-bold tracking-[0.2em] uppercase text-sm f-display mb-4 block inline-flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> 09 · Get In Touch</span>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 f-display leading-[1.1] tracking-tight text-white">Questions?<br><span class="text-signal">Let's Talk.</span></h2>
+                <p class="text-[var(--ink-text-dim)] text-base md:text-lg mb-8 md:mb-12 leading-relaxed max-w-md text-left font-medium">Ask us about batches, study material or collaborations. Leave a message and our team will get back to you shortly.</p>
 
                 <div class="flex flex-col gap-6 items-center lg:items-start">
                     <div class="flex items-center gap-4 md:gap-6 w-full max-w-sm">
@@ -3193,19 +3208,6 @@ transform-origin: center center;
                     <img decoding="async" loading="lazy" src="logo-footer.webp" alt="Padhle India" class="h-10 md:h-12 lg:h-14 object-contain mb-6" onerror="this.onerror=null;this.src='logo-footer.png';this.onerror=function(){this.src='https://via.placeholder.com/150x40?text=Logo+Footer'}">
                     <p class="text-base md:text-lg text-[var(--ink-text-dim)] max-w-md leading-relaxed font-medium">Empowering students through structured mathematics mentorship, logical reasoning, and academic excellence.</p>
                     <p class="mt-4 md:mt-6 text-gray-500 text-xs md:text-sm max-w-md font-medium">Led by <a href="/abhi-bhaiya" class="text-signal hover:underline">Abhinay Kumar Rai (Abhi Bhaiya)</a> — B.Tech, GATE Qualified, and trusted by over 3.8 Million students nationwide.</p>
-                    <!-- v2: footer QR (scan to join) -->
-                <div class="v2-qr-row v2-qr-footer" aria-label="Scan to join">
-                    <a class="v2-qr v2-qr-tg" href="https://t.me/mathsvalebhaiya" target="_blank" rel="noopener">
-                        <img src="qr-telegram.webp" alt="Telegram QR code for @MATHSVALEBHAIYA" loading="lazy" decoding="async" width="480" height="480">
-                        <span class="v2-qr-name"><i data-lucide="send" class="w-4 h-4"></i> Telegram</span>
-                        <span class="v2-qr-handle">@MATHSVALEBHAIYA</span>
-                    </a>
-                    <a class="v2-qr v2-qr-ig" href="https://www.instagram.com/abhinay.rai_unstoppable/" target="_blank" rel="noopener">
-                        <img src="qr-instagram.webp" alt="Instagram QR code for @abhinay.rai_unstoppable" loading="lazy" decoding="async" width="480" height="480">
-                        <span class="v2-qr-name"><i data-lucide="instagram" class="w-4 h-4"></i> Instagram</span>
-                        <span class="v2-qr-handle">@abhinay.rai_unstoppable</span>
-                    </a>
-                </div>
                 </div>
 
                 <div class="grid sm:grid-cols-2 gap-6 md:gap-8">
