@@ -5190,6 +5190,10 @@ transform-origin: center center;
                     appendBubble("bot", "Ye browser voice recording support nahi karta. Text me try karo, Warrior! 🎤");
                     return;
                 }
+                // v2: start the live-caption recogniser first, so if the browser reconfigures
+                // the microphone for it, that happens BEFORE recording begins (a reconfigure
+                // mid-recording can swallow the first word).
+                startLiveCaptions();
                 try {
                     // This line triggers the browser's REAL, native mic
                     // permission prompt on every platform (including iOS
@@ -5230,7 +5234,6 @@ transform-origin: center center;
                 setMicBusyState(true);
                 if (chatInput) chatInput.placeholder = "🎙️ Sun raha hoon... bolo!";
                 if (voiceModeActive) setVoiceState('listening');
-                startLiveCaptions();
                 startSilenceWatcher(mediaStream);
 
                 // Absolute safety net regardless of the silence watcher.
@@ -5362,14 +5365,25 @@ transform-origin: center center;
                 // compressed recording is sent as-is (WAV was ~10x larger and
                 // was the main cause of the slow "Awaaz sun raha hu" wait).
                 // Only an unusual container is converted to WAV.
-                const directOk = /^audio\/(webm|mp4|ogg|mpeg|wav)/i.test(blob.type || '');
-                if (!directOk) try {
+                // v2.1: convert to 16 kHz mono WAV — exactly the format Whisper works in.
+                // ~6x smaller than the old 48 kHz WAV, and unlike raw WebM/Opus it can't
+                // lose the first syllables to codec start-up. Falls back to the original.
+                try {
                     const arrayBuf = await blob.arrayBuffer();
                     const DecodeCtx = window.AudioContext || window.webkitAudioContext;
                     const decodeCtx = new DecodeCtx();
-                    const audioBuffer = await decodeCtx.decodeAudioData(arrayBuf);
-                    blob = audioBufferToWavBlob(audioBuffer);
+                    const decoded = await decodeCtx.decodeAudioData(arrayBuf);
                     decodeCtx.close();
+                    let out = decoded;
+                    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+                    if (OAC) {
+                        const frames = Math.ceil(decoded.duration * 16000) + 1600; // + 100 ms tail
+                        const off = new OAC(1, frames, 16000);
+                        const src = off.createBufferSource();
+                        src.buffer = decoded; src.connect(off.destination); src.start(0.1); // 100 ms lead-in
+                        out = await off.startRendering();
+                    }
+                    blob = audioBufferToWavBlob(out);
                 } catch (reencodeErr) {
                     console.error("WAV re-encode failed, sending original recording instead:", reencodeErr);
                 }
@@ -5802,16 +5816,38 @@ transform-origin: center center;
                 });
 
                 // 3. Protect & Compile Block Math: $$ ... $$
-                processedText = processedText.replace(/\$\$([\s\S]+?)\$\$/g, (match, math) => {
-                    const placeholder = `%%MATH_BLOCK_${mathBlocks.length}%%`;
-                    try {
-                        const html = '<div class="katex-display">' + katex.renderToString(cleanMath(math), { displayMode: true, throwOnError: false }) + '</div>';
-                        mathBlocks.push({ placeholder, html });
-                        return placeholder;
-                    } catch (e) {
-                        return match;
+                // v2 guard: a stray "$$" used to pair with the NEXT real "$$" far below,
+                // turning whole sentences, headings and links into one red KaTeX error.
+                // If the text between two "$$" reads like prose/markdown, the first "$$"
+                // is treated as a stray and dropped, and scanning continues from there.
+                const looksLikeProse = (m) => {
+                    if (/###|\*\*|\]\(|\[Graph|\n\s*[-*\d]+[.)]?\s+[A-Za-z]/.test(m)) return true;
+                    const words = m.replace(/\\[a-zA-Z]+|\{[^}]*\}/g, ' ').match(/[A-Za-z]{3,}/g) || [];
+                    return words.length >= 9 || /\n\s*\n/.test(m);
+                };
+                (function () {
+                    let out = '', i = 0, t = processedText;
+                    while (true) {
+                        const a = t.indexOf('$$', i);
+                        if (a === -1) { out += t.slice(i); break; }
+                        const b = t.indexOf('$$', a + 2);
+                        if (b === -1) { out += t.slice(i, a) + t.slice(a + 2); break; } // unmatched: drop it
+                        const math = t.slice(a + 2, b);
+                        if (!math.trim() || looksLikeProse(math)) {
+                            out += t.slice(i, a); i = a + 2; continue;           // stray opener: drop, rescan
+                        }
+                        const placeholder = `%%MATH_BLOCK_${mathBlocks.length}%%`;
+                        try {
+                            const html = '<div class="katex-display">' + katex.renderToString(cleanMath(math), { displayMode: true, throwOnError: false }) + '</div>';
+                            mathBlocks.push({ placeholder, html });
+                            out += t.slice(i, a) + placeholder;
+                        } catch (e) {
+                            out += t.slice(i, b + 2);
+                        }
+                        i = b + 2;
                     }
-                });
+                    processedText = out;
+                })();
 
                 // 4. Protect & Compile Inline Math: \( ... \) (Resilient to multiple backslashes)
                 processedText = processedText.replace(/\\+\(([\s\S]+?)\\+\)/g, (match, math) => {
