@@ -314,3 +314,28 @@ footer .max-w-md{ max-width: 34rem !important; }
 }
 .v2-scrolled .v2-topfade{ opacity: 1; }
 @media (max-width:767px){ .v2-topfade{ height: 80px; } }
+
+/* lock icon must not be squeezed by the one-line footer */
+.v2-copy .v2-team-pill{ flex: none; display: inline-flex; align-items: center; gap: 6px; }
+.v2-copy .v2-team-pill svg{ flex: none; width: 12px !important; height: 12px !important; }
+
+/* ---------- COMPACT RHYTHM (tighter top/bottom space in every section) ---------- */
+#about, #results, #voices, #programs, #ncert-library, #featured-classes, #ecosystem, #resources{
+  padding-top: 44px !important; padding-bottom: 44px !important;
+}
+@media (min-width:1024px){
+  #about, #results, #voices, #programs, #ncert-library, #featured-classes, #ecosystem, #resources{
+    padding-top: 56px !important; padding-bottom: 56px !important;
+  }
+  #contact{ padding-top: 56px !important; padding-bottom: 40px !important; }
+  .v2-sh{ margin-bottom: 28px !important; }
+}
+.v2-sh{ margin-bottom: 24px; }
+/* hero: no forced full-screen height — content decides */
+.v2-hero{ min-height: 0 !important; padding-top: 112px !important; padding-bottom: 48px !important; }
+@media (min-width:1024px){ .v2-hero{ padding-top: 128px !important; padding-bottom: 56px !important; } }
+.v2-trust{ padding-top: 32px !important; padding-bottom: 32px !important; }
+.v2-trust .mb-8, .v2-trust .md\:mb-12{ margin-bottom: 20px !important; }
+/* about: quote card content sits together, no empty middle */
+.v2-quote{ justify-content: center !important; gap: 18px !important; }
+.v2-quote figcaption{ margin-top: 8px !important; }
