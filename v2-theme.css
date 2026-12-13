@@ -166,7 +166,7 @@ input[type="tel"], input[type="text"], input[type="email"], textarea, select{
 .v2-qr-ig{ border-color: rgba(225,48,108,.5); }
 .v2-qr img{ width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 14px; background: #fff; display: block; }
 .v2-qr-name{ display: inline-flex; align-items: center; gap: 6px; font: 700 14px 'Space Grotesk', sans-serif; margin-top: 4px; padding-inline: 4px; }
-.v2-qr-handle{ font-size: 11px; color: var(--ink-text-dim); padding-inline: 4px; overflow-wrap: anywhere; }
+.v2-qr-handle{ font-size: 10.5px; color: var(--ink-text-dim); padding-inline: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .v2-qr-tg .v2-qr-name{ color: #8FD3FA; }
 .v2-qr-ig .v2-qr-name{ color: #F59BBD; }
 .v2-qr-footer{ max-width: 340px; }
@@ -177,6 +177,16 @@ input[type="tel"], input[type="text"], input[type="email"], textarea, select{
    section above it so the spill tucks behind that section instead of
    drawing over its cards (the machine itself is unchanged). */
 #resources{ z-index: 11 !important; }
+/* phones/tablets: the machine form used to be scaled wider than the screen and
+   slid up over the content above it. Keep it centred, fully on-screen, and
+   clip the decorative gears to its own box. */
+@media (max-width:1023px){
+  #contact .contact-machine-container{ height: 540px; overflow: hidden; margin-top: 8px; }
+  #contact .contact-machine-scaler{ transform: translate(-50%, -50%) scale(1.2) !important; }
+}
+@media (max-width:359px){
+  #contact .contact-machine-scaler{ transform: translate(-50%, -50%) scale(1.08) !important; }
+}
 
 /* ---------- MOBILE DOCK: floating glass pill ---------- */
 #v2-dock{
