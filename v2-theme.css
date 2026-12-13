@@ -386,3 +386,16 @@ footer .max-w-md{ max-width: 34rem !important; }
 #voice-overlay .vo-transcript{ font-size: 15px; color: #fff; text-shadow: 0 0 18px rgba(242,169,59,.25); }
 #voice-overlay .vo-transcript:empty::before{ color: rgba(236,240,236,.5); font-style: italic; }
 @media (prefers-reduced-motion: reduce){ #voice-overlay .vo-core::before, #voice-overlay .vo-halo::before{ animation: none !important; } }
+
+/* chat bar tooltips (replace sticky native title tooltips) */
+[data-v2tip]{ position: relative; }
+@media (hover:hover){
+  [data-v2tip]::after{
+    content: attr(data-v2tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) translateY(4px);
+    padding: 5px 9px; border-radius: 8px; white-space: nowrap; pointer-events: none;
+    font: 600 11px/1.2 'Inter', sans-serif; color: #fff; background: rgba(8,22,17,.95); border: 1px solid rgba(236,240,236,.16);
+    opacity: 0; transition: opacity .15s ease, transform .15s ease; z-index: 5;
+  }
+  [data-v2tip]:hover::after{ opacity: 1; transform: translateX(-50%) translateY(0); transition-delay: .35s; }
+  [data-v2tip].v2-tip-off::after{ opacity: 0 !important; transition-delay: 0s !important; }
+}

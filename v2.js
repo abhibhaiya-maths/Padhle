@@ -213,7 +213,18 @@
     update();
   }
 
-  function start() { initNav(); loadCMS(); initTeaserAutoClose(); }
+  /* ---------------- 5. CHAT BUTTON TOOLTIPS ---------------- */
+  // Native title tooltips stay stuck on screen while the cursor rests on the mic during
+  // recording. Our own tooltip shows on hover only, and hides on click until the
+  // pointer leaves the button.
+  function initTips() {
+    document.querySelectorAll("[data-v2tip]").forEach(function (b) {
+      b.addEventListener("pointerdown", function () { b.classList.add("v2-tip-off"); });
+      b.addEventListener("pointerleave", function () { b.classList.remove("v2-tip-off"); });
+    });
+  }
+
+  function start() { initNav(); loadCMS(); initTeaserAutoClose(); initTips(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();

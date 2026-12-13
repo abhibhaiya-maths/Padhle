@@ -1,4 +1,4 @@
-// ABHI BHAIYA AI COGNITIVE CORE v10.1 (RESILIENCE + ACCURACY UPGRADE)
+// ABHI BHAIYA AI COGNITIVE CORE v10.2 (RESILIENCE + ACCURACY UPGRADE)
 //
 // CHANGES IN v10.0 (everything from v9.1 — prompts, facts, math repair — is unchanged):
 //   1. Failover bug fixed: a 400/401/403/413/422 from one provider (e.g. an expired
@@ -565,7 +565,7 @@ function rateLimited(ip, kind) {
 const CACHE_TTL_SECONDS = 7 * 24 * 60 * 60;
 async function cacheKeyFor(message, languageMode, studentClass) {
   const norm = String(message).toLowerCase().replace(/\s+/g, " ").replace(/[?.!]+$/g, "").trim();
-  const data = new TextEncoder().encode(`v10|${languageMode}|${studentClass}|${norm}`);
+  const data = new TextEncoder().encode(`v10.2|${languageMode}|${studentClass}|${norm}`);
   const hash = await crypto.subtle.digest("SHA-256", data);
   const hex = [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
   return new Request(`https://answer-cache.padhleindia.com/${hex}`);
@@ -1076,11 +1076,15 @@ function normalizeGluedMathOperators(text) {
 function sanitizeMathFormatting(text) {
   if (!text) return text;
 
+  // v10.2: only pull a following "( … )" INTO the math when it is math itself, e.g. "$f$(x+1)".
+  // A worded note like "(multiplicity 2)" or "(given)" stays as normal text; merging it
+  // printed the words as squashed italic maths ("multiplicity2").
+  const mergeParen = (m, a, b) => (/[A-Za-z]{3,}/.test(b.replace(/\\[a-zA-Z]+/g, '')) ? m : '$' + a + b + '$');
   let prev = text;
-  let current = text.replace(/\$([^\$\n]+)\$\s*(\([^)]+\))/g, '$$$1$2$$');
+  let current = text.replace(/\$([^\$\n]+)\$\s*(\([^)]+\))/g, mergeParen);
   while (prev !== current) {
     prev = current;
-    current = current.replace(/\$([^\$\n]+)\$\s*(\([^)]+\))/g, '$$$1$2$$');
+    current = current.replace(/\$([^\$\n]+)\$\s*(\([^)]+\))/g, mergeParen);
   }
 
   prev = current;
