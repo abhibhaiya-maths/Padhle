@@ -268,3 +268,10 @@ section p, footer p, .card p, .fv-card p, .ncert-card p, .v2-sh-p, .v2-quote blo
 #ncert-library .ncert-card p:first-of-type{ font-size: 13px !important; color: #C9D4CD !important; font-weight: 600 !important; margin-bottom: 10px !important; }
 #ncert-library .ncert-card .border-t span{ font-size: 12px !important; }
 #ncert-library .ncert-badge{ font-size: 11px !important; }
+
+/* ---------- keep the floating chatbot button off the footer links ---------- */
+/* desktop/tablet: leave a lane on the right of the legal bar for the bot button */
+@media (min-width:768px){ .legal-footer-bar{ padding-right: 96px; } }
+/* phones: the bot button floats above the dock, so give the footer's last row room below it */
+@media (max-width:767px){ footer{ padding-bottom: 96px !important; } }
+.legal-footer-bar a[href="/admin"]{ white-space: nowrap; }
