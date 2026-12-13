@@ -278,7 +278,7 @@ section p, footer p, .card p, .fv-card p, .ncert-card p, .v2-sh-p, .v2-quote blo
 footer .max-w-md{ max-width: 34rem !important; }
 
 /* footer: discreet team login — same pill shape, quieter colour */
-.v2-team-pill{ opacity: .55; text-decoration: none; }
+.v2-team-pill{ opacity: .8; text-decoration: none; }
 .v2-team-pill:hover{ opacity: 1; }
 
 /* chat teaser: hidden only while the page is at the very bottom (see v2.js) */
@@ -303,12 +303,14 @@ footer .max-w-md{ max-width: 34rem !important; }
 
 /* ---------- NAV focus band: content blurs as it slides under the nav ---------- */
 .v2-topfade{
-  position: fixed; left: 0; right: 0; top: 0; height: 96px; z-index: 49; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(5,16,12,.92) 0%, rgba(5,16,12,.78) 55%, rgba(5,16,12,0) 100%);
-  backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  /* one even frosted band exactly behind the nav (no mask: Safari drops the blur when a
+     mask is combined with backdrop-filter, which left text either hidden or sharp) */
+  position: fixed; left: 0; right: 0; top: 0; height: 86px; z-index: 49; pointer-events: none;
+  background: rgba(5,16,12,.5);
+  backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-bottom: 1px solid rgba(236,240,236,.06);
+  box-shadow: 0 12px 28px -18px rgba(0,0,0,.9);
   opacity: 0; transition: opacity .25s ease;
 }
 .v2-scrolled .v2-topfade{ opacity: 1; }
-@media (max-width:767px){ .v2-topfade{ height: 88px; } }
+@media (max-width:767px){ .v2-topfade{ height: 80px; } }
