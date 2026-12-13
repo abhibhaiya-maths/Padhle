@@ -2332,6 +2332,8 @@ transform-origin: center center;
         </div>
     </div>
 
+    <!-- v2: blurred band behind the floating nav, so scrolling content never shows through sharply -->
+    <div class="v2-topfade" aria-hidden="true"></div>
     <!-- NAVBAR (v2: floating glass pill) -->
     <nav id="v2-nav" class="v2-nav fixed z-50" aria-label="Main">
         <a href="#home" class="v2-logo" aria-label="Padhle India home">
@@ -3233,7 +3235,7 @@ transform-origin: center center;
                 </div>
             </div>
             <div class="legal-footer-bar border-t border-white/10 pt-6 md:pt-8 flex flex-col md:flex-row justify-between items-center gap-5 text-[10px] md:text-xs text-gray-500 font-medium text-center md:text-left">
-                <p class="order-2 md:order-1 v2-copy">© 2026 Padhle India.<span class="v2-hide-xs"> All rights reserved.</span> Made in India. <a href="/admin" rel="nofollow" class="legal-pill v2-team-pill" title="Team login (admin panel)"><i data-lucide="lock-keyhole" class="w-3 h-3"></i> Team</a></p>
+                <p class="order-2 md:order-1 v2-copy">© 2026 Padhle India.<span class="v2-hide-xs"> All rights reserved.</span> Made in India. <a href="/admin" rel="nofollow" class="legal-pill v2-team-pill" title="Team login (admin panel)"><i data-lucide="lock" class="w-3 h-3"></i> Team</a></p>
                 <div class="legal-pill-row order-1 md:order-2 flex flex-wrap items-center justify-center gap-2 md:gap-2.5">
                     <button type="button" class="legal-pill" data-legal="about"><i data-lucide="info" class="w-3 h-3"></i> About Us</button>
                     <button type="button" class="legal-pill" data-legal="privacy"><i data-lucide="shield-check" class="w-3 h-3"></i> Privacy Policy</button>

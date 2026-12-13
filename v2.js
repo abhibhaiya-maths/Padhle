@@ -98,6 +98,7 @@
       requestAnimationFrame(function () {
         ticking = false;
         nav.classList.toggle("is-scrolled", window.scrollY > 24);
+        document.documentElement.classList.toggle("v2-scrolled", window.scrollY > 24);
         var line = window.innerHeight * 0.35, current = "home";
         targets.forEach(function (t, i) {
           if (t && t.getBoundingClientRect().top <= line) current = ids[i];
