@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /math-render-test
+
+Sitemap: https://www.padhleindia.com/sitemap.xml

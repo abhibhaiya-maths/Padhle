@@ -188,6 +188,7 @@
       .catch(function (e) { console.warn("[cms] using built-in content:", e && e.message); });
   }
 
+  window.__piCMS = { applyGroup: applyGroup, applyFeatured: applyFeatured };
   function start() { initNav(); loadCMS(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
