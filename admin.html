@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Padhle India — Admin</title>
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#04100B;--ink2:#0A1813;--text:#ECF0EC;--dim:#93A69C;--signal:#F2A93B;--signal2:#FFCF7A;--cobalt:#6E95FF;--green:#5FE0A6;--red:#FF7A7A;--violet:#B79CFF;--edge:rgba(236,240,236,.12);--edge2:rgba(236,240,236,.07)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{min-height:100vh;background:
+  radial-gradient(900px 500px at 85% -10%, rgba(242,169,59,.13), transparent 60%),
+  radial-gradient(700px 500px at -10% 30%, rgba(36,201,130,.10), transparent 60%),
+  radial-gradient(600px 400px at 60% 110%, rgba(110,149,255,.08), transparent 60%),
+  var(--ink);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(236,240,236,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(236,240,236,.028) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%)}
+a{color:var(--signal)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-.02em}
+h1{font-size:30px}h3{font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.04);cursor:pointer;font-weight:600;white-space:nowrap;transition:border-color .2s,transform .15s,background .2s}
+.btn:hover{border-color:rgba(242,169,59,.6);background:rgba(242,169,59,.06)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,var(--signal2),var(--signal));color:#1A1206;border-color:transparent;box-shadow:0 8px 24px -10px rgba(242,169,59,.8),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.danger{color:var(--red);border-color:rgba(255,122,122,.35)}
+.btn.sm{min-height:32px;padding:0 10px;font-size:12px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.in{width:100%;min-height:40px;padding:8px 12px;border-radius:12px;border:1.5px solid rgba(236,240,236,.18);background:rgba(4,16,11,.8);outline:none;transition:border-color .2s,box-shadow .2s}
+.in:focus{border-color:var(--signal);box-shadow:0 0 0 4px rgba(242,169,59,.14)}
+textarea.in{min-height:70px;resize:vertical}
+.glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(10,24,19,.72);border:1px solid var(--edge);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 60px -34px rgba(0,0,0,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.muted{color:var(--dim)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--edge)}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#login .glass{max-width:420px;width:100%;padding:36px;text-align:center;display:flex;flex-direction:column;gap:16px;border-color:rgba(242,169,59,.3)}
+#app{display:none;min-height:100vh}
+.shell{display:flex;flex-wrap:wrap;min-height:100vh}
+aside{flex:1 1 230px;max-width:250px;padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;border-right:1px solid var(--edge2);background:rgba(4,14,10,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+aside .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 20px;font:700 17px 'Space Grotesk',sans-serif}
+aside .brand i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;background:linear-gradient(135deg,var(--signal2),var(--signal) 55%,#C9781A);color:#1A1206;font-weight:800;box-shadow:0 8px 24px -8px rgba(242,169,59,.8)}
+aside .brand span{color:var(--signal)}
+.tab{position:relative;display:flex;align-items:center;gap:11px;min-height:44px;padding:0 12px;border-radius:12px;color:#B9C7BF;cursor:pointer;border:1px solid transparent;background:none;text-align:left;width:100%;font-weight:600;transition:background .2s,color .2s}
+.tab:hover{background:rgba(255,255,255,.04);color:#fff}
+.tab.on{background:linear-gradient(90deg,rgba(242,169,59,.18),rgba(242,169,59,.04));color:#fff;border-color:rgba(242,169,59,.35)}
+.tab.on::before{content:"";position:absolute;left:-14px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--signal);box-shadow:0 0 12px var(--signal)}
+.tab.on svg{color:var(--signal)}
+.tab svg{width:18px;height:18px;flex:none}
+aside .who{margin-top:auto;padding:14px 12px;font-size:12px;color:var(--dim);border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--edge2);overflow-wrap:anywhere}
+main{flex:999 1 560px;min-width:0;padding:26px clamp(14px,3vw,36px) 40px;display:flex;flex-direction:column;gap:20px;position:relative}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.hello{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat{padding:18px 18px 16px;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(242,169,59,.22)),transparent 70%);pointer-events:none}
+.stat .k{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);font-weight:600}
+.stat .k b{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--chip,rgba(242,169,59,.14));color:var(--chipc,var(--signal));font-size:13px}
+.stat .v{font:700 36px/1.1 'Space Grotesk',sans-serif;margin-top:10px;letter-spacing:-.03em}
+.stat .s{font-size:12px;color:var(--dim);margin-top:2px}
+.stat:nth-child(2){--glow:rgba(110,149,255,.22);--chip:rgba(110,149,255,.14);--chipc:var(--cobalt)}
+.stat:nth-child(3){--glow:rgba(95,224,166,.2);--chip:rgba(95,224,166,.12);--chipc:var(--green)}
+.stat:nth-child(4){--glow:rgba(183,156,255,.2);--chip:rgba(183,156,255,.14);--chipc:var(--violet)}
+.row2{display:flex;flex-wrap:wrap;gap:14px}
+.row2>*{flex:1 1 320px;min-width:0}
+.panel{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:120px 1fr 40px;gap:12px;align-items:center;font-size:13px}
+.bar .t{height:10px;border-radius:99px;background:rgba(255,255,255,.05);overflow:hidden}
+.bar .f{height:100%;border-radius:99px;background:linear-gradient(90deg,#C9781A,var(--signal),var(--signal2));box-shadow:0 0 12px rgba(242,169,59,.45);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar b{text-align:right;font-family:'JetBrains Mono',monospace}
+.spark{display:flex;align-items:flex-end;gap:5px;height:140px;padding-top:8px;border-bottom:1px solid var(--edge2)}
+.spark div{flex:1;min-width:6px;border-radius:7px 7px 2px 2px;background:linear-gradient(to top,rgba(242,169,59,.15),rgba(242,169,59,.95));position:relative;box-shadow:0 0 18px -4px rgba(242,169,59,.5);transition:height .8s cubic-bezier(.2,.8,.2,1),filter .2s}
+.spark div:hover{filter:brightness(1.25)}
+.spark div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--dim);white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters .in{width:auto;min-width:130px}
+.tablewrap{overflow:auto;max-height:70vh;border-radius:18px;border:1px solid var(--edge);background:rgba(6,18,13,.6)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:980px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--edge2);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);background:#0A1813;position:sticky;top:0;z-index:1}
+tbody tr{transition:background .15s}
+tbody tr:hover td{background:rgba(242,169,59,.04)}
+td .in{min-height:32px;padding:4px 8px;font-size:12px;border-radius:9px}
+.st-New{color:var(--signal);border-color:rgba(242,169,59,.5)}
+.st-Called{color:var(--cobalt);border-color:rgba(110,149,255,.5)}
+.st-Interested{color:var(--violet);border-color:rgba(183,156,255,.5)}
+.st-Converted{color:var(--green);border-color:rgba(95,224,166,.5)}
+.st-Not\ interested{color:var(--red);border-color:rgba(255,122,122,.5)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ccard{padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.ccard:hover{border-color:rgba(242,169,59,.4)}
+.ccard.hidden-card{opacity:.5}
+.ccard img.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#0b1a14;border:1px solid var(--edge2)}
+.ccard label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim)}
+.ccard .acts{display:flex;flex-wrap:wrap;gap:6px}
+.sec-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--edge);cursor:pointer;background:rgba(255,255,255,.03);font-weight:600;transition:all .2s}
+.chip.on{border-color:var(--signal);color:#1A1206;background:linear-gradient(180deg,var(--signal2),var(--signal));box-shadow:0 8px 20px -10px rgba(242,169,59,.8)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 18px;border-radius:14px;background:rgba(15,42,31,.95);border:1px solid rgba(95,224,166,.5);color:var(--green);font-weight:600;z-index:99;display:none;max-width:90vw;box-shadow:0 20px 40px -20px #000;backdrop-filter:blur(10px)}
+.toast.err{border-color:rgba(255,122,122,.6);color:var(--red);background:rgba(42,18,18,.95)}
+.qlist{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto;padding-right:4px}
+.q{padding:11px 13px;border-radius:13px;border:1px solid var(--edge2);background:rgba(255,255,255,.025)}
+.q .m{font-size:11px;color:var(--dim);margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--edge2);font-size:13px}
+.tags span b{color:var(--signal);margin-left:6px;font-family:'JetBrains Mono',monospace}
+.empty{padding:28px;text-align:center;color:var(--dim)}
+.view{display:none;flex-direction:column;gap:18px;animation:fadeUp .35s ease both}
+.view.on{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--green);font-weight:600}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(95,224,166,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(95,224,166,0)}100%{box-shadow:0 0 0 0 rgba(95,224,166,0)}}
+@media (max-width:760px){aside{position:static;height:auto;max-width:none;flex-basis:100%;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--edge2);padding:10px}aside .brand,aside .who{display:none}.tab{width:auto;white-space:nowrap}.tab.on::before{display:none}h1{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="glass">
+    <img src="logo-nav.webp" alt="Padhle India" style="height:52px;margin:0 auto">
+    <h1 style="font-size:24px">Admin panel</h1>
+    <p class="muted" id="login-msg" style="margin:0">Sign in with the Google account that has admin access.</p>
+    <button class="btn primary" id="btn-login" type="button">Sign in with Google</button>
+    <button class="btn" id="btn-logout-deny" type="button" style="display:none">Use another account</button>
+  </div>
+</div>
+
+<div id="app">
+<div class="shell">
+  <aside>
+    <div class="brand"><i>P</i>Padhle <span>Admin</span></div>
+    <button class="tab on" data-view="overview" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</button>
+    <button class="tab" data-view="leads" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Leads</button>
+    <button class="tab" data-view="content" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Site content</button>
+    <button class="tab" data-view="chat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chatbot insights</button>
+    <button class="tab" data-view="team" type="button" id="tab-team" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Team access</button>
+    <div class="who"><div id="who-email"></div><div id="who-role" style="color:var(--signal)"></div><button class="btn sm" id="btn-logout" type="button" style="margin-top:8px">Sign out</button></div>
+  </aside>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section class="view on" id="v-overview">
+      <div class="head"><div><div class="hello" id="ov-hello">Welcome back</div><h1>Overview</h1><div class="muted" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="live">Live from Firebase</span><span id="ov-updated">Loading…</span></div></div>
+        <button class="btn" id="btn-refresh" type="button">↻ Refresh</button></div>
+      <div class="grid" id="ov-stats"></div>
+      <div class="glass panel"><h3>New leads per day (last 14 days)</h3><div class="spark" id="ov-spark"></div><div style="height:12px"></div></div>
+      <div class="row2">
+        <div class="glass panel"><h3>Where leads come from</h3><div class="bars" id="ov-channels"></div></div>
+        <div class="glass panel"><h3>Leads by class</h3><div class="bars" id="ov-classes"></div></div>
+      </div>
+    </section>
+
+    <!-- LEADS -->
+    <section class="view" id="v-leads">
+      <div class="head"><div><h1>Leads</h1><div class="muted" id="ld-count"></div></div>
+        <button class="btn primary" id="btn-export" type="button">⤓ Export (Excel/CSV)</button></div>
+      <div class="filters">
+        <input class="in" id="f-q" type="search" placeholder="Search name, phone, email, message…" style="flex:1 1 220px">
+        <select class="in" id="f-type"><option value="">All forms</option><option>Notes form</option><option>Google login</option><option>Contact form</option></select>
+        <select class="in" id="f-status"><option value="">Any status</option></select>
+        <select class="in" id="f-channel"><option value="">Any source</option></select>
+        <select class="in" id="f-class"><option value="">Any class</option></select>
+        <select class="in" id="f-range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option></select>
+      </div>
+      <div class="tablewrap"><table><thead><tr><th>Date</th><th>Name</th><th>Phone / WhatsApp</th><th>Email</th><th>Class</th><th>Came from</th><th>Form</th><th>Message</th><th>Status</th><th>Assigned to</th><th>Notes</th></tr></thead><tbody id="ld-body"></tbody></table></div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="view" id="v-content">
+      <div class="head"><div><h1>Site content</h1><div class="muted">Change any card's title, thumbnail or link. "Save &amp; publish" updates the live site instantly.</div></div></div>
+      <div class="sec-tabs" id="ct-tabs"></div>
+      <div class="muted" id="ct-help"></div>
+      <div class="cards" id="ct-cards"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="btn" id="ct-add" type="button">＋ Add card</button>
+        <button class="btn primary" id="ct-save" type="button">Save &amp; publish</button>
+        <button class="btn danger" id="ct-reset" type="button">Reset this section to original</button>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="view" id="v-chat">
+      <div class="head"><div><h1>Chatbot insights</h1><div class="muted">Anonymous questions asked to ABHI Bhaiya AI (no names or numbers are stored).</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><select class="in" id="ch-range" style="width:auto"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select><button class="btn" id="ch-export" type="button">⤓ Export</button></div></div>
+      <div class="grid" id="ch-stats"></div>
+      <div class="glass panel"><h3>Questions per day</h3><div class="spark" id="ch-spark"></div><div style="height:12px"></div></div>
+      <div class="row2">
+        <div class="glass panel"><h3>Most asked topics</h3><div class="tags" id="ch-topics"></div><h3 style="margin-top:8px">Top words</h3><div class="tags" id="ch-words"></div></div>
+        <div class="glass panel"><h3>Latest questions</h3><div class="qlist" id="ch-list"></div></div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="view" id="v-team">
+      <div class="head"><div><h1>Team access</h1><div class="muted"><b>Viewer</b>: sees leads &amp; insights, can update lead status. <b>Editor</b>: also edits site content and deletes records.</div></div></div>
+      <div class="glass panel">
+        <div class="filters"><input class="in" id="tm-email" type="email" placeholder="teammate@gmail.com" style="flex:1 1 240px"><select class="in" id="tm-role"><option value="viewer">Viewer</option><option value="editor">Editor</option></select><button class="btn primary" id="tm-add" type="button">Add member</button></div>
+        <div id="tm-list"></div>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, query, orderBy, limit, where, Timestamp, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const OWNER = "raiabhinaykumar@gmail.com";
+const app = initializeApp({ apiKey: "AIzaSyDOIDBbvA0zLmCCyxjWE7vi1TjQi7hDjh0", authDomain: "padhle-india.firebaseapp.com", projectId: "padhle-india" });
+const auth = getAuth(app), db = getFirestore(app);
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let ME = { email: "", role: "" };
+
+function toast(msg, err) { const t = $("#toast"); t.textContent = msg; t.className = "toast" + (err ? " err" : ""); t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 3200); }
+const toDate = v => v instanceof Timestamp ? v.toDate() : (v && v.seconds ? new Date(v.seconds * 1000) : (v ? new Date(v) : null));
+const fmt = d => d ? d.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+const dayKey = d => d.toISOString().slice(0, 10);
+
+/* ------------------------------ AUTH ------------------------------ */
+$("#btn-login").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => { $("#login-msg").textContent = "Sign-in failed: " + e.message; });
+$("#btn-logout").onclick = $("#btn-logout-deny").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { $("#app").style.display = "none"; $("#login").style.display = "flex"; $("#btn-login").style.display = ""; $("#btn-logout-deny").style.display = "none"; return; }
+  const email = (user.email || "").toLowerCase();
+  let role = "";
+  if (email === OWNER) role = "owner";
+  else { try { const s = await getDoc(doc(db, "admins", email)); if (s.exists()) role = s.data().role || "viewer"; } catch (e) {} }
+  if (!role) {
+    $("#login-msg").innerHTML = `<b>${esc(email)}</b> does not have admin access. Ask the owner to add you under Team access.`;
+    $("#btn-login").style.display = "none"; $("#btn-logout-deny").style.display = ""; return;
+  }
+  ME = { email, role };
+  $("#who-email").textContent = email; $("#who-role").textContent = role.toUpperCase();
+  $("#tab-team").style.display = role === "owner" ? "" : "none";
+  $$("#ct-save,#ct-reset,#ct-add").forEach(b => b.disabled = !(role === "owner" || role === "editor"));
+  $("#login").style.display = "none"; $("#app").style.display = "block";
+  loadAll();
+});
+
+$$(".tab").forEach(t => t.onclick = () => {
+  $$(".tab").forEach(x => x.classList.toggle("on", x === t));
+  $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + t.dataset.view));
+  if (t.dataset.view === "content" && !CT.loaded) loadContent();
+  if (t.dataset.view === "chat" && !CH.loaded) loadChat();
+  if (t.dataset.view === "team") loadTeam();
+});
+$("#btn-refresh").onclick = () => loadAll();
+
+/* ------------------------------ LEADS ------------------------------ */
+const STATUSES = ["New", "Called", "Interested", "Converted", "Not interested"];
+let LEADS = [];
+const SRC_COLS = [
+  { col: "Leads_Onboarding", type: "Notes form", ts: "timestamp", map: d => ({ name: "", phone: d.whatsapp, email: "", cls: /^\d+$/.test(String(d.targetClass || "")) ? "Class " + d.targetClass : (d.targetClass === "olympiad" ? "Olympiad/JEE" : d.targetClass), msg: "" }) },
+  { col: "Users", type: "Google login", ts: "joinedAt", map: d => ({ name: d.name, phone: d.phoneNumber, email: d.email, cls: d.studentClass, msg: "" }) },
+  { col: "Contact_Messages", type: "Contact form", ts: "timestamp", map: d => ({ name: d.name, phone: d.phone, email: d.email, cls: "", msg: d.message }) }
+];
+async function loadLeads() {
+  const out = [];
+  await Promise.all(SRC_COLS.map(async s => {
+    try {
+      const snap = await getDocs(query(collection(db, s.col), orderBy(s.ts, "desc"), limit(1500)));
+      snap.forEach(d => { const x = d.data(); out.push({ id: d.id, col: s.col, type: s.type, date: toDate(x[s.ts]), channel: x.channel || "Not tracked (old lead)", utm: x.utm_campaign || "", status: x.status || "New", assignee: x.assignee || "", notes: x.notes || "", ...s.map(x) }); });
+    } catch (e) { console.warn(s.col, e); toast("Could not read " + s.col + ": " + e.code, true); }
+  }));
+  LEADS = out.sort((a, b) => (b.date || 0) - (a.date || 0));
+}
+function fillFilter(sel, values, label) {
+  const cur = sel.value; sel.innerHTML = `<option value="">${label}</option>` + [...new Set(values)].filter(Boolean).sort().map(v => `<option>${esc(v)}</option>`).join(""); sel.value = cur;
+}
+function filteredLeads() {
+  const q = $("#f-q").value.trim().toLowerCase(), t = $("#f-type").value, st = $("#f-status").value, ch = $("#f-channel").value, cl = $("#f-class").value, r = +$("#f-range").value;
+  const since = r ? Date.now() - r * 864e5 : 0;
+  return LEADS.filter(l => (!t || l.type === t) && (!st || l.status === st) && (!ch || l.channel === ch) && (!cl || (l.cls || "") === cl)
+    && (!since || (l.date && +l.date >= since))
+    && (!q || [l.name, l.phone, l.email, l.msg, l.notes].join(" ").toLowerCase().includes(q)));
+}
+function renderLeads() {
+  fillFilter($("#f-status"), STATUSES, "Any status");
+  fillFilter($("#f-channel"), LEADS.map(l => l.channel), "Any source");
+  fillFilter($("#f-class"), LEADS.map(l => l.cls), "Any class");
+  const rows = filteredLeads();
+  $("#ld-count").textContent = `${rows.length} shown · ${LEADS.length} total`;
+  const canEdit = !!ME.role;
+  $("#ld-body").innerHTML = rows.length ? rows.slice(0, 600).map(l => `<tr data-k="${l.col}/${l.id}">
+    <td>${fmt(l.date)}</td><td>${esc(l.name) || "—"}</td>
+    <td>${l.phone ? `<a href="https://wa.me/91${esc(String(l.phone).replace(/\D/g, "").slice(-10))}" target="_blank" rel="noopener">${esc(l.phone)}</a>` : "—"}</td>
+    <td>${esc(l.email) || "—"}</td><td>${esc(l.cls) || "—"}</td><td>${esc(l.channel)}${l.utm ? `<div class="muted" style="font-size:11px">${esc(l.utm)}</div>` : ""}</td>
+    <td>${esc(l.type)}</td><td style="max-width:260px;white-space:normal">${esc(l.msg).slice(0, 300) || "—"}</td>
+    <td><select class="in pill st-${esc(l.status)}" data-f="status" ${canEdit ? "" : "disabled"}>${STATUSES.map(s => `<option ${s === l.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+    <td><input class="in" data-f="assignee" value="${esc(l.assignee)}" placeholder="Name" style="min-width:110px"></td>
+    <td><input class="in" data-f="notes" value="${esc(l.notes)}" placeholder="Add note" style="min-width:160px"></td></tr>`).join("")
+    : `<tr><td colspan="11" class="empty">No leads match these filters.</td></tr>`;
+}
+["#f-q", "#f-type", "#f-status", "#f-channel", "#f-class", "#f-range"].forEach(s => $(s).addEventListener("input", renderLeads));
+$("#ld-body").addEventListener("change", async e => {
+  const el = e.target.closest("[data-f]"); if (!el) return;
+  const tr = el.closest("tr"), [col, id] = tr.dataset.k.split("/"), f = el.dataset.f;
+  try {
+    await updateDoc(doc(db, col, id), { [f]: el.value, updatedAt: serverTimestamp(), updatedBy: ME.email });
+    const l = LEADS.find(x => x.col === col && x.id === id); if (l) l[f] = el.value;
+    if (f === "status") el.className = "in pill st-" + el.value;
+    toast("Saved");
+  } catch (err) { toast("Not saved: " + err.code, true); }
+});
+function downloadCSV(name, header, rows) {
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csv = "﻿" + [header.map(q).join(","), ...rows.map(r => r.map(q).join(","))].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$("#btn-export").onclick = () => {
+  const rows = filteredLeads();
+  downloadCSV(`padhle-leads-${dayKey(new Date())}.csv`, ["Date", "Name", "Phone", "Email", "Class", "Came from", "Campaign", "Form", "Message", "Status", "Assigned to", "Notes"],
+    rows.map(l => [l.date ? l.date.toLocaleString("en-IN") : "", l.name, l.phone, l.email, l.cls, l.channel, l.utm, l.type, l.msg, l.status, l.assignee, l.notes]));
+};
+
+/* ------------------------------ OVERVIEW ------------------------------ */
+function barList(el, counts) {
+  const arr = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8), max = Math.max(1, ...arr.map(a => a[1]));
+  el.innerHTML = arr.length ? arr.map(([k, v]) => `<div class="bar"><span title="${esc(k)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)}</span><div class="t"><div class="f" style="width:${(v / max * 100).toFixed(1)}%"></div></div><b>${v}</b></div>`).join("") : `<div class="empty">No data yet</div>`;
+}
+function countUp(root) {
+  $$("[data-count]", root).forEach(el => {
+    const end = +el.dataset.count || 0, t0 = performance.now(), dur = 700;
+    const step = t => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString("en-IN"); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+function spark(el, dates, days = 14) {
+  const buckets = []; for (let i = days - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5); buckets.push({ k: dayKey(d), label: d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }), n: 0 }); }
+  const idx = Object.fromEntries(buckets.map((b, i) => [b.k, i]));
+  dates.forEach(d => { if (!d) return; const i = idx[dayKey(d)]; if (i != null) buckets[i].n++; });
+  const max = Math.max(1, ...buckets.map(b => b.n));
+  el.innerHTML = buckets.map((b, i) => `<div title="${b.label}: ${b.n}" style="height:${Math.max(3, b.n / max * 100)}%">${i % 2 === 0 || days <= 7 ? `<span>${b.label}</span>` : ""}</div>`).join("");
+}
+function renderOverview() {
+  const now = Date.now(), within = d => l => l.date && now - l.date <= d * 864e5;
+  const today = LEADS.filter(l => l.date && dayKey(l.date) === dayKey(new Date())).length;
+  const w = LEADS.filter(within(7)), m = LEADS.filter(within(30));
+  const fresh = LEADS.filter(l => l.status === "New").length;
+  $("#ov-stats").innerHTML = [
+    ["Leads today", today, ""], ["Last 7 days", w.length, `${w.filter(l => l.type === "Contact form").length} contact messages`],
+    ["Last 30 days", m.length, `${m.filter(l => l.type === "Notes form").length} notes-form leads`], ["Waiting for a call", fresh, "status = New"]
+  ].map(([k, v, s], i) => `<div class="glass stat"><div class="k"><b>${["◎", "↗", "✦", "☎"][i]}</b>${k}</div><div class="v" data-count="${v}">0</div><div class="s">${s}</div></div>`).join("");
+  countUp($("#ov-stats"));
+  const h = new Date().getHours();
+  $("#ov-hello").textContent = (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening") + (ME.role === "owner" ? ", Abhi Bhaiya" : "");
+  spark($("#ov-spark"), LEADS.map(l => l.date));
+  const ch = {}, cl = {}; m.forEach(l => { ch[l.channel] = (ch[l.channel] || 0) + 1; cl[l.cls || "Not given"] = (cl[l.cls || "Not given"] || 0) + 1; });
+  barList($("#ov-channels"), ch); barList($("#ov-classes"), cl);
+  $("#ov-updated").textContent = "Updated " + new Date().toLocaleTimeString("en-IN") + " · bars show last 30 days";
+}
+async function loadAll() { $("#ov-updated").textContent = "Loading…"; await loadLeads(); renderOverview(); renderLeads(); }
+
+/* ------------------------------ SITE CONTENT ------------------------------ */
+const SECTIONS = {
+  programs: { name: "Batches (Featured Courses)", fields: ["title", "desc", "tag", "link", "img"], help: "The 4 batch cards. Link = Enroll Now button." },
+  featured_videos: { name: "Most Watched Classes (YouTube)", fields: ["title", "url", "tag", "badge", "views", "img"], help: "Paste any YouTube video or playlist link. Thumbnail is automatic for video links; for a pure playlist link, upload one." },
+  channels: { name: "YouTube channels", fields: ["title", "desc", "link", "img"], help: "Channel cards in the Free Lectures section. Image = channel logo." },
+  resources: { name: "Study resources", fields: ["title", "desc", "link"], help: "Notes / PYQ / library cards. Link = the button." }
+};
+const LABELS = { title: "Title", desc: "Description", tag: "Small label", link: "Link (URL)", url: "YouTube link", badge: "Badge (e.g. Most Loved)", views: "Meta (e.g. 14 videos)", img: "Thumbnail" };
+const CT = { loaded: false, sec: "programs", defaults: {}, data: {} };
+
+async function siteDefaults() {
+  const html = await (await fetch("/", { cache: "no-store" })).text();
+  const dom = new DOMParser().parseFromString(html, "text/html");
+  const out = {};
+  ["programs", "channels", "resources"].forEach(g => {
+    out[g] = $$(`[data-cms-group="${g}"] > [data-cms-id]`, dom).map(c => {
+      const v = f => c.querySelector(`[data-cms="${f}"]`);
+      return { title: v("title")?.textContent.trim() || "", desc: v("desc")?.textContent.trim() || "", tag: v("tag")?.textContent.trim() || "",
+        link: c.hasAttribute("data-cms-self") ? c.getAttribute("href") : (v("link")?.getAttribute("href") || ""), img: v("img")?.getAttribute("src") || "" };
+    });
+  });
+  // featured videos array lives in a script: read title/url/tag/badge/views/thumb pairs
+  const m = html.match(/const featuredVideos = window\.__featuredVideos = \[([\s\S]*?)\n\s*\];/);
+  const thumbs = Object.fromEntries([...html.matchAll(/(card\d): "([^"]+)"/g)].map(x => [x[1], x[2]]));
+  out.featured_videos = m ? [...m[1].matchAll(/\{([\s\S]*?)\}/g)].map(b => {
+    const g = k => (b[1].match(new RegExp(k + ':\\s*"([^"]*)"')) || [])[1] || "";
+    const t = (b[1].match(/thumb:\s*FEATURED_THUMBS\.(card\d)/) || [])[1];
+    return { title: g("title"), url: g("url"), tag: g("tag"), badge: g("badge"), views: g("views"), img: t ? thumbs[t] || "" : "" };
+  }) : [];
+  return out;
+}
+async function loadContent() {
+  try {
+    CT.defaults = await siteDefaults();
+    const snap = await getDocs(collection(db, "site_content"));
+    snap.forEach(d => { CT.data[d.id] = d.data().items; });
+    CT.loaded = true;
+    $("#ct-tabs").innerHTML = Object.entries(SECTIONS).map(([k, s]) => `<button class="chip ${k === CT.sec ? "on" : ""}" data-sec="${k}" type="button">${s.name}${CT.data[k] ? " •" : ""}</button>`).join("");
+    $$("#ct-tabs .chip").forEach(b => b.onclick = () => { CT.sec = b.dataset.sec; $$("#ct-tabs .chip").forEach(x => x.classList.toggle("on", x === b)); renderCards(); });
+    renderCards();
+  } catch (e) { toast("Could not load content: " + e.message, true); }
+}
+function working() { const s = CT.sec; if (!CT.data[s]) CT.data[s] = JSON.parse(JSON.stringify(CT.defaults[s] || [])); return CT.data[s]; }
+function renderCards() {
+  const s = SECTIONS[CT.sec], items = CT.data[CT.sec] || CT.defaults[CT.sec] || [];
+  $("#ct-help").textContent = s.help + (CT.data[CT.sec] ? " (This section has saved edits.)" : " (Showing the original site content.)");
+  $("#ct-cards").innerHTML = items.map((it, i) => `<div class="glass ccard ${it.hidden ? "hidden-card" : ""}" data-i="${i}">
+    ${s.fields.includes("img") ? `<img class="thumb" src="${esc(it.img || thumbFromUrl(it.url) || "")}" alt="">` : ""}
+    ${s.fields.filter(f => f !== "img").map(f => `<label>${LABELS[f]}${f === "desc" ? `<textarea class="in" data-f="${f}">${esc(it[f])}</textarea>` : `<input class="in" data-f="${f}" value="${esc(it[f])}">`}</label>`).join("")}
+    ${s.fields.includes("img") ? `<label>Thumbnail image URL (or upload)<input class="in" data-f="img" value="${esc(String(it.img || "").startsWith("data:") ? "(uploaded image)" : it.img || "")}"></label>
+      <input type="file" accept="image/*" data-upload hidden>` : ""}
+    <div class="acts">
+      ${s.fields.includes("img") ? `<button class="btn sm" data-act="upload" type="button">↑ Upload thumbnail</button>` : ""}
+      <button class="btn sm" data-act="up" type="button" ${i === 0 ? "disabled" : ""}>↑</button>
+      <button class="btn sm" data-act="down" type="button" ${i === items.length - 1 ? "disabled" : ""}>↓</button>
+      <button class="btn sm" data-act="hide" type="button">${it.hidden ? "Show on site" : "Hide"}</button>
+      <button class="btn sm danger" data-act="del" type="button">Delete</button>
+    </div></div>`).join("") || `<div class="empty">No cards found.</div>`;
+}
+function thumbFromUrl(u) { const m = String(u || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : ""; }
+$("#ct-cards").addEventListener("input", e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const i = +e.target.closest(".ccard").dataset.i, it = working()[i];
+  if (f === "img" && e.target.value === "(uploaded image)") return;
+  it[f] = e.target.value;
+  if (f === "img" || f === "url") { const im = e.target.closest(".ccard").querySelector(".thumb"); if (im) im.src = it.img || thumbFromUrl(it.url); }
+});
+$("#ct-cards").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const card = b.closest(".ccard"), i = +card.dataset.i, list = working();
+  const act = b.dataset.act;
+  if (act === "upload") { card.querySelector("[data-upload]").click(); return; }
+  if (act === "up" && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
+  if (act === "down" && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
+  if (act === "hide") list[i].hidden = !list[i].hidden;
+  if (act === "del") { if (!confirm("Delete this card from the site?")) return; list.splice(i, 1); }
+  renderCards();
+});
+$("#ct-cards").addEventListener("change", async e => {
+  if (!e.target.matches("[data-upload]")) return;
+  const file = e.target.files[0]; if (!file) return;
+  const i = +e.target.closest(".ccard").dataset.i;
+  try { working()[i].img = await shrink(file); renderCards(); toast("Thumbnail ready — click Save & publish"); }
+  catch (err) { toast("Could not read image", true); }
+});
+function shrink(file, maxW = 720) {
+  return new Promise((res, rej) => {
+    const img = new Image(); img.onload = () => {
+      const sc = Math.min(1, maxW / img.width), c = document.createElement("canvas");
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      let q = 0.8, url = c.toDataURL("image/webp", q);
+      while (url.length > 160000 && q > 0.4) { q -= 0.1; url = c.toDataURL("image/webp", q); }
+      URL.revokeObjectURL(img.src); res(url);
+    }; img.onerror = rej; img.src = URL.createObjectURL(file);
+  });
+}
+$("#ct-add").onclick = () => {
+  const list = working(), f = SECTIONS[CT.sec].fields;
+  list.push(Object.fromEntries(f.map(k => [k, k === "title" ? "New card" : ""]))); renderCards();
+  $("#ct-cards").lastElementChild?.scrollIntoView({ behavior: "smooth", block: "center" });
+};
+$("#ct-save").onclick = async () => {
+  const items = working().map(x => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined)));
+  const size = JSON.stringify(items).length;
+  if (size > 950000) { toast("Too many uploaded images in this section — use image URLs for some cards.", true); return; }
+  try { await setDoc(doc(db, "site_content", CT.sec), { items, updatedAt: serverTimestamp(), updatedBy: ME.email }); toast("Published ✓ — live on the site now"); loadContent(); }
+  catch (e) { toast("Not saved: " + e.code, true); }
+};
+$("#ct-reset").onclick = async () => {
+  if (!confirm("Remove all saved edits for this section and go back to the original site content?")) return;
+  try { await deleteDoc(doc(db, "site_content", CT.sec)); delete CT.data[CT.sec]; toast("Section reset to original"); loadContent(); }
+  catch (e) { toast("Not reset: " + e.code, true); }
+};
+
+/* ------------------------------ CHAT INSIGHTS ------------------------------ */
+const CH = { loaded: false, rows: [] };
+const STOP = new Set("a an the is are was were be to of in on for and or but with this that it its as at by from how what why when which who kya hai hain ka ki ke ko se me mein mai main ye yeh woh vo aur ya to toh bhi nahi kaise kyu kyun karo kare karna kar batao samjhao bata samjha please pls plz sir bhaiya bhai abhi do de ek is us i me my you your can explain question answer find solve".split(" "));
+const TOPICS = { "Trigonometry": /trig|sin|cos|tan|cot|sec|cosec/i, "Quadratic equations": /quadratic|discriminant|roots?\b/i, "Polynomials": /polynomial|zeroes|zeros/i, "AP (progressions)": /\bap\b|arithmetic progression|nth term|common difference/i,
+  "Real numbers / HCF-LCM": /hcf|lcm|real number|irrational|euclid/i, "Coordinate geometry": /coordinate|distance formula|section formula|midpoint/i, "Triangles / similarity": /triangle|similar|pythagoras|bpt/i,
+  "Circles": /circle|tangent/i, "Surface area & volume": /surface area|volume|cylinder|cone|sphere|hemisphere/i, "Statistics": /mean|median|mode|statistic/i, "Probability": /probability|dice|coin|cards?\b/i,
+  "Linear equations": /linear equation|pair of linear|substitution|elimination/i, "Number systems": /number system|rational/i, "Physics": /force|motion|current|voltage|lens|mirror|light|electric/i, "Chemistry": /acid|base|salt|reaction|carbon|metal/i };
+async function loadChat() {
+  const days = +$("#ch-range").value;
+  try {
+    const since = Timestamp.fromDate(new Date(Date.now() - Math.max(days, 14) * 864e5));
+    const snap = await getDocs(query(collection(db, "Chat_Logs"), where("ts", ">=", since), orderBy("ts", "desc"), limit(3000)));
+    CH.rows = []; snap.forEach(d => { const x = d.data(); CH.rows.push({ ...x, date: toDate(x.ts) }); }); CH.loaded = true;
+  } catch (e) { toast("Could not read chat logs: " + e.code, true); }
+  renderChat();
+}
+function renderChat() {
+  const days = +$("#ch-range").value, cut = days === 1 ? new Date(new Date().toDateString()) : new Date(Date.now() - days * 864e5);
+  const rows = CH.rows.filter(r => r.date && r.date >= cut);
+  const voice = rows.filter(r => r.voice).length, img = rows.filter(r => r.hasImage).length;
+  const cls = {}; rows.forEach(r => cls[r.cls || "—"] = (cls[r.cls || "—"] || 0) + 1);
+  const topCls = Object.entries(cls).sort((a, b) => b[1] - a[1])[0];
+  $("#ch-stats").innerHTML = [["Questions", rows.length], ["Asked by voice", voice], ["With a photo", img], ["Top class", topCls ? topCls[0] : "—"]]
+    .map(([k, v]) => `<div class="glass stat"><div class="k">${k}</div><div class="v" style="${typeof v === "string" ? "font-size:20px" : ""}">${esc(v)}</div></div>`).join("");
+  spark($("#ch-spark"), CH.rows.map(r => r.date));
+  const tc = {}; rows.forEach(r => { for (const [t, re] of Object.entries(TOPICS)) if (re.test(r.q || "")) tc[t] = (tc[t] || 0) + 1; });
+  $("#ch-topics").innerHTML = Object.entries(tc).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([t, n]) => `<span>${esc(t)}<b>${n}</b></span>`).join("") || `<span class="muted">No data yet</span>`;
+  const wc = {}; rows.forEach(r => String(r.q || "").toLowerCase().replace(/[^a-z0-9ऀ-ॿ ]/g, " ").split(/\s+/).forEach(w => { if (w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w)) wc[w] = (wc[w] || 0) + 1; }));
+  $("#ch-words").innerHTML = Object.entries(wc).sort((a, b) => b[1] - a[1]).slice(0, 20).map(([w, n]) => `<span>${esc(w)}<b>${n}</b></span>`).join("") || `<span class="muted">No data yet</span>`;
+  $("#ch-list").innerHTML = rows.slice(0, 80).map(r => `<div class="q">${esc(r.q)}<div class="m">${fmt(r.date)} · ${esc(r.cls || "")} · ${esc(r.lang || "")}${r.voice ? " · 🎤 voice" : ""}${r.hasImage ? " · 📷 photo" : ""}${r.channel ? " · from " + esc(r.channel) : ""}</div></div>`).join("") || `<div class="empty">No questions in this period yet.</div>`;
+}
+$("#ch-range").onchange = () => { CH.loaded ? renderChat() : loadChat(); if (+$("#ch-range").value > 14) loadChat(); };
+$("#ch-export").onclick = () => downloadCSV(`padhle-chat-questions-${dayKey(new Date())}.csv`, ["Date", "Question", "Class", "Language", "Voice", "Photo", "Came from"],
+  CH.rows.map(r => [r.date ? r.date.toLocaleString("en-IN") : "", r.q, r.cls, r.lang, r.voice ? "yes" : "", r.hasImage ? "yes" : "", r.channel]));
+
+/* ------------------------------ TEAM ------------------------------ */
+async function loadTeam() {
+  if (ME.role !== "owner") return;
+  try {
+    const snap = await getDocs(collection(db, "admins")); const rows = []; snap.forEach(d => rows.push({ email: d.id, ...d.data() }));
+    $("#tm-list").innerHTML = `<div class="tablewrap"><table style="min-width:0"><thead><tr><th>Email</th><th>Role</th><th></th></tr></thead><tbody>
+      <tr><td>${esc(OWNER)}</td><td>Owner</td><td></td></tr>
+      ${rows.map(r => `<tr><td>${esc(r.email)}</td><td>${esc(r.role)}</td><td><button class="btn sm danger" data-rm="${esc(r.email)}" type="button">Remove</button></td></tr>`).join("")}</tbody></table></div>`;
+    $$("[data-rm]").forEach(b => b.onclick = async () => { if (!confirm("Remove " + b.dataset.rm + "?")) return; await deleteDoc(doc(db, "admins", b.dataset.rm)); toast("Removed"); loadTeam(); });
+  } catch (e) { toast("Could not load team: " + e.code, true); }
+}
+$("#tm-add").onclick = async () => {
+  const email = $("#tm-email").value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast("Enter a valid email", true); return; }
+  try { await setDoc(doc(db, "admins", email), { role: $("#tm-role").value, addedAt: serverTimestamp(), addedBy: ME.email }); $("#tm-email").value = ""; toast("Added — they can sign in now"); loadTeam(); }
+  catch (e) { toast("Not added: " + e.code, true); }
+};
+</script>
+</body>
+</html>

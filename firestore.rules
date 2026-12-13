@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function email() { return signedIn() ? request.auth.token.email : ''; }
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
+    function isOwner() { return verified() && email() == 'raiabhinaykumar@gmail.com'; }
+    function teamDoc() { return /databases/$(database)/documents/admins/$(email()); }
+    function isTeam() { return verified() && exists(teamDoc()); }
+    function isAdmin() { return isOwner() || isTeam(); }
+    function isEditor() { return isOwner() || (isTeam() && get(teamDoc()).data.role == 'editor'); }
+    function shortStr(v, n) { return v is string && v.size() <= n; }
+    function optStr(d, k, n) { return !(k in d) || shortStr(d[k], n); }
+    function sourceOk(d) { return optStr(d, 'channel', 60) && optStr(d, 'utm_source', 120) && optStr(d, 'utm_medium', 120) && optStr(d, 'utm_campaign', 160) && optStr(d, 'referrer', 200) && optStr(d, 'landing', 300) && optStr(d, 'device', 20); }
+    function onlyLeadMeta() { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'notes', 'assignee', 'updatedAt', 'updatedBy']); }
+    function leadOk(d) { return d.size() <= 20 && shortStr(d.whatsapp, 20) && optStr(d, 'targetClass', 40) && optStr(d, 'source', 60) && sourceOk(d); }
+    function contactOk(d) { return d.size() <= 20 && shortStr(d.name, 100) && shortStr(d.email, 200) && shortStr(d.phone, 20) && shortStr(d.message, 3000) && sourceOk(d); }
+    function chatOk(d) { return d.keys().hasOnly(['q', 'cls', 'lang', 'hasImage', 'voice', 'channel', 'ts']) && shortStr(d.q, 500) && shortStr(d.cls, 60) && shortStr(d.lang, 30) && optStr(d, 'channel', 60); }
+    function ownProfile(uid) { return signedIn() && request.auth.uid == uid && request.resource.data.size() <= 25 && sourceOk(request.resource.data); }
+
+    match /admins/{memberEmail} {
+      allow read: if isOwner() || (verified() && email() == memberEmail);
+      allow write: if isOwner();
+    }
+    match /site_content/{docId} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+    match /Leads_Onboarding/{id} {
+      allow create: if leadOk(request.resource.data);
+      allow read: if isAdmin();
+      allow update: if isAdmin() && onlyLeadMeta();
+      allow delete: if isEditor();
+    }
+    match /Contact_Messages/{id} {
+      allow create: if contactOk(request.resource.data);
+      allow read: if isAdmin();
+      allow update: if isAdmin() && onlyLeadMeta();
+      allow delete: if isEditor();
+    }
+    match /Users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create: if ownProfile(uid);
+      allow update: if ownProfile(uid) || (isAdmin() && onlyLeadMeta());
+      allow delete: if isEditor();
+    }
+    match /Chat_Logs/{id} {
+      allow create: if chatOk(request.resource.data);
+      allow read: if isAdmin();
+      allow delete: if isEditor();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
