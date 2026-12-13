@@ -5118,6 +5118,7 @@ transform-origin: center center;
                 voiceOverlay.classList.remove('is-idle', 'is-listening', 'is-thinking');
                 voiceOverlay.classList.add('is-' + state);
                 if (voiceStatus) voiceStatus.textContent = VOICE_STATUS_TEXT[state] || '';
+                if (state === 'listening' && voiceTranscript) voiceTranscript.setAttribute('data-hint', 'Boliye… main sun raha hoon');
                 if (state !== 'listening') setVoiceLevel(0);
             }
 
@@ -5229,6 +5230,7 @@ transform-origin: center center;
                 setMicBusyState(true);
                 if (chatInput) chatInput.placeholder = "🎙️ Sun raha hoon... bolo!";
                 if (voiceModeActive) setVoiceState('listening');
+                startLiveCaptions();
                 startSilenceWatcher(mediaStream);
 
                 // Absolute safety net regardless of the silence watcher.
@@ -5237,8 +5239,40 @@ transform-origin: center center;
                 }, MAX_RECORDING_MS);
             }
 
+            // v2: live captions — the browser's own speech recognition shows the words
+            // on screen WHILE the student speaks (Chrome/Edge/Safari). Whisper still
+            // produces the final text, so accuracy is unchanged; this is only a preview.
+            let liveRec = null, liveText = '';
+            function startLiveCaptions() {
+                liveText = '';
+                const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                // iPhone/iPad: two things using the mic at once can cut the recording, so skip there
+                if (!SR || !voiceModeActive || /iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+                try {
+                    liveRec = new SR();
+                    liveRec.lang = 'en-IN';
+                    liveRec.interimResults = true;
+                    liveRec.continuous = true;
+                    liveRec.onresult = (e) => {
+                        let fin = '', interim = '';
+                        for (let i = 0; i < e.results.length; i++) {
+                            const t = e.results[i][0].transcript;
+                            if (e.results[i].isFinal) fin += t + ' '; else interim += t;
+                        }
+                        liveText = (fin + interim).trim();
+                        if (voiceModeActive && liveText) setVoiceTranscript(liveText);
+                    };
+                    liveRec.onerror = () => {};
+                    liveRec.start();
+                } catch (e) { liveRec = null; }
+            }
+            function stopLiveCaptions() {
+                if (liveRec) { try { liveRec.stop(); } catch (e) {} liveRec = null; }
+            }
+
             function stopRecording() {
                 if (!isRecording || !mediaRecorder) return;
+                stopLiveCaptions();
                 clearTimeout(recordingTimeoutId);
                 stopSilenceWatcher();
                 isRecording = false;
@@ -5309,7 +5343,10 @@ transform-origin: center center;
             async function handleRecordingStopped() {
                 setMicBusyState(true); // keep the busy visual on while transcribing
                 if (chatInput) chatInput.placeholder = "⏳ Samajh raha hoon...";
-                if (voiceModeActive) setVoiceState('thinking');
+                if (voiceModeActive) {
+                    setVoiceState('thinking');
+                    if (voiceTranscript) voiceTranscript.setAttribute('data-hint', 'Aapki awaaz samajh raha hoon…');
+                }
                 const usedMimeType = (mediaRecorder && mediaRecorder.mimeType) || 'audio/webm';
                 let blob = new Blob(recordedChunks, { type: usedMimeType });
                 recordedChunks = [];

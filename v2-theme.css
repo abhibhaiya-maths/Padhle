@@ -339,3 +339,50 @@ footer .max-w-md{ max-width: 34rem !important; }
 /* about: quote card content sits together, no empty middle */
 .v2-quote{ justify-content: center !important; gap: 18px !important; }
 .v2-quote figcaption{ margin-top: 8px !important; }
+
+/* =====================================================================
+   VOICE MODE ORB — "living core": plasma sphere + orbiting arc rings.
+   Reacts to the mic level (--vo-level, 0–1) set by the existing code.
+   ===================================================================== */
+#voice-overlay .vo-core{
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,.85) 0%, rgba(255,226,170,.55) 12%, transparent 34%),
+    radial-gradient(circle at 50% 55%, #F2A93B 0%, #C66A12 42%, #3A1A06 78%, #120803 100%) !important;
+  box-shadow:
+    0 0 calc(30px + var(--vo-level,0) * 60px) rgba(242,169,59,.55),
+    0 0 90px rgba(76,124,255,.25),
+    inset 0 -10px 24px rgba(0,0,0,.45), inset 0 6px 18px rgba(255,255,255,.18) !important;
+  overflow: hidden; position: relative;
+  transform: scale(calc(1 + var(--vo-level,0) * .14));
+  transition: transform .08s linear, box-shadow .12s linear;
+}
+#voice-overlay .vo-core::before{ /* swirling plasma */
+  content: ""; position: absolute; inset: -30%;
+  background: conic-gradient(from 0deg, transparent 0 20%, rgba(110,200,255,.55) 28%, transparent 38%, rgba(255,214,140,.6) 55%, transparent 66%, rgba(183,156,255,.5) 80%, transparent 90%);
+  filter: blur(6px); mix-blend-mode: screen; animation: v2Spin 5s linear infinite;
+}
+#voice-overlay .vo-core::after{ /* fine scan lines for a sci-fi texture */
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 4px);
+  mix-blend-mode: overlay;
+}
+#voice-overlay .vo-halo{
+  border: 0 !important; background: none !important;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+}
+#voice-overlay .vo-halo::before{
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(242,169,59,0) 0deg, rgba(242,169,59,.95) 60deg, rgba(242,169,59,0) 120deg, rgba(110,200,255,0) 180deg, rgba(110,200,255,.85) 240deg, rgba(110,200,255,0) 300deg);
+}
+#voice-overlay .vo-halo-1::before{ animation: v2Spin 3.2s linear infinite; }
+#voice-overlay .vo-halo-2::before{ animation: v2Spin 5.5s linear infinite reverse; opacity: .8; }
+#voice-overlay .vo-halo-3::before{ animation: v2Spin 9s linear infinite; opacity: .55; }
+#voice-overlay.is-listening .vo-halo-1::before{ animation-duration: 1.4s; }
+#voice-overlay.is-listening .vo-halo-2::before{ animation-duration: 2.4s; }
+#voice-overlay.is-thinking .vo-core::before{ animation-duration: 1.2s; }
+#voice-overlay.is-thinking .vo-halo::before{ animation-duration: 1s; filter: hue-rotate(40deg); }
+@keyframes v2Spin{ to{ transform: rotate(360deg); } }
+#voice-overlay .vo-transcript{ font-size: 15px; color: #fff; text-shadow: 0 0 18px rgba(242,169,59,.25); }
+#voice-overlay .vo-transcript:empty::before{ color: rgba(236,240,236,.5); font-style: italic; }
+@media (prefers-reduced-motion: reduce){ #voice-overlay .vo-core::before, #voice-overlay .vo-halo::before{ animation: none !important; } }
