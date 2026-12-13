@@ -189,7 +189,26 @@
   }
 
   window.__piCMS = { applyGroup: applyGroup, applyFeatured: applyFeatured };
-  function start() { initNav(); loadCMS(); }
+
+  /* ---------------- 4. CHAT TEASER: auto-close at the very bottom of the page ---------------- */
+  // The "Ask Abhi Bhaiya AI" bubble sits over the footer links once you reach the end of
+  // the page. It stays open everywhere else (closable by hand); at the bottom it closes itself.
+  function initTeaserAutoClose() {
+    function check() {
+      var t = document.getElementById("chat-teaser");
+      if (!t || t.classList.contains("hidden") || getComputedStyle(t).display === "none") return;
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 160;
+      if (!atBottom) return;
+      var x = document.getElementById("chat-teaser-close");
+      if (x) x.click(); else t.classList.add("hidden");
+    }
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    // the bubble appears on a timer: also check the moment it shows up
+    var t = document.getElementById("chat-teaser");
+    if (t && window.MutationObserver) new MutationObserver(check).observe(t, { attributes: true, attributeFilter: ["class", "style"] });
+  }
+  function start() { initNav(); loadCMS(); initTeaserAutoClose(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();

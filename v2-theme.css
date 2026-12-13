@@ -271,11 +271,12 @@ section p, footer p, .card p, .fv-card p, .ncert-card p, .v2-sh-p, .v2-quote blo
 
 /* ---------- keep the floating chatbot button off the footer links ---------- */
 /* desktop/tablet: leave a lane on the right of the legal bar for the bot button */
-@media (min-width:768px){ footer{ padding-bottom: 112px !important; } }
 /* phones: the bot button floats above the dock, so give the footer's last row room below it */
-@media (max-width:767px){ footer{ padding-bottom: 96px !important; } }
-.legal-footer-bar a[href="/admin"]{ white-space: nowrap; }
 
 .legal-footer-bar p{ text-align: left !important; }
 @media (max-width:767px){ .legal-footer-bar p{ text-align: center !important; } }
 footer .max-w-md{ max-width: 34rem !important; }
+
+/* footer: discreet team login — same pill shape, quieter colour */
+.v2-team-pill{ opacity: .55; text-decoration: none; }
+.v2-team-pill:hover{ opacity: 1; }
