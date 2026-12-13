@@ -68,7 +68,7 @@ section h2, section h3 { text-wrap: balance; }
 .v2-hero-title{ font-size: clamp(1.6rem, 7.3vw, 3rem) !important; line-height: 1.02 !important; letter-spacing: -0.035em !important; text-wrap: balance; }
 @media (min-width:1024px){ .v2-hero-title{ font-size: clamp(3.2rem, 4.2vw, 3.8rem) !important; } }
 .v2-hero-lead{ max-width: 36em; color: #B6C5BC !important; }
-@media (min-width:1024px){ .v2-hero-lead{ text-align: justify !important; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; } }
+@media (min-width:1024px){ .v2-hero-lead{ text-align: justify !important; text-justify: inter-word; hyphens: manual; -webkit-hyphens: manual; } }
 .v2-curve{ position: absolute; inset: 0; width: 100%; height: 100%; color: var(--v2-amber); opacity: .14; pointer-events: none; z-index: 0; }
 .v2-hero .hero-content .card{ background: rgba(12,28,22,.72) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: rgba(242,169,59,.4) !important; border-radius: 22px !important; box-shadow: var(--v2-inner), 0 30px 60px -30px rgba(0,0,0,.9); }
 /* stats: one compact row instead of a tall list */
@@ -172,7 +172,7 @@ section h2, section h3 { text-wrap: balance; }
 section p, footer p, .card p, .fv-card p, .ncert-card p, .v2-sh-p, .v2-quote blockquote, .legal-modal p{
   text-align: justify !important;
   text-justify: inter-word;
-  hyphens: auto; -webkit-hyphens: auto;
+  hyphens: manual; -webkit-hyphens: manual;
 }
 .v2-hero-lead{ text-align: justify !important; }
 
@@ -244,3 +244,27 @@ section p, footer p, .card p, .fv-card p, .ncert-card p, .v2-sh-p, .v2-quote blo
 #carousel-eyebrow{ text-align: left !important; margin: 0 0 4px; font: 700 11px/1.4 'Inter', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--v2-amber); }
 #carousel-title{ text-align: left !important; margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; color: #fff; }
 @media (max-width:639px){ #results{ padding-left: 24px !important; padding-right: 24px !important; } }
+
+/* No automatic word-breaking anywhere: a hyphenated line start ("gineering",
+   "cept-driven") reads like a lowercase mistake. */
+*{ hyphens: manual !important; -webkit-hyphens: manual !important; }
+
+/* ---------- SECTION HEADER description: a deliberate side note, not loose text ---------- */
+.v2-sh-p{
+  position: relative; align-self: end;
+  padding: 18px 20px 18px 22px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)), #0B1A14;
+  border: 1px solid var(--v2-edge);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  font-size: 15px !important; line-height: 1.65 !important; color: #B6C5BC !important;
+}
+.v2-sh-p::before{ content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: var(--v2-amber); }
+@media (min-width:1024px){ .v2-sh-p{ max-width: 480px; } }
+
+/* ---------- NCERT LIBRARY cards: same type scale as every other card ---------- */
+#ncert-library .ncert-card{ text-align: left; padding: 24px !important; }
+#ncert-library .ncert-card h3{ font-size: 18px !important; line-height: 1.3 !important; margin-bottom: 4px !important; }
+#ncert-library .ncert-card p{ font-size: 14px !important; line-height: 1.6 !important; color: #A9B9B0 !important; }
+#ncert-library .ncert-card p:first-of-type{ font-size: 13px !important; color: #C9D4CD !important; font-weight: 600 !important; margin-bottom: 10px !important; }
+#ncert-library .ncert-card .border-t span{ font-size: 12px !important; }
+#ncert-library .ncert-badge{ font-size: 11px !important; }

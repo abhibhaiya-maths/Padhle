@@ -2394,7 +2394,7 @@ transform-origin: center center;
                 </h1>
 
                 <p class="v2-hero-lead text-base sm:text-lg text-[var(--ink-text-dim)] max-w-xl leading-relaxed text-left font-medium">
-                    Trusted by <strong class="text-white font-bold">3.8 million+ students</strong>, Abhi Bhaiya teaches Mathematics the way it is meant to be understood — concept first, never by rote. Whether you are aiming for 95%+ in Boards, Olympiad success or a strong JEE/NEET foundation, start here with free handwritten notes, PYQs and formula sheets.
+                    More than <strong class="text-white font-bold">3.8 Million+ students.</strong> One mission — turning ordinary learners into extraordinary achievers. Whether your goal is 95%+ in Boards, Olympiad excellence, or a strong JEE/NEET foundation, Abhi Bhaiya's concept-driven approach has already helped millions unlock their true potential. Claim your free handwritten notes, PYQs, cheat sheets, formula banks, and exclusive study resources today. 🚀
                 </p>
                 <div class="flex flex-wrap gap-2.5 justify-center lg:justify-start max-w-xl">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs font-bold text-[var(--ink-text)]">
@@ -3517,6 +3517,10 @@ transform-origin: center center;
                 if (currentUser && userPhoneVerified) {
                     processLead();
                 } else {
+                    // v2: remember what the student already typed so the sign-in
+                    // step never asks for the same number twice
+                    window.__piHeroPhone = phoneVal;
+                    window.__piHeroClass = activeTargetClass;
                     showAuthModal(processLead);
                 }
             });
@@ -3815,6 +3819,18 @@ transform-origin: center center;
             phoneSection.classList.remove('hidden');
             if (nameInput && currentUser && !nameInput.value.trim()) {
                 nameInput.value = currentUser.displayName || '';
+            }
+            // v2: reuse the number (and class) already entered in the hero form
+            if (phoneInput && window.__piHeroPhone && !phoneInput.value.trim()) {
+                phoneInput.value = String(window.__piHeroPhone).replace(/\D/g, '').slice(-10);
+            }
+            const heroCls = { '10': 'Class 10', '9': 'Class 9' }[String(window.__piHeroClass || '')];
+            if (classInput && heroCls && !classInput.value) classInput.value = heroCls;
+            // everything known already (Google name + hero number + class)? save without asking
+            if (window.__piHeroPhone && nameInput && nameInput.value.trim().length >= 2 && classInput && classInput.value
+                && savePhoneBtn && !window.__piAutoSaved) {
+                window.__piAutoSaved = true;
+                setTimeout(() => savePhoneBtn.click(), 50);
             }
         }
 

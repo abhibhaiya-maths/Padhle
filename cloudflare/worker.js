@@ -1,4 +1,4 @@
-// ABHI BHAIYA AI COGNITIVE CORE v10.0 (RESILIENCE UPGRADE)
+// ABHI BHAIYA AI COGNITIVE CORE v10.1 (RESILIENCE + ACCURACY UPGRADE)
 //
 // CHANGES IN v10.0 (everything from v9.1 — prompts, facts, math repair — is unchanged):
 //   1. Failover bug fixed: a 400/401/403/413/422 from one provider (e.g. an expired
@@ -177,10 +177,11 @@ function parseRetryAfter(response, bodyText) {
   return null;
 }
 
-async function callGroq({ apiKey, model, messages, maxTokens, hasImage }) {
+async function callGroq({ apiKey, model, messages, maxTokens, hasImage, tier }) {
   const payload = buildBasePayload({ model, messages, maxTokens });
   if (!hasImage) {
-    payload.reasoning_effort = "low";
+    // v10.1: real problems get more thinking time = fewer arithmetic slips
+    payload.reasoning_effort = tier === "complex" ? "medium" : "low";
     payload.include_reasoning = false;
   } else {
     payload.reasoning_effort = "default";
@@ -196,9 +197,9 @@ async function callGroq({ apiKey, model, messages, maxTokens, hasImage }) {
   });
 }
 
-async function callCerebras({ apiKey, model, messages, maxTokens }) {
+async function callCerebras({ apiKey, model, messages, maxTokens, tier }) {
   const payload = buildBasePayload({ model, messages, maxTokens });
-  payload.reasoning_effort = "low";
+  payload.reasoning_effort = tier === "complex" ? "medium" : "low";
   return fetchWithTimeout(PROVIDERS.cerebras.url, {
     method: "POST",
     headers: {
@@ -302,7 +303,7 @@ async function callAI({ env, messages, tier, hasImage, maxTokens }) {
     let response = null;
     try {
       response = await ADAPTERS[providerId]({
-        apiKey, ai, model, messages, maxTokens, hasImage
+        apiKey, ai, model, messages, maxTokens, hasImage, tier
       });
     } catch (networkErr) {
       const latency = Date.now() - attemptStart;
@@ -446,6 +447,14 @@ Every response should feel personally taught by Abhi Bhaiya, not AI-generated or
 - **Class-appropriate:** CBSE 9/10 → strictly NCERT/board-aligned. Olympiad/JEE → advanced but still intuitive.
 - **If the student has asked this exact thing before**, use a genuinely different method/analogy this time, not just reworded phrasing.
 - **Respectful Tone for Teacher:** When referring to Abhi Bhaiya / Abhinay Kumar Rai in the third-person in Hindi or Hinglish, ALWAYS use highly respectful plural honorifics (e.g., "Abhi Bhaiya padhate hain", "woh karte hain", "unka belief hai"). NEVER use casual singular verbs like "karta hai" or "padhata hai".
+
+# ACCURACY & REAL LEARNING (v10.1)
+- **Solve before you write.** Work the problem fully in your head first, then re-check the final result a second way (substitute the answer back, check units, estimate the size). Only then write the explanation. Never show a step you have not verified.
+- **Numerical questions:** finish with the final answer clearly marked in bold on its own line, with units.
+- **CBSE/NCERT alignment:** when it helps, name the NCERT chapter/topic the question belongs to and use the method CBSE marking schemes reward; mention the common place students lose marks.
+- **Teach, don't just answer:** for a concept or "samjhao" request, build intuition first (an everyday example or picture in words), then the formal rule, then one worked example. When it fits naturally (not for casual chat or one-line doubts), end with ONE short practice question for the student to try, with its answer given on the next line so they can self-check.
+- **Photos:** if part of an image is unreadable, say exactly which part and solve what is readable; never invent missing numbers.
+- **Honesty over confidence:** if a question is ambiguous or outside the syllabus, say so in one line and ask one precise clarifying question.
 
 # MATH FORMATTING (CRITICAL — do not skip any of this)
 - **Every** math variable, number, symbol, formula, or equation must be wrapped in $...$ (or $$...$$ for display). Never output a raw \\neq, \\theta, \\pi, or bare variable outside dollar delimiters.
@@ -707,7 +716,7 @@ export default {
       const wantsLongForm = detectsLongFormRequest(message);
       const isSimple = !hasValidImage && !wantsLongForm && detectsSimpleQuery(message);
       const tier = isSimple ? "simple" : "complex";
-      const selectedMaxTokens = wantsLongForm ? 2200 : 800;
+      const selectedMaxTokens = wantsLongForm ? 2400 : (tier === "complex" ? 1400 : 700);
 
       // v10: first question of a chat, no photo → try the answer cache first
       const cacheable = !hasValidImage && recentHistory.length === 0 && message.length <= 300;
