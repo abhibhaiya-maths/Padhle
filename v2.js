@@ -194,20 +194,24 @@
   // The "Ask Abhi Bhaiya AI" bubble sits over the footer links once you reach the end of
   // the page. It stays open everywhere else (closable by hand); at the bottom it closes itself.
   function initTeaserAutoClose() {
-    function check() {
-      var t = document.getElementById("chat-teaser");
-      if (!t || t.classList.contains("hidden") || getComputedStyle(t).display === "none") return;
-      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 160;
-      if (!atBottom) return;
-      var x = document.getElementById("chat-teaser-close");
-      if (x) x.click(); else t.classList.add("hidden");
-    }
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    // the bubble appears on a timer: also check the moment it shows up
+    // Rules: the bubble hides itself while the page is at the very bottom and comes back
+    // when the student scrolls up again. If the student closes it (or opens the chat from
+    // it), it stays closed — we never bring it back after a real tap.
     var t = document.getElementById("chat-teaser");
-    if (t && window.MutationObserver) new MutationObserver(check).observe(t, { attributes: true, attributeFilter: ["class", "style"] });
+    if (!t) return;
+    var userClosed = false;
+    var x = document.getElementById("chat-teaser-close");
+    if (x) x.addEventListener("click", function () { userClosed = true; });
+    t.addEventListener("click", function () { userClosed = true; });
+    function update() {
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 160;
+      t.classList.toggle("v2-teaser-autohide", atBottom && !userClosed);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
+
   function start() { initNav(); loadCMS(); initTeaserAutoClose(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();

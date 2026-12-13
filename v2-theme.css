@@ -280,3 +280,6 @@ footer .max-w-md{ max-width: 34rem !important; }
 /* footer: discreet team login — same pill shape, quieter colour */
 .v2-team-pill{ opacity: .55; text-decoration: none; }
 .v2-team-pill:hover{ opacity: 1; }
+
+/* chat teaser: hidden only while the page is at the very bottom (see v2.js) */
+#chat-teaser.v2-teaser-autohide{ display: none !important; }
