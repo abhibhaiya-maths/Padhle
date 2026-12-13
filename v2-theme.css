@@ -283,3 +283,8 @@ footer .max-w-md{ max-width: 34rem !important; }
 
 /* chat teaser: hidden only while the page is at the very bottom (see v2.js) */
 #chat-teaser.v2-teaser-autohide{ display: none !important; }
+
+/* copyright + Team pill on one line */
+.v2-copy{ display: inline-flex; align-items: center; gap: 10px; flex-wrap: nowrap; white-space: nowrap; }
+.v2-copy .v2-team-pill{ margin: 0; }
+@media (max-width:420px){ .v2-hide-xs{ display: none; } }
