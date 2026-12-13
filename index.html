@@ -2428,8 +2428,9 @@ transform-origin: center center;
 
             <!-- Right: photo + ledger-style proof strip (signature element) -->
             <div class="relative w-full flex flex-col items-center gap-5 hero-visual mt-8 lg:mt-0">
-                <div class="v2-photo">
-                    <div class="v2-photo-ring"><img loading="eager" fetchpriority="high" decoding="async" src="hero-photo.webp" alt="Abhi Bhaiya — Abhinay Kumar Rai" class="v2-photo-img" width="1433" height="1098" onerror="this.onerror=null;this.src='hero-photo.png';this.onerror=function(){this.src='https://via.placeholder.com/400x500'}"></div>
+                <div class="relative h-[340px] sm:h-[400px] lg:h-[440px] w-full flex justify-center">
+                    <div class="absolute inset-x-8 bottom-0 h-[70%] rounded-[2rem] bg-[#0d4a30]/40 blur-2xl"></div>
+                    <img loading="eager" fetchpriority="high" decoding="async" src="hero-photo.webp" alt="Abhinay Rai" class="relative h-full object-contain z-10" onerror="this.onerror=null;this.src='hero-photo.png';this.onerror=function(){this.src='https://via.placeholder.com/400x500'}">
                 </div>
 
                 <!-- Signature: ledger proof-strip instead of floating glass chips -->
@@ -2575,6 +2576,10 @@ transform-origin: center center;
                 <div class="v2-sh-main">
                     <span class="v2-eyebrow">Results &amp; Achievements</span>
                     <h2 class="v2-h2 f-display">Results That Speak <span class="text-signal">Louder</span></h2>
+                    <div class="v2-res-cap" aria-live="polite">
+                        <p id="carousel-eyebrow" class="transition-opacity duration-300"></p>
+                        <h3 id="carousel-title" class="f-display transition-opacity duration-300"></h3>
+                    </div>
                 </div>
             </header>
 
@@ -2637,10 +2642,6 @@ transform-origin: center center;
                      data-eyebrow / data-title attributes on every goToSlide()
                      call. min-height reserves space so the layout doesn't
                      jump when text changes across slides of different lengths. -->
-                <div class="mt-5 md:mt-6 text-center" style="min-height: 62px;">
-                    <p id="carousel-eyebrow" class="text-signal text-[10px] md:text-[11px] font-bold tracking-widest uppercase mb-1 transition-opacity duration-300"></p>
-                    <h3 id="carousel-title" class="text-lg sm:text-xl md:text-2xl font-bold f-display text-white tracking-tight transition-opacity duration-300"></h3>
-                </div>
             </div>
         </div>
     </section>

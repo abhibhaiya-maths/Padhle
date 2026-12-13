@@ -71,14 +71,6 @@ section h2, section h3 { text-wrap: balance; }
 @media (min-width:1024px){ .v2-hero-lead{ text-align: justify !important; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; } }
 .v2-curve{ position: absolute; inset: 0; width: 100%; height: 100%; color: var(--v2-amber); opacity: .14; pointer-events: none; z-index: 0; }
 .v2-hero .hero-content .card{ background: rgba(12,28,22,.72) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: rgba(242,169,59,.4) !important; border-radius: 22px !important; box-shadow: var(--v2-inner), 0 30px 60px -30px rgba(0,0,0,.9); }
-.v2-photo{ display: flex; justify-content: center; width: 100%; }
-.v2-photo-ring{
-  width: min(400px, 84vw); aspect-ratio: 1; border-radius: 50%; padding: 8px;
-  background: conic-gradient(from 210deg, rgba(242,169,59,.9), rgba(242,169,59,.15) 35%, rgba(236,240,236,.12) 60%, rgba(242,169,59,.9));
-  box-shadow: 0 30px 80px -30px rgba(0,0,0,.9);
-}
-.v2-photo-img{ width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 18%; display: block; background: #062a1c; }
-@media (min-width:1024px){ .v2-photo-ring{ width: min(420px, 100%); } }
 /* stats: one compact row instead of a tall list */
 .v2-ledger{ display: grid !important; grid-template-columns: repeat(3, minmax(0,1fr)); padding: 0 !important; overflow: hidden; }
 .v2-ledger .ledger-row{ flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; gap: 4px; padding: 14px 16px; border-bottom: 0; border-right: 1px solid var(--v2-edge); }
@@ -230,7 +222,7 @@ section p, footer p, .card p, .fv-card p, .ncert-card p, .v2-sh-p, .v2-quote blo
 .contact-form-container textarea:focus{ border-color: #FFC266 !important; box-shadow: 0 0 0 4px rgba(242,169,59,.2), 0 10px 24px -10px rgba(0,0,0,.9); }
 .contact-form-container input.valid,
 .contact-form-container textarea.valid{ border-color: #6E95FF !important; box-shadow: 0 0 0 3px rgba(76,124,255,.18), 0 10px 24px -10px rgba(0,0,0,.9); }
-.contact-form-container .contact-form-row:nth-child(-n+3) .contact-input-wrap{ width: calc(100% + 26px); }
+.contact-form-container .contact-input-wrap{ width: calc(100% - 34px); }  /* box edge meets the small gear's teeth */
 .contact-input-icon{ color: rgba(242,169,59,.85); z-index: 1; }
 .contact-checkbox{ border-color: rgba(242,169,59,.7) !important; }
 .contact-machine-svg{ stroke: #E4ECE7; }
@@ -239,5 +231,16 @@ section p, footer p, .card p, .fv-card p, .ncert-card p, .v2-sh-p, .v2-quote blo
 .v2-curve{ display: none; }
 .v2-quote{ justify-content: flex-start !important; }
 .v2-quote figcaption{ margin-top: auto; }
-#carousel-eyebrow, #carousel-title{ text-align: center !important; display: block; }
+
 @media (min-width:1328px){ #voices > .max-w-7xl{ padding-left: 0 !important; padding-right: 0 !important; } }
+
+/* ---------- RESULTS: heading beside the carousel (half the height) ---------- */
+@media (min-width:1024px){
+  #results > .max-w-7xl{ display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,2fr); gap: 48px; align-items: center; }
+  #results .v2-sh{ margin: 0; }
+  #results-carousel{ margin: 0 !important; }
+}
+.v2-res-cap{ margin-top: 6px; padding: 14px 0 0 16px; border-left: 2px solid var(--v2-amber); min-height: 64px; }
+#carousel-eyebrow{ text-align: left !important; margin: 0 0 4px; font: 700 11px/1.4 'Inter', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--v2-amber); }
+#carousel-title{ text-align: left !important; margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; color: #fff; }
+@media (max-width:639px){ #results{ padding-left: 24px !important; padding-right: 24px !important; } }
