@@ -399,3 +399,4 @@ footer .max-w-md{ max-width: 34rem !important; }
   [data-v2tip]:hover::after{ opacity: 1; transform: translateX(-50%) translateY(0); transition-delay: .35s; }
   [data-v2tip].v2-tip-off::after{ opacity: 0 !important; transition-delay: 0s !important; }
 }
+.v2-math-fallback{ font-family: "JetBrains Mono", monospace; font-size: .92em; color: #DDE7E1; background: rgba(255,255,255,.05); padding: 1px 6px; border-radius: 6px; }

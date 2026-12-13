@@ -5778,6 +5778,56 @@ transform-origin: center center;
                 // Self-heal the model's math BEFORE KaTeX ever sees it.
                 text = repairMisplacedMathDelimiters(fixCdotInsideText(deglueMathOperators(unwrapAccidentalProseMath(preventAccidentalDoubleDollar(text)))));
 
+                // v2.2: line-level delimiter repair — a line that opens with "$$" but closes
+                // with a single "$" (or the reverse) is the commonest cause of red errors.
+                let inBlock = false; // inside a multi-line $$ … $$ or \[ … \] block
+                text = text.split('\n').map((line) => {
+                    const t = line.trim();
+                    const ddCount = (t.match(/\$\$/g) || []).length;
+                    if (inBlock) { if (ddCount % 2 === 1 || /\\\]\s*$/.test(t)) inBlock = false; return line; }
+                    if ((t === '$$' || (/^\$\$/.test(t) && ddCount === 1 && !/[^$]\$$/.test(t))) || (/^\\\[/.test(t) && !/\\\]/.test(t))) { inBlock = true; return line; }
+                    const LATEX = /\\(frac|sqrt|pm|cdot|times|le|ge|neq)|[_^]\{/;
+                    // bare LaTeX line closed by "$$" with no opener: make it a display formula
+                    if (ddCount === 1 && /\$\$\s*$/.test(t) && !/\$/.test(t.replace(/\$\$\s*$/, '')) && LATEX.test(t)) {
+                        return '$$' + t.replace(/\$\$\s*$/, '').trim() + '$$';
+                    }
+                    if (/^\$\$/.test(t) && !/\$\$$/.test(t) && /[^$]\$$/.test(t)) return line.replace(/\$\s*$/, '$$$$');
+                    if (/^\$(?!\$)/.test(t) && /[^$]\$\$$/.test(t)) return line.replace(/^(\s*)\$/, '$1$$$$');
+                    // a line of LaTeX that lost one of its "$" (odd count, no "$$"): re-wrap it
+                    const singles = (t.replace(/\$\$/g, '').match(/\$/g) || []).length;
+                    if (!/\$\$/.test(t) && singles % 2 === 1 && /\\(frac|sqrt|pm|cdot|times|le|ge|neq)|[_^]\{/.test(t)) {
+                        const mk = line.match(/^(\s*(?:[-*+]|\d+[.)])\s+)?/)[0] || '';
+                        const body = line.slice(mk.length).replace(/\$/g, '').trim();
+                        // keep a leading word label (e.g. "Result:") outside the maths
+                        const lab = body.match(/^((?:\*\*)?[A-Za-z][A-Za-z ]{1,24}:(?:\*\*)?\s*)/);
+                        return lab ? mk + lab[1] + '$' + body.slice(lab[1].length).trim() + '$' : mk + '$' + body + '$';
+                    }
+                    return line;
+                }).join('\n');
+
+                // v2.2: KaTeX safety net — never show a red error box. If a formula fails,
+                // retry with stray "$" removed and braces balanced; if it still fails, show
+                // the formula as quiet plain text instead of a red block.
+                const escapeMath = (m) => String(m).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const balanceBraces = (m) => {
+                    let depth = 0, out = '';
+                    for (let i = 0; i < m.length; i++) {
+                        const c = m[i];
+                        if (c === '\\') { out += c + (m[i + 1] || ''); i++; continue; }
+                        if (c === '{') depth++;
+                        if (c === '}') { if (depth === 0) continue; depth--; }
+                        out += c;
+                    }
+                    return out + '}'.repeat(depth);
+                };
+                const safeKatex = (raw, display) => {
+                    const first = cleanMath(raw);
+                    try { return katex.renderToString(first, { displayMode: display, throwOnError: true }); } catch (e1) {}
+                    const second = balanceBraces(first.replace(/\$/g, '').trim());
+                    try { return katex.renderToString(second, { displayMode: display, throwOnError: true }); } catch (e2) {}
+                    return '<span class="v2-math-fallback">' + escapeMath(second) + '</span>';
+                };
+
                 const mathBlocks = [];
                 let processedText = text;
 
@@ -5795,7 +5845,7 @@ transform-origin: center center;
                 processedText = processedText.replace(/\\+begin\{([a-zA-Z\*]+)\}([\s\S]+?)\\+end\{\1\}/g, (match) => {
                     const placeholder = `%%MATH_BLOCK_${mathBlocks.length}%%`;
                     try {
-                        const html = '<div class="katex-display">' + katex.renderToString(cleanMath(match), { displayMode: true, throwOnError: false }) + '</div>';
+                        const html = '<div class="katex-display">' + safeKatex(match, true) + '</div>';
                         mathBlocks.push({ placeholder, html });
                         return placeholder;
                     } catch (e) {
@@ -5807,7 +5857,7 @@ transform-origin: center center;
                 processedText = processedText.replace(/\\+\[([\s\S]+?)\\+\]/g, (match, math) => {
                     const placeholder = `%%MATH_BLOCK_${mathBlocks.length}%%`;
                     try {
-                        const html = '<div class="katex-display">' + katex.renderToString(cleanMath(math), { displayMode: true, throwOnError: false }) + '</div>';
+                        const html = '<div class="katex-display">' + safeKatex(math, true) + '</div>';
                         mathBlocks.push({ placeholder, html });
                         return placeholder;
                     } catch (e) {
@@ -5838,7 +5888,7 @@ transform-origin: center center;
                         }
                         const placeholder = `%%MATH_BLOCK_${mathBlocks.length}%%`;
                         try {
-                            const html = '<div class="katex-display">' + katex.renderToString(cleanMath(math), { displayMode: true, throwOnError: false }) + '</div>';
+                            const html = '<div class="katex-display">' + safeKatex(math, true) + '</div>';
                             mathBlocks.push({ placeholder, html });
                             out += t.slice(i, a) + placeholder;
                         } catch (e) {
@@ -5853,7 +5903,7 @@ transform-origin: center center;
                 processedText = processedText.replace(/\\+\(([\s\S]+?)\\+\)/g, (match, math) => {
                     const placeholder = `%%MATH_BLOCK_${mathBlocks.length}%%`;
                     try {
-                        const html = katex.renderToString(cleanMath(math), { displayMode: false, throwOnError: false });
+                        const html = safeKatex(math, false);
                         mathBlocks.push({ placeholder, html });
                         return placeholder;
                     } catch (e) {
@@ -5865,7 +5915,7 @@ transform-origin: center center;
                 processedText = processedText.replace(/\$([^\$\n]+?)\$/g, (match, math) => {
                     const placeholder = `%%MATH_BLOCK_${mathBlocks.length}%%`;
                     try {
-                        const html = katex.renderToString(cleanMath(math), { displayMode: false, throwOnError: false });
+                        const html = safeKatex(math, false);
                         mathBlocks.push({ placeholder, html });
                         return placeholder;
                     } catch (e) {
