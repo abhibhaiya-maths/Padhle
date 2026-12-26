@@ -4,8 +4,18 @@
   "redirects": [
     {
       "source": "/notes",
-      "destination": "/#resources",
+      "destination": "/studymaterial",
       "permanent": false
+    },
+    {
+      "source": "/study-material",
+      "destination": "/studymaterial",
+      "permanent": true
+    },
+    {
+      "source": "/studymaterials",
+      "destination": "/studymaterial",
+      "permanent": true
     }
   ],
   "headers": [

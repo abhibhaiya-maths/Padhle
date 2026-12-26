@@ -400,3 +400,34 @@ footer .max-w-md{ max-width: 34rem !important; }
   [data-v2tip].v2-tip-off::after{ opacity: 0 !important; transition-delay: 0s !important; }
 }
 .v2-math-fallback{ font-family: "JetBrains Mono", monospace; font-size: .92em; color: #DDE7E1; background: rgba(255,255,255,.05); padding: 1px 6px; border-radius: 6px; }
+
+/* Study Material banner (Resources section) */
+.v2-sm-banner{ display: flex; align-items: center; gap: 16px; margin: 0 0 24px; padding: 16px 18px; border-radius: 18px;
+  background: linear-gradient(90deg, rgba(242,169,59,.14), rgba(242,169,59,.03)), #0B1A14; border: 1px solid rgba(242,169,59,.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07); transition: transform .2s ease, border-color .2s ease; flex-wrap: wrap; }
+.v2-sm-banner:hover{ transform: translateY(-2px); border-color: rgba(242,169,59,.8); }
+.v2-sm-icon{ width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(242,169,59,.16); color: var(--v2-amber); flex: none; }
+.v2-sm-text{ display: flex; flex-direction: column; gap: 2px; flex: 1 1 240px; min-width: 0; }
+.v2-sm-text b{ font: 700 17px 'Space Grotesk', sans-serif; color: #fff; }
+.v2-sm-text span{ font-size: 14px; color: #A9B9B0; }
+.v2-sm-cta{ display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--v2-amber); color: #1A1206; font: 700 13px 'Inter', sans-serif; white-space: nowrap; }
+
+/* ---------- STUDY MATERIAL: the one highlighted nav item (amber glow + border) ---------- */
+.v2-nav-special{
+  color: #FFD48A !important;
+  box-shadow: inset 0 0 0 1.5px rgba(242,169,59,.75), 0 0 18px -2px rgba(242,169,59,.55);
+  background: rgba(242,169,59,.10);
+  animation: v2Glow 2.6s ease-in-out infinite;
+}
+.v2-nav-special svg{ opacity: 1 !important; }
+.v2-nav-special:hover{ color: #fff !important; background: rgba(242,169,59,.2); }
+@keyframes v2Glow{ 0%,100%{ box-shadow: inset 0 0 0 1.5px rgba(242,169,59,.75), 0 0 12px -4px rgba(242,169,59,.45); } 50%{ box-shadow: inset 0 0 0 1.5px rgba(255,207,122,.95), 0 0 22px 0 rgba(242,169,59,.6); } }
+/* mobile/tablet pill next to the menu button */
+.v2-sm-pill{ display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px;
+  font: 700 12.5px/1 'Inter', sans-serif; color: #FFD48A; background: rgba(242,169,59,.12);
+  box-shadow: inset 0 0 0 1.5px rgba(242,169,59,.75), 0 0 16px -4px rgba(242,169,59,.55); animation: v2Glow 2.6s ease-in-out infinite; white-space: nowrap; }
+@media (max-width:359px){ .v2-sm-pill span{ display: none; } }
+@media (prefers-reduced-motion: reduce){ .v2-nav-special, .v2-sm-pill{ animation: none; } }
+@media (min-width:1280px){ .v2-sm-pill{ display: none !important; } }
+.v2-cta{ white-space: nowrap; }
+@media (min-width:1280px) and (max-width:1439px){ .v2-navlink{ padding-left: 10px !important; padding-right: 10px !important; } }
