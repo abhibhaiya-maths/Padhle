@@ -25,6 +25,7 @@
 {"@context":"https://schema.org","@type":"CollectionPage","name":"Free Study Material by Abhi Bhaiya","url":"https://www.padhleindia.com/studymaterial","description":"CBSE Class 9 and 10 Maths handwritten notes, PYQs, formula sheets and practice sets by Abhi Bhaiya (Abhinay Kumar Rai).","isPartOf":{"@type":"WebSite","name":"Padhle India","url":"https://www.padhleindia.com/"},"author":{"@type":"Person","name":"Abhinay Kumar Rai","alternateName":"Abhi Bhaiya","url":"https://www.padhleindia.com/abhi-bhaiya"}}
 </script>
 <script src="v2.js" defer></script>
+<script src="inapp.js" defer></script>
 <style>
 :root{--ink:#05100C;--ink2:#0A1813;--card:#0B1A14;--text:#ECF0EC;--dim:#A9B9B0;--signal:#F2A93B;--signal2:#FFCF7A;--edge:rgba(236,240,236,.14);--edge-hi:rgba(236,240,236,.26)}
 *{box-sizing:border-box}
@@ -198,7 +199,7 @@ footer a{color:var(--signal)}
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, arrayUnion, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 const cfg = { apiKey: "AIzaSyDOIDBbvA0zLmCCyxjWE7vi1TjQi7hDjh0", authDomain: "padhle-india.firebaseapp.com", projectId: "padhle-india", storageBucket: "padhle-india.firebasestorage.app", messagingSenderId: "420251652776", appId: "1:420251652776:web:3758004a37ef43f318a89d" };
 const app = getApps().length ? getApp() : initializeApp(cfg);
@@ -255,8 +256,16 @@ $("#wall-close").onclick = closeWall;
 $("#wall").addEventListener("click", e => { if (e.target.id === "wall") closeWall(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeWall(); });
 
+/* Admin → Leads → "Study Material" tab: which files each student opened */
+function track(title) {
+  if (!USER) return;
+  const it = String(title || "").trim().slice(0, 120);
+  const upd = { "gates.study": increment(1), lastAt: serverTimestamp() };
+  if (it) { upd.opened = arrayUnion("study:" + it); upd.lastItem = it; }
+  updateDoc(doc(db, "Users", USER.uid), upd).catch(() => {});
+}
 function openItem(it) {
-  if (USER && PROFILE_OK) { window.open(it.link, "_blank", "noopener"); return; }
+  if (USER && PROFILE_OK) { track(it.title); window.open(it.link, "_blank", "noopener"); return; }
   PENDING = it;
   if (!USER) show("login"); else askDetails();
 }
@@ -284,7 +293,8 @@ $("#step-details").addEventListener("submit", async e => {
   try {
     await setDoc(doc(db, "Users", USER.uid), {
       ...((window.__piSource && window.__piSource()) || {}),
-      name, email: USER.email || "", studentClass: cls, phoneNumber: phone, joinedAt: new Date()
+      name, email: USER.email || "", studentClass: cls, phoneNumber: phone,
+      gate: "study", gateItem: (PENDING && String(PENDING.title || "").slice(0, 120)) || "", joinedAt: new Date()
     }, { merge: true });
     PROFILE_OK = true; afterReady();
   } catch (err) { $("#err-details").textContent = "Could not save. Please try again."; }
@@ -300,7 +310,7 @@ function afterReady() {
     show("done");            // a real tap opens the file, so pop-up blockers never stop it
   } else closeWall();
 }
-$("#done-open").addEventListener("click", () => setTimeout(closeWall, 150));
+$("#done-open").addEventListener("click", () => { if (PENDING) track(PENDING.title); setTimeout(closeWall, 150); });
 
 function renderAuth() {
   const slot = $("#auth-slot");
