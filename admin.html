@@ -367,7 +367,8 @@ const SECTIONS = {
   programs: { name: "Batches (Featured Courses)", fields: ["title", "desc", "tag", "link", "img"], help: "The 4 batch cards. Link = Enroll Now button." },
   featured_videos: { name: "Most Watched Classes (YouTube)", fields: ["title", "url", "tag", "badge", "views", "img"], help: "Paste any YouTube video or playlist link. Thumbnail is automatic for video links; for a pure playlist link, upload one." },
   channels: { name: "YouTube channels", fields: ["title", "desc", "link", "img"], help: "Channel cards in the Free Lectures section. Image = channel logo." },
-  resources: { name: "Study resources", fields: ["title", "desc", "link"], help: "Notes / PYQ / library cards. Link = the button." }
+  resources: { name: "Study resources", fields: ["title", "desc", "link"], help: "Notes / PYQ / library cards. Link = the button." },
+  study_material: { name: "Study Material page", fields: ["title", "desc", "tag", "link", "img"], help: "Tiles on padhleindia.com/studymaterial (students must sign in to open them). Link = a Google Drive file/folder (share it as 'Anyone with the link') or a YouTube video/playlist. Small label = category chip, e.g. Class 10, PYQs, Notes, Playlists. Thumbnail is optional: YouTube videos get one automatically, otherwise an icon is drawn." }
 };
 const LABELS = { title: "Title", desc: "Description", tag: "Small label", link: "Link (URL)", url: "YouTube link", badge: "Badge (e.g. Most Loved)", views: "Meta (e.g. 14 videos)", img: "Thumbnail" };
 const CT = { loaded: false, sec: "programs", defaults: {}, data: {} };
@@ -391,6 +392,7 @@ async function siteDefaults() {
     const t = (b[1].match(/thumb:\s*FEATURED_THUMBS\.(card\d)/) || [])[1];
     return { title: g("title"), url: g("url"), tag: g("tag"), badge: g("badge"), views: g("views"), img: t ? thumbs[t] || "" : "" };
   }) : [];
+  out.study_material = [];   // this page starts empty: add tiles with "Add card"
   return out;
 }
 async function loadContent() {
@@ -419,7 +421,7 @@ function renderCards() {
       <button class="btn sm" data-act="down" type="button" ${i === items.length - 1 ? "disabled" : ""}>↓</button>
       <button class="btn sm" data-act="hide" type="button">${it.hidden ? "Show on site" : "Hide"}</button>
       <button class="btn sm danger" data-act="del" type="button">Delete</button>
-    </div></div>`).join("") || `<div class="empty">No cards found.</div>`;
+    </div></div>`).join("") || `<div class="empty">No cards yet — click “＋ Add card” below.</div>`;
 }
 function thumbFromUrl(u) { const m = String(u || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/); return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : ""; }
 $("#ct-cards").addEventListener("input", e => {
@@ -462,6 +464,7 @@ function shrink(file, maxW = 720) {
 $("#ct-add").onclick = () => {
   const list = working(), f = SECTIONS[CT.sec].fields;
   list.push(Object.fromEntries(f.map(k => [k, k === "title" ? "New card" : ""]))); renderCards();
+  $("#ct-help").textContent = SECTIONS[CT.sec].help + " (Unsaved — click Save & publish when done.)";
   $("#ct-cards").lastElementChild?.scrollIntoView({ behavior: "smooth", block: "center" });
 };
 $("#ct-save").onclick = async () => {
