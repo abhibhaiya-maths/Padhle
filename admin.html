@@ -100,6 +100,40 @@ td .in{min-height:32px;padding:4px 8px;font-size:12px;border-radius:9px}
 .sec-tabs{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:8px 15px;border-radius:999px;border:1px solid var(--edge);cursor:pointer;background:rgba(255,255,255,.03);font-weight:600;transition:all .2s}
 .chip.on{border-color:var(--signal);color:#1A1206;background:linear-gradient(180deg,var(--signal2),var(--signal));box-shadow:0 8px 20px -10px rgba(242,169,59,.8)}
+.xwrap{position:relative}
+.caret{font-size:11px;opacity:.8}
+.xmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:260px;padding:8px;display:flex;flex-direction:column;gap:2px;border-color:rgba(242,169,59,.35);background:rgba(10,24,19,.97)}
+.xmenu[hidden]{display:none}
+.xmenu-h{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:6px 10px 8px}
+.xmenu button{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;border:0;background:none;cursor:pointer;text-align:left;font-weight:600}
+.xmenu button:hover,.xmenu button:focus-visible{background:rgba(242,169,59,.1);outline:none}
+.xmenu button span{display:flex;flex-direction:column;line-height:1.25}
+.xmenu small{font-weight:500;font-size:11.5px;color:var(--dim)}
+.xi{width:38px;height:30px;border-radius:8px;display:grid;place-items:center;font:800 10px 'JetBrains Mono',monospace;letter-spacing:.04em;flex:none}
+.x-xl{background:rgba(95,224,166,.14);color:var(--green)}.x-pdf{background:rgba(255,122,122,.14);color:var(--red)}.x-doc{background:rgba(110,149,255,.16);color:var(--cobalt)}.x-csv{background:rgba(255,255,255,.07);color:#cfd8d3}
+.ltabs{display:flex;gap:6px;padding:5px;border-radius:16px;border:1px solid var(--edge);background:rgba(4,14,10,.6);overflow-x:auto;scrollbar-width:none}
+.ltabs::-webkit-scrollbar{display:none}
+.ltab{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid transparent;background:none;cursor:pointer;font-weight:600;color:#B9C7BF;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.ltab:hover{color:#fff;background:rgba(255,255,255,.04)}
+.ltab .n{min-width:24px;padding:2px 7px;border-radius:999px;font:700 11px 'JetBrains Mono',monospace;background:rgba(255,255,255,.07);color:#cfd8d3;text-align:center}
+.ltab.on{color:#fff;border-color:rgba(242,169,59,.5);background:linear-gradient(180deg,rgba(242,169,59,.2),rgba(242,169,59,.06));box-shadow:0 0 18px -6px rgba(242,169,59,.6)}
+.ltab.on .n{background:var(--signal);color:#1A1206}
+.lsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lsum .m{padding:12px 14px;border-radius:14px;border:1px solid var(--edge2);background:rgba(255,255,255,.025);min-width:0}
+.lsum .m .k{font-size:11px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.lsum .m .v{font:700 20px/1.25 'Space Grotesk',sans-serif;margin-top:4px;overflow-wrap:anywhere}
+.lsum .m.wide{grid-column:1/-1}
+.lsum .about{grid-column:1/-1;font-size:13px;color:var(--dim)}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.files span{padding:5px 10px;border-radius:9px;background:rgba(242,169,59,.08);border:1px solid rgba(242,169,59,.25);font-size:12.5px}
+.files span b{margin-left:6px;color:var(--signal);font-family:'JetBrains Mono',monospace}
+.secs{display:flex;flex-wrap:wrap;gap:4px}
+.secs span{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--edge);color:#cfd8d3;white-space:nowrap}
+.opened{min-width:220px;max-width:300px;white-space:normal;font-size:12.5px;line-height:1.45}
+.opened div{padding:1px 0}
+#v-leads table{min-width:1180px}
+#v-leads td{white-space:nowrap}
+#v-leads td select.pill{min-width:136px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 18px;border-radius:14px;background:rgba(15,42,31,.95);border:1px solid rgba(95,224,166,.5);color:var(--green);font-weight:600;z-index:99;display:none;max-width:90vw;box-shadow:0 20px 40px -20px #000;backdrop-filter:blur(10px)}
 .toast.err{border-color:rgba(255,122,122,.6);color:var(--red);background:rgba(42,18,18,.95)}
 .qlist{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto;padding-right:4px}
@@ -159,16 +193,26 @@ td .in{min-height:32px;padding:4px 8px;font-size:12px;border-radius:9px}
     <!-- LEADS -->
     <section class="view" id="v-leads">
       <div class="head"><div><h1>Leads</h1><div class="muted" id="ld-count"></div></div>
-        <button class="btn primary" id="btn-export" type="button">⤓ Export (Excel/CSV)</button></div>
+        <div class="xwrap">
+          <button class="btn primary" id="btn-export" type="button" aria-haspopup="true" aria-expanded="false">⤓ Download <span class="caret">▾</span></button>
+          <div class="xmenu glass" id="x-menu" role="menu" hidden>
+            <div class="xmenu-h" id="x-head">Download this list</div>
+            <button type="button" role="menuitem" data-x="xlsx"><b class="xi x-xl">XLS</b><span>Excel<small>.xlsx · sort &amp; filter</small></span></button>
+            <button type="button" role="menuitem" data-x="pdf"><b class="xi x-pdf">PDF</b><span>PDF<small>ready to print or share</small></span></button>
+            <button type="button" role="menuitem" data-x="docx"><b class="xi x-doc">DOC</b><span>Word<small>.docx table</small></span></button>
+            <button type="button" role="menuitem" data-x="csv"><b class="xi x-csv">CSV</b><span>CSV<small>Google Sheets, any app</small></span></button>
+          </div>
+        </div></div>
+      <div class="ltabs" id="ld-tabs" role="tablist" aria-label="Login wall sections"></div>
+      <div class="lsum" id="ld-sum"></div>
       <div class="filters">
-        <input class="in" id="f-q" type="search" placeholder="Search name, phone, email, message…" style="flex:1 1 220px">
-        <select class="in" id="f-type"><option value="">All forms</option><option>Notes form</option><option>Google login</option><option>Contact form</option></select>
+        <input class="in" id="f-q" type="search" placeholder="Search name, phone, email, file, message…" style="flex:1 1 220px">
         <select class="in" id="f-status"><option value="">Any status</option></select>
         <select class="in" id="f-channel"><option value="">Any source</option></select>
         <select class="in" id="f-class"><option value="">Any class</option></select>
         <select class="in" id="f-range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option></select>
       </div>
-      <div class="tablewrap"><table><thead><tr><th>Date</th><th>Name</th><th>Phone / WhatsApp</th><th>Email</th><th>Class</th><th>Came from</th><th>Form</th><th>Message</th><th>Status</th><th>Assigned to</th><th>Notes</th></tr></thead><tbody id="ld-body"></tbody></table></div>
+      <div class="tablewrap"><table><thead id="ld-head"></thead><tbody id="ld-body"></tbody></table></div>
     </section>
 
     <!-- CONTENT -->
@@ -260,17 +304,43 @@ $("#btn-refresh").onclick = () => loadAll();
 /* ------------------------------ LEADS ------------------------------ */
 const STATUSES = ["New", "Called", "Interested", "Converted", "Not interested"];
 let LEADS = [];
+/* One tab per login wall on the site. Users docs carry gate (first wall) and
+   gates.{key} (how many times each wall was used); forms map to their own tab. */
+const GATES = [
+  { k: "all", name: "All leads", about: "Everyone who left a number anywhere on padhleindia.com." },
+  { k: "study", name: "Study Material", about: "Students who signed in on padhleindia.com/studymaterial, with the files they opened." },
+  { k: "notes", name: "Free Notes form", about: "Numbers from the “Get free notes” form at the top of the home page." },
+  { k: "resources", name: "Resources", about: "Students who signed in to open a card in the home page Resources section." },
+  { k: "contact", name: "Contact form", about: "Messages sent from the Contact section." },
+  { k: "signin", name: "Direct sign-in", about: "Students who tapped Sign in themselves, without opening a file first." },
+  { k: "untracked", name: "Older sign-ups", about: "Google sign-ups from before section tracking started — the site did not record where they signed in." }
+];
+const GATE_NAME = Object.fromEntries(GATES.map(g => [g.k, g.name]));
+let LTAB = "all";
+/* opened = ["study:Title", "resources:Title", …]; the sign-up file (gateItem) counts for the first wall */
+function openedMap(d) {
+  const m = {}, add = (g, t) => { if (!t) return; (m[g] = m[g] || []); if (!m[g].includes(t)) m[g].push(t); };
+  (Array.isArray(d.opened) ? d.opened : []).forEach(x => { const i = String(x).indexOf(":"); const g = String(x).slice(0, i); GATE_NAME[g] ? add(g, String(x).slice(i + 1)) : add(d.gate || "study", String(x)); });
+  if (d.gateItem) add(d.gate || "study", d.gateItem);
+  return m;
+}
+const filesOf = (l, k = LTAB) => k === "all" ? Object.values(l.openedBy || {}).flat() : ((l.openedBy || {})[k] || []);
 const SRC_COLS = [
-  { col: "Leads_Onboarding", type: "Notes form", ts: "timestamp", map: d => ({ name: "", phone: d.whatsapp, email: "", cls: /^\d+$/.test(String(d.targetClass || "")) ? "Class " + d.targetClass : (d.targetClass === "olympiad" ? "Olympiad/JEE" : d.targetClass), msg: "" }) },
-  { col: "Users", type: "Google login", ts: "joinedAt", map: d => ({ name: d.name, phone: d.phoneNumber, email: d.email, cls: d.studentClass, msg: "" }) },
-  { col: "Contact_Messages", type: "Contact form", ts: "timestamp", map: d => ({ name: d.name, phone: d.phone, email: d.email, cls: "", msg: d.message }) }
+  { col: "Leads_Onboarding", type: "Notes form", ts: "timestamp", map: d => ({ name: "", phone: d.whatsapp, email: "", cls: /^\d+$/.test(String(d.targetClass || "")) ? "Class " + d.targetClass : (d.targetClass === "olympiad" ? "Olympiad/JEE" : d.targetClass), msg: "", secs: ["notes"] }) },
+  { col: "Users", type: "Google login", ts: "joinedAt", map: d => {
+      const gates = d.gates && typeof d.gates === "object" ? d.gates : {};
+      const secs = [...new Set([d.gate, ...Object.keys(gates)].filter(k => k && GATE_NAME[k]))];
+      return { name: d.name, phone: d.phoneNumber, email: d.email, cls: d.studentClass, msg: "", secs: secs.length ? secs : ["untracked"],
+        gates, openedBy: openedMap(d), firstGate: d.gate || "", lastItem: d.lastItem || d.gateItem || "", lastAt: toDate(d.lastAt) };
+    } },
+  { col: "Contact_Messages", type: "Contact form", ts: "timestamp", map: d => ({ name: d.name, phone: d.phone, email: d.email, cls: "", msg: d.message, secs: ["contact"] }) }
 ];
 async function loadLeads() {
   const out = [];
   await Promise.all(SRC_COLS.map(async s => {
     try {
       const snap = await getDocs(query(collection(db, s.col), orderBy(s.ts, "desc"), limit(1500)));
-      snap.forEach(d => { const x = d.data(); out.push({ id: d.id, col: s.col, type: s.type, date: toDate(x[s.ts]), channel: x.channel || "Not tracked (old lead)", utm: x.utm_campaign || "", status: x.status || "New", assignee: x.assignee || "", notes: x.notes || "", ...s.map(x) }); });
+      snap.forEach(d => { const x = d.data(); out.push({ id: d.id, col: s.col, type: s.type, date: toDate(x[s.ts]), channel: x.channel || "Not tracked (old lead)", utm: x.utm_campaign || "", device: x.device || "", status: x.status || "New", assignee: x.assignee || "", notes: x.notes || "", gates: {}, openedBy: {}, ...s.map(x) }); });
     } catch (e) { console.warn(s.col, e); toast("Could not read " + s.col + ": " + e.code, true); }
   }));
   LEADS = out.sort((a, b) => (b.date || 0) - (a.date || 0));
@@ -278,31 +348,76 @@ async function loadLeads() {
 function fillFilter(sel, values, label) {
   const cur = sel.value; sel.innerHTML = `<option value="">${label}</option>` + [...new Set(values)].filter(Boolean).sort().map(v => `<option>${esc(v)}</option>`).join(""); sel.value = cur;
 }
+const inTab = (l, k = LTAB) => k === "all" || l.secs.includes(k);
+/* the date that matters inside a tab: last file opened for file walls, else when they joined */
+const tabDate = l => ((LTAB === "study" || LTAB === "resources") && l.lastAt) || l.date;
 function filteredLeads() {
-  const q = $("#f-q").value.trim().toLowerCase(), t = $("#f-type").value, st = $("#f-status").value, ch = $("#f-channel").value, cl = $("#f-class").value, r = +$("#f-range").value;
+  const q = $("#f-q").value.trim().toLowerCase(), st = $("#f-status").value, ch = $("#f-channel").value, cl = $("#f-class").value, r = +$("#f-range").value;
   const since = r ? Date.now() - r * 864e5 : 0;
-  return LEADS.filter(l => (!t || l.type === t) && (!st || l.status === st) && (!ch || l.channel === ch) && (!cl || (l.cls || "") === cl)
-    && (!since || (l.date && +l.date >= since))
-    && (!q || [l.name, l.phone, l.email, l.msg, l.notes].join(" ").toLowerCase().includes(q)));
+  return LEADS.filter(l => inTab(l) && (!st || l.status === st) && (!ch || l.channel === ch) && (!cl || (l.cls || "") === cl)
+    && (!since || (tabDate(l) && +tabDate(l) >= since))
+    && (!q || [l.name, l.phone, l.email, l.msg, l.notes, filesOf(l, "all").join(" ")].join(" ").toLowerCase().includes(q)));
+}
+/* Columns change with the tab. Each column: label, value for export, cell HTML. */
+function columns() {
+  const C = [
+    { h: "Date", v: l => l.date ? l.date.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "", td: l => fmt(l.date) },
+    { h: "Name", v: l => l.name || "", td: l => esc(l.name) || "—" },
+    { h: "Phone", v: l => l.phone || "", td: l => l.phone ? `<a href="https://wa.me/91${esc(String(l.phone).replace(/\D/g, "").slice(-10))}" target="_blank" rel="noopener">${esc(l.phone)}</a>` : "—" },
+    { h: "Email", v: l => l.email || "", td: l => esc(l.email) || "—" },
+    { h: "Class", v: l => l.cls || "", td: l => esc(l.cls) || "—" }
+  ];
+  if (LTAB === "study" || LTAB === "resources") {
+    C.push({ h: "Files opened", v: l => filesOf(l).join("; "), td: l => `<div class="opened">${filesOf(l).length ? filesOf(l).map(f => `<div>• ${esc(f)}</div>`).join("") : "—"}</div>` });
+    C.push({ h: "Opens", v: l => l.gates[LTAB] || filesOf(l).length || "", td: l => `<b>${l.gates[LTAB] || filesOf(l).length || "—"}</b>` });
+    C.push({ h: "Last opened", v: l => l.lastAt ? l.lastAt.toLocaleString("en-IN") : "", td: l => fmt(l.lastAt) });
+  }
+  if (LTAB === "all") C.push({ h: "Sections", v: l => l.secs.map(k => GATE_NAME[k]).join(", "), td: l => `<div class="secs">${l.secs.map(k => `<span>${esc(GATE_NAME[k])}</span>`).join("")}</div>` });
+  if (LTAB === "all" || LTAB === "contact") C.push({ h: "Message", v: l => l.msg || "", td: l => `<div style="max-width:260px;white-space:normal">${esc(l.msg).slice(0, 300) || "—"}</div>` });
+  C.push({ h: "Came from", v: l => l.channel + (l.utm ? " · " + l.utm : ""), td: l => `${esc(l.channel)}${l.utm ? `<div class="muted" style="font-size:11px">${esc(l.utm)}</div>` : ""}` });
+  C.push({ h: "Status", v: l => l.status, edit: "status" }, { h: "Assigned to", v: l => l.assignee, edit: "assignee" }, { h: "Notes", v: l => l.notes, edit: "notes" });
+  return C;
+}
+function renderTabs() {
+  $("#ld-tabs").innerHTML = GATES.filter(g => g.k !== "untracked" || LEADS.some(l => inTab(l, "untracked"))).map(g =>
+    `<button class="ltab ${g.k === LTAB ? "on" : ""}" role="tab" aria-selected="${g.k === LTAB}" data-g="${g.k}" type="button">${esc(g.name)}<span class="n">${LEADS.filter(l => inTab(l, g.k)).length}</span></button>`).join("");
+}
+function renderSummary(rows) {
+  const g = GATES.find(x => x.k === LTAB);
+  const top = arr => { const c = {}; arr.filter(Boolean).forEach(v => c[v] = (c[v] || 0) + 1); const e = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return e ? `${e[0]} <span class="muted" style="font-size:13px">(${e[1]})</span>` : "—"; };
+  const week = rows.filter(l => tabDate(l) && Date.now() - tabDate(l) < 7 * 864e5).length;
+  let html = `<div class="about">${esc(g.about)}</div>
+    <div class="m"><div class="k">In this list</div><div class="v">${rows.length}</div></div>
+    <div class="m"><div class="k">Last 7 days</div><div class="v">${week}</div></div>
+    <div class="m"><div class="k">Top class</div><div class="v">${top(rows.map(l => l.cls))}</div></div>
+    <div class="m"><div class="k">Top source</div><div class="v">${top(rows.map(l => l.channel))}</div></div>`;
+  if (LTAB === "study" || LTAB === "resources") {
+    const c = {}; rows.forEach(l => filesOf(l).forEach(f => c[f] = (c[f] || 0) + 1));
+    const list = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    html += `<div class="m wide"><div class="k">Most opened files (students)</div>${list.length ? `<div class="files">${list.map(([f, n]) => `<span>${esc(f)}<b>${n}</b></span>`).join("")}</div>` : `<div class="muted" style="margin-top:6px;font-size:13px">No files opened yet in this period.</div>`}</div>`;
+  }
+  $("#ld-sum").innerHTML = html;
 }
 function renderLeads() {
   fillFilter($("#f-status"), STATUSES, "Any status");
   fillFilter($("#f-channel"), LEADS.map(l => l.channel), "Any source");
   fillFilter($("#f-class"), LEADS.map(l => l.cls), "Any class");
-  const rows = filteredLeads();
+  renderTabs();
+  const rows = filteredLeads(), C = columns();
+  renderSummary(rows);
   $("#ld-count").textContent = `${rows.length} shown · ${LEADS.length} total`;
+  $("#x-head").textContent = `Download “${GATE_NAME[LTAB]}” · ${rows.length} rows`;
   const canEdit = !!ME.role;
-  $("#ld-body").innerHTML = rows.length ? rows.slice(0, 600).map(l => `<tr data-k="${l.col}/${l.id}">
-    <td>${fmt(l.date)}</td><td>${esc(l.name) || "—"}</td>
-    <td>${l.phone ? `<a href="https://wa.me/91${esc(String(l.phone).replace(/\D/g, "").slice(-10))}" target="_blank" rel="noopener">${esc(l.phone)}</a>` : "—"}</td>
-    <td>${esc(l.email) || "—"}</td><td>${esc(l.cls) || "—"}</td><td>${esc(l.channel)}${l.utm ? `<div class="muted" style="font-size:11px">${esc(l.utm)}</div>` : ""}</td>
-    <td>${esc(l.type)}</td><td style="max-width:260px;white-space:normal">${esc(l.msg).slice(0, 300) || "—"}</td>
-    <td><select class="in pill st-${esc(l.status)}" data-f="status" ${canEdit ? "" : "disabled"}>${STATUSES.map(s => `<option ${s === l.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
-    <td><input class="in" data-f="assignee" value="${esc(l.assignee)}" placeholder="Name" style="min-width:110px"></td>
-    <td><input class="in" data-f="notes" value="${esc(l.notes)}" placeholder="Add note" style="min-width:160px"></td></tr>`).join("")
-    : `<tr><td colspan="11" class="empty">No leads match these filters.</td></tr>`;
+  $("#ld-head").innerHTML = `<tr>${C.map(c => `<th>${esc(c.h)}</th>`).join("")}</tr>`;
+  const cell = (c, l) => c.edit === "status" ? `<td><select class="in pill st-${esc(l.status)}" data-f="status" ${canEdit ? "" : "disabled"}>${STATUSES.map(s => `<option ${s === l.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>`
+    : c.edit === "assignee" ? `<td><input class="in" data-f="assignee" value="${esc(l.assignee)}" placeholder="Name" style="min-width:110px"></td>`
+    : c.edit === "notes" ? `<td><input class="in" data-f="notes" value="${esc(l.notes)}" placeholder="Add note" style="min-width:160px"></td>`
+    : `<td>${c.td(l)}</td>`;
+  $("#ld-body").innerHTML = rows.length ? rows.slice(0, 600).map(l => `<tr data-k="${l.col}/${l.id}">${C.map(c => cell(c, l)).join("")}</tr>`).join("")
+    : `<tr><td colspan="${C.length}" class="empty">No leads in “${esc(GATE_NAME[LTAB])}” for these filters.${LTAB !== "all" && LTAB !== "untracked" ? " New sign-ups will show up here." : ""}</td></tr>`;
 }
-["#f-q", "#f-type", "#f-status", "#f-channel", "#f-class", "#f-range"].forEach(s => $(s).addEventListener("input", renderLeads));
+$("#ld-tabs").addEventListener("click", e => { const b = e.target.closest(".ltab"); if (!b) return; LTAB = b.dataset.g; renderLeads(); b.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+["#f-q", "#f-status", "#f-channel", "#f-class", "#f-range"].forEach(s => $(s).addEventListener("input", renderLeads));
 $("#ld-body").addEventListener("change", async e => {
   const el = e.target.closest("[data-f]"); if (!el) return;
   const tr = el.closest("tr"), [col, id] = tr.dataset.k.split("/"), f = el.dataset.f;
@@ -313,16 +428,84 @@ $("#ld-body").addEventListener("change", async e => {
     toast("Saved");
   } catch (err) { toast("Not saved: " + err.code, true); }
 });
+
+/* ---------- downloads: Excel, PDF, Word, CSV (libraries load only when used) ---------- */
+function downloadBlob(name, blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 function downloadCSV(name, header, rows) {
   const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const csv = "﻿" + [header.map(q).join(","), ...rows.map(r => r.map(q).join(","))].join("\r\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  downloadBlob(name, new Blob(["\ufeff" + [header.map(q).join(","), ...rows.map(r => r.map(q).join(","))].join("\r\n")], { type: "text/csv;charset=utf-8" }));
 }
-$("#btn-export").onclick = () => {
-  const rows = filteredLeads();
-  downloadCSV(`padhle-leads-${dayKey(new Date())}.csv`, ["Date", "Name", "Phone", "Email", "Class", "Came from", "Campaign", "Form", "Message", "Status", "Assigned to", "Notes"],
-    rows.map(l => [l.date ? l.date.toLocaleString("en-IN") : "", l.name, l.phone, l.email, l.cls, l.channel, l.utm, l.type, l.msg, l.status, l.assignee, l.notes]));
-};
+const LIBS = {};
+function loadScript(src) { return LIBS[src] || (LIBS[src] = new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { delete LIBS[src]; no(new Error("load " + src)); }; document.head.appendChild(s); })); }
+function exportTable() {
+  const C = columns(), rows = filteredLeads();
+  return { head: C.map(c => c.h), body: rows.map(l => C.map(c => String(c.v(l) ?? ""))), title: `Padhle India — ${GATE_NAME[LTAB]}`,
+    sub: `${rows.length} leads · ${$("#f-range").selectedOptions[0].text}${$("#f-q").value ? " · search “" + $("#f-q").value + "”" : ""} · downloaded ${new Date().toLocaleString("en-IN")}`,
+    file: `padhle-leads-${GATE_NAME[LTAB].toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${dayKey(new Date())}` };
+}
+async function exportXLSX(t) {
+  await loadScript("/vendor/xlsx.full.min.js");
+  const ws = XLSX.utils.aoa_to_sheet([t.head, ...t.body]);
+  ws["!cols"] = t.head.map((h, i) => ({ wch: Math.min(48, Math.max(h.length + 2, ...t.body.slice(0, 300).map(r => (r[i] || "").length + 2))) }));
+  ws["!autofilter"] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: t.body.length, c: t.head.length - 1 } }) };
+  ws["!freeze"] = { xSplit: 0, ySplit: 1 };
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, GATE_NAME[LTAB].slice(0, 31));
+  XLSX.writeFile(wb, t.file + ".xlsx", { compression: true });
+}
+async function exportPDF(t) {
+  /* jsPDF's built-in fonts can't draw Hindi letters; if any row has them, use the browser's own PDF (print) instead */
+  if (/[\u0900-\u097F\u0980-\u0DFF]/.test(JSON.stringify(t.body))) return printPDF(t);
+  await loadScript("/vendor/jspdf.umd.min.js"); await loadScript("/vendor/jspdf.autotable.min.js");
+  const { jsPDF } = window.jspdf, pdf = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
+  const clean = v => String(v).replace(/[^\x09\x0A\x0D\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u20B9]/g, "");
+  pdf.setFont("helvetica", "bold"); pdf.setFontSize(16); pdf.setTextColor(20, 30, 26); pdf.text(clean(t.title), 36, 40);
+  pdf.setFont("helvetica", "normal"); pdf.setFontSize(9); pdf.setTextColor(110, 120, 115); pdf.text(clean(t.sub), 36, 56);
+  pdf.autoTable({ head: [t.head.map(clean)], body: t.body.map(r => r.map(clean)), startY: 70, margin: { left: 36, right: 36 },
+    styles: { fontSize: 8, cellPadding: 4, overflow: "linebreak", valign: "top" }, headStyles: { fillColor: [242, 169, 59], textColor: [26, 18, 6], fontStyle: "bold" },
+    alternateRowStyles: { fillColor: [247, 245, 240] },
+    didDrawPage: d => { pdf.setFontSize(8); pdf.setTextColor(150); pdf.text(`padhleindia.com · page ${pdf.internal.getNumberOfPages()}`, pdf.internal.pageSize.getWidth() - 36, pdf.internal.pageSize.getHeight() - 18, { align: "right" }); } });
+  pdf.save(t.file + ".pdf");
+}
+function printPDF(t) {
+  const f = document.createElement("iframe"); f.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0"; document.body.appendChild(f);
+  f.contentDocument.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(t.file)}</title><style>@page{size:A4 landscape;margin:12mm}body{font:10px/1.4 system-ui,'Noto Sans Devanagari',sans-serif;color:#141e1a}h1{font-size:16px;margin:0}p{color:#6e7873;margin:4px 0 10px}table{width:100%;border-collapse:collapse}th{background:#F2A93B;text-align:left}th,td{padding:4px 5px;border-bottom:1px solid #ddd;vertical-align:top}tr:nth-child(even) td{background:#f7f5f0}</style></head><body><h1>${esc(t.title)}</h1><p>${esc(t.sub)}</p><table><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.body.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></body></html>`);
+  f.contentDocument.close();
+  setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 2000); }, 300);
+  toast("Choose “Save as PDF” in the print window");
+}
+async function exportDOCX(t) {
+  await loadScript("/vendor/docx.iife.js");
+  const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType, PageOrientation } = window.docx;
+  const cell = (txt, head) => new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: txt || "", bold: !!head, size: 16, font: "Calibri" })] })],
+    shading: head ? { type: ShadingType.CLEAR, color: "auto", fill: "F2A93B" } : undefined, margins: { top: 40, bottom: 40, left: 60, right: 60 } });
+  const table = new Table({ width: { size: 100, type: WidthType.PERCENTAGE },
+    rows: [new TableRow({ tableHeader: true, children: t.head.map(h => cell(h, true)) }), ...t.body.map(r => new TableRow({ children: r.map(c => cell(c)) }))] });
+  const d = new Document({ sections: [{ properties: { page: { size: { orientation: PageOrientation.LANDSCAPE }, margin: { top: 720, bottom: 720, left: 720, right: 720 } } },
+    children: [new Paragraph({ children: [new TextRun({ text: t.title, bold: true, size: 32, font: "Calibri" })] }),
+      new Paragraph({ spacing: { after: 200 }, children: [new TextRun({ text: t.sub, size: 18, color: "6E7873", font: "Calibri" })] }), table] }] });
+  downloadBlob(t.file + ".docx", await Packer.toBlob(d));
+}
+const menu = $("#x-menu"), xbtn = $("#btn-export");
+const setMenu = open => { menu.hidden = !open; xbtn.setAttribute("aria-expanded", open); };
+xbtn.onclick = e => { e.stopPropagation(); setMenu(menu.hidden); };
+document.addEventListener("click", e => { if (!e.target.closest(".xwrap")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+menu.addEventListener("click", async e => {
+  const b = e.target.closest("[data-x]"); if (!b) return;
+  setMenu(false);
+  const t = exportTable();
+  if (!t.body.length) return toast("Nothing to download in this list", true);
+  const kind = b.dataset.x, label = xbtn.innerHTML;
+  xbtn.disabled = true; xbtn.textContent = "Preparing…";
+  try {
+    if (kind === "xlsx") await exportXLSX(t);
+    else if (kind === "pdf") await exportPDF(t);
+    else if (kind === "docx") await exportDOCX(t);
+    else downloadCSV(t.file + ".csv", t.head, t.body);
+    if (kind !== "pdf" || !/[\u0900-\u097F]/.test(JSON.stringify(t.body))) toast(`Downloaded ${t.body.length} rows`);
+  } catch (err) { console.error(err); toast("Download failed — please try again", true); }
+  finally { xbtn.disabled = false; xbtn.innerHTML = label; }
+});
 
 /* ------------------------------ OVERVIEW ------------------------------ */
 function barList(el, counts) {

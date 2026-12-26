@@ -3324,7 +3324,7 @@ transform-origin: center center;
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, increment, arrayUnion, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         // -- FIREBASE CONFIG --
         const firebaseConfig = {
@@ -3362,6 +3362,17 @@ transform-origin: center center;
         let currentUser = null;
         let userPhoneVerified = false;
         let pendingAction = null;
+        /* Which login wall the student came through (admin → Leads tabs).
+           notes = hero "free notes" form, resources = Resources cards,
+           contact = contact form, signin = plain sign-in, study = /studymaterial */
+        let pendingGate = null;
+        function trackGate(g, item) {
+            if (!currentUser) return;
+            const it = String(item || '').trim().slice(0, 120);
+            const upd = { ['gates.' + g]: increment(1), lastAt: serverTimestamp() };
+            if (it) { upd.opened = arrayUnion(g + ':' + it); upd.lastItem = it; }
+            updateDoc(doc(db, "Users", currentUser.uid), upd).catch(() => {});
+        }
         let activeTargetClass = '10'; // Default Onboarding Tab state
 
         const authModal = document.getElementById('auth-modal');
@@ -3508,6 +3519,7 @@ transform-origin: center center;
                     lucide.createIcons();
 
                     try {
+                        trackGate('notes', activeTargetClass ? ('Class ' + activeTargetClass) : '');
                         await addDoc(collection(db, "Leads_Onboarding"), {
                             ...((window.__piSource && window.__piSource()) || {}),
                             whatsapp: phoneVal,
@@ -3532,7 +3544,7 @@ transform-origin: center center;
                     // step never asks for the same number twice
                     window.__piHeroPhone = phoneVal;
                     window.__piHeroClass = activeTargetClass;
-                    showAuthModal(processLead);
+                    showAuthModal(processLead, 'notes');
                 }
             });
         }
@@ -3845,8 +3857,9 @@ transform-origin: center center;
             }
         }
 
-        function showAuthModal(action) {
+        function showAuthModal(action, gate, item) {
             pendingAction = action;
+            pendingGate = { g: gate || 'signin', item: String(item || '').slice(0, 120) };
             authModal.classList.remove('opacity-0', 'pointer-events-none');
             document.body.style.overflow = 'hidden';
             if (currentUser && !userPhoneVerified) {
@@ -3914,8 +3927,11 @@ transform-origin: center center;
                             email: currentUser.email,
                             studentClass: classVal,
                             phoneNumber: phoneVal,
+                            gate: (pendingGate && pendingGate.g) || 'signin',
+                            gateItem: (pendingGate && pendingGate.item) || '',
                             joinedAt: new Date()
                         }, { merge: true });
+                        if (!pendingAction) trackGate((pendingGate && pendingGate.g) || 'signin');
 
                         userPhoneVerified = true;
                         closeAuthModal();
@@ -3936,12 +3952,15 @@ transform-origin: center center;
             link.addEventListener('click', (e) => {
                 e.preventDefault();
                 const targetUrl = link.getAttribute('href');
-                const action = () => window.open(targetUrl, '_blank');
-                
+                const card = link.closest('[data-cms-id]');
+                const tEl = card && card.querySelector('[data-cms="title"]');
+                const title = ((tEl && tEl.textContent) || link.textContent || '').trim();
+                const action = () => { trackGate('resources', title); window.open(targetUrl, '_blank'); };
+
                 if (currentUser && userPhoneVerified) {
                     action();
                 } else {
-                    showAuthModal(action);
+                    showAuthModal(action, 'resources', title);
                 }
             });
         });
@@ -3977,6 +3996,7 @@ transform-origin: center center;
                     lucide.createIcons();
 
                     try {
+                        trackGate('contact');
                         await addDoc(collection(db, "Contact_Messages"), {
                             ...((window.__piSource && window.__piSource()) || {}),
                             name: name,
@@ -3998,7 +4018,7 @@ transform-origin: center center;
                 if (currentUser && userPhoneVerified) {
                     submitAction();
                 } else {
-                    showAuthModal(submitAction);
+                    showAuthModal(submitAction, 'contact');
                 }
             });
         }
