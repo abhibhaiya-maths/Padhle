@@ -39,7 +39,7 @@ button,input,select{font:inherit;color:inherit}
 .band{position:fixed;inset:0 0 auto 0;height:86px;z-index:40;background:rgba(5,16,12,.5);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border-bottom:1px solid rgba(236,240,236,.06);opacity:0;transition:opacity .25s}
 .scrolled .band{opacity:1}
 nav.top{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:calc(100% - 24px);max-width:1240px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(8,22,17,.62);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 50px -24px rgba(0,0,0,.85)}
-nav.top img{height:38px;display:block}
+nav.top img{height:38px;width:auto;max-width:52vw;display:block}
 .navlinks{display:none;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid rgba(236,240,236,.08)}
 .navlinks a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;font:600 13.5px/1 Inter,sans-serif;color:#C3D0C8}
 .navlinks a:hover{color:#fff}
@@ -57,6 +57,9 @@ nav.top img{height:38px;display:block}
 /* hero */
 header.hero{position:relative;padding:128px 0 28px;overflow:hidden}
 header.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(236,240,236,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(236,240,236,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,#000 25%,transparent 75%);pointer-events:none}
+.back{display:flex;width:max-content;align-items:center;gap:8px;margin-bottom:18px;padding:8px 14px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.04);font-size:13px;font-weight:600;color:#C9D4CD}
+.back svg{width:16px;height:16px}
+.back:hover{border-color:rgba(242,169,59,.6);color:#fff}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
 .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--signal)}
 .hero-grid{position:relative;display:grid;gap:20px;align-items:end}
@@ -139,6 +142,7 @@ footer a{color:var(--signal)}
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
+      <a href="/" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to Home</a>
       <span class="eyebrow">Free Study Material</span>
       <h1>Board Exam <span>Study Material</span></h1>
     </div>
@@ -317,6 +321,20 @@ onAuthStateChanged(auth, async user => {
 });
 
 window.addEventListener("scroll", () => document.documentElement.classList.toggle("scrolled", scrollY > 20), { passive: true });
+
+/* Arrived from outside (YouTube description, WhatsApp, Telegram…)? Then the browser's Back
+   button should land on the Padhle India home page, not leave the site. */
+(function () {
+  let sameSite = false;
+  try { sameSite = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
+  if (sameSite || (history.state && history.state.piHome)) return;
+  try {
+    const here = location.pathname + location.search + location.hash;
+    history.replaceState({ piHome: true }, "", "/");
+    history.pushState({ piStudy: true }, "", here);
+    window.addEventListener("popstate", () => { if (location.pathname === "/" || location.pathname === "/index.html") location.replace("/"); });
+  } catch (e) {}
+})();
 loadTiles();
 </script>
 </body>
