@@ -44,6 +44,11 @@ service cloud.firestore {
       allow update: if ownProfile(uid) || (isAdmin() && onlyLeadMeta());
       allow delete: if isEditor();
     }
+    match /Export_Log/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.keys().hasOnly(['tab', 'from', 'to', 'rows', 'format', 'filtered', 'note', 'by', 'at']) && request.resource.data.by == email() && shortStr(request.resource.data.tab, 20) && optStr(request.resource.data, 'note', 200);
+      allow update, delete: if isOwner();
+    }
     match /Chat_Logs/{id} {
       allow create: if chatOk(request.resource.data);
       allow read: if isAdmin();
