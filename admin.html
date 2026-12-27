@@ -129,6 +129,21 @@ td .in{min-height:32px;padding:4px 8px;font-size:12px;border-radius:9px}
 .files span b{margin-left:6px;color:var(--signal);font-family:'JetBrains Mono',monospace}
 .secs{display:flex;flex-wrap:wrap;gap:4px}
 .secs span{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--edge);color:#cfd8d3;white-space:nowrap}
+.drange{display:flex;gap:8px;flex-wrap:wrap}
+.drange[hidden]{display:none}
+.drange label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);font-weight:600}
+.drange input{min-width:150px;color-scheme:dark}
+.dlbar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;border:1px dashed rgba(242,169,59,.35);background:rgba(242,169,59,.05);font-size:13.5px}
+.dlbar .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(242,169,59,.15);color:var(--signal);flex:none;font-weight:800}
+.dlbar .tx{flex:1 1 260px;line-height:1.5}
+.dlbar .tx b{color:#fff}
+.dlbar .nw{color:var(--green);font-weight:700}
+.dlbar .btn{min-height:34px;padding:0 12px;font-size:13px}
+.dlhist{padding:6px 0;overflow-x:auto}
+.dlhist[hidden]{display:none}
+.dlhist table{min-width:760px}
+.dlhist td,.dlhist th{padding:9px 14px}
+.sent{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;color:#9fb1a8;border:1px solid var(--edge)}
 .opened{min-width:220px;max-width:300px;white-space:normal;font-size:12.5px;line-height:1.45}
 .opened div{padding:1px 0}
 #v-leads table{min-width:1180px}
@@ -204,13 +219,16 @@ td .in{min-height:32px;padding:4px 8px;font-size:12px;border-radius:9px}
           </div>
         </div></div>
       <div class="ltabs" id="ld-tabs" role="tablist" aria-label="Login wall sections"></div>
+      <div class="dlbar" id="ld-dl"></div>
+      <div class="dlhist glass" id="ld-hist" hidden></div>
       <div class="lsum" id="ld-sum"></div>
       <div class="filters">
         <input class="in" id="f-q" type="search" placeholder="Search name, phone, email, file, message…" style="flex:1 1 220px">
         <select class="in" id="f-status"><option value="">Any status</option></select>
         <select class="in" id="f-channel"><option value="">Any source</option></select>
         <select class="in" id="f-class"><option value="">Any class</option></select>
-        <select class="in" id="f-range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option></select>
+        <select class="in" id="f-range"><option value="new">New since last download</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option><option value="custom">Choose dates…</option></select>
+        <span class="drange" id="f-custom" hidden><label>From <input class="in" type="date" id="f-from"></label><label>To <input class="in" type="date" id="f-to"></label></span>
       </div>
       <div class="tablewrap"><table><thead id="ld-head"></thead><tbody id="ld-body"></tbody></table></div>
     </section>
@@ -256,7 +274,7 @@ td .in{min-height:32px;padding:4px 8px;font-size:12px;border-radius:9px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, collection, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, query, orderBy, limit, where, Timestamp, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, addDoc, query, orderBy, limit, where, Timestamp, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 const OWNER = "raiabhinaykumar@gmail.com";
 const app = initializeApp({ apiKey: "AIzaSyDOIDBbvA0zLmCCyxjWE7vi1TjQi7hDjh0", authDomain: "padhle-india.firebaseapp.com", projectId: "padhle-india" });
@@ -335,6 +353,63 @@ const SRC_COLS = [
     } },
   { col: "Contact_Messages", type: "Contact form", ts: "timestamp", map: d => ({ name: d.name, phone: d.phone, email: d.email, cls: "", msg: d.message, secs: ["contact"] }) }
 ];
+/* ---------- download history: which section & dates were already handed to the team ---------- */
+let EXPORTS = [];
+const LS_KEY = "pi_export_log";
+const lsGet = () => { try { return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch (e) { return []; } };
+async function loadExports() {
+  let list = [];
+  try {
+    const snap = await getDocs(query(collection(db, "Export_Log"), orderBy("at", "desc"), limit(300)));
+    snap.forEach(d => { const x = d.data(); list.push({ ...x, id: d.id, at: toDate(x.at) || new Date(), from: toDate(x.from), to: toDate(x.to) }); });
+  } catch (e) { console.warn("Export_Log", e.code); }
+  const local = lsGet().map(x => ({ ...x, at: new Date(x.at), from: x.from ? new Date(x.from) : null, to: new Date(x.to), local: true }));
+  EXPORTS = [...list, ...local].sort((a, b) => b.at - a.at);
+}
+/* the latest download that covered everyone in this tab (no status/class/source/search filter) */
+const lastExport = (k = LTAB) => EXPORTS.find(e => !e.filtered && (e.tab === k || e.tab === "all"));
+const wasSent = (l, k = LTAB) => l.date && EXPORTS.some(e => !e.filtered && (e.tab === k || e.tab === "all" || (k === "all" && false)) && (!e.from || +l.date >= +e.from) && +l.date <= +e.to && (e.tab === "all" || inTab(l, e.tab)));
+function currentRange() {
+  const v = $("#f-range").value, now = new Date();
+  if (v === "new") { const e = lastExport(); return { from: e ? e.to : null, to: null, label: e ? "New since last download (" + e.to.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) + ")" : "All time (no download yet)" , excl: true }; }
+  if (v === "custom") {
+    const f = $("#f-from").value, t = $("#f-to").value;
+    return { from: f ? new Date(f + "T00:00:00") : null, to: t ? new Date(t + "T23:59:59.999") : null, label: (f ? new Date(f).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "start") + " → " + (t ? new Date(t).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "today") };
+  }
+  const n = +v; return { from: n ? new Date(now - n * 864e5) : null, to: null, label: $("#f-range").selectedOptions[0].text };
+}
+const extraFilters = () => !!($("#f-q").value.trim() || $("#f-status").value || $("#f-channel").value || $("#f-class").value);
+const fmtD = d => d ? d.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "start";
+function renderDlBar() {
+  const e = lastExport(), k = LTAB;
+  const newer = LEADS.filter(l => inTab(l) && l.date && (!e || +l.date > +e.to)).length;
+  $("#ld-dl").innerHTML = e
+    ? `<span class="ic">✓</span><div class="tx">Last download of <b>${esc(GATE_NAME[e.tab])}</b>: leads from <b>${fmtD(e.from)}</b> to <b>${fmtD(e.to)}</b> · ${e.rows} rows · ${esc(e.by || "")}${e.local ? " (this device)" : ""}<br><span class="nw">${newer} new lead${newer === 1 ? "" : "s"} since then</span></div>
+       <button class="btn primary" type="button" data-dl="new">Show only new</button><button class="btn" type="button" data-dl="hist">History</button>`
+    : `<span class="ic">⤓</span><div class="tx">“${esc(GATE_NAME[k])}” has not been downloaded yet. After your first download, the next one can pick up <b>only the new leads</b>, so the team never gets the same names twice.</div>${EXPORTS.length ? '<button class="btn" type="button" data-dl="hist">History</button>' : ""}`;
+}
+function renderHistory() {
+  const h = $("#ld-hist");
+  h.innerHTML = EXPORTS.length ? `<table><thead><tr><th>Downloaded on</th><th>Section</th><th>Leads from</th><th>Leads to</th><th>Rows</th><th>Format</th><th>Filters</th><th>By</th></tr></thead><tbody>${EXPORTS.slice(0, 60).map(e => `<tr><td>${fmtD(e.at)}</td><td>${esc(GATE_NAME[e.tab] || e.tab)}</td><td>${fmtD(e.from)}</td><td>${fmtD(e.to)}</td><td>${e.rows}</td><td>${esc(String(e.format || "").toUpperCase())}</td><td>${e.filtered ? esc(e.note || "Yes") : "—"}</td><td>${esc(e.by || "")}${e.local ? " · this device" : ""}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">No downloads yet.</div>`;
+}
+$("#ld-dl").addEventListener("click", e => {
+  const b = e.target.closest("[data-dl]"); if (!b) return;
+  if (b.dataset.dl === "new") { $("#f-range").value = "new"; $("#f-custom").hidden = true; renderLeads(); }
+  else { const h = $("#ld-hist"); h.hidden = !h.hidden; if (!h.hidden) renderHistory(); }
+});
+async function logExport(t, format) {
+  const r = currentRange();
+  const dates = t.rows.map(l => l.date).filter(Boolean).map(Number);
+  const rec = { tab: LTAB, from: r.from || (dates.length ? new Date(Math.min(...dates)) : null), to: r.to && +r.to < Date.now() ? r.to : new Date(),
+    rows: t.body.length, format, filtered: extraFilters(), note: extraFilters() ? [$("#f-status").value, $("#f-channel").value, $("#f-class").value, $("#f-q").value.trim()].filter(Boolean).join(", ").slice(0, 200) : "", by: ME.email };
+  try {
+    await addDoc(collection(db, "Export_Log"), { ...rec, from: rec.from ? Timestamp.fromDate(rec.from) : null, to: Timestamp.fromDate(rec.to), at: serverTimestamp() });
+  } catch (e) {
+    const l = lsGet(); l.unshift({ ...rec, from: rec.from ? +rec.from : null, to: +rec.to, at: Date.now() }); try { localStorage.setItem(LS_KEY, JSON.stringify(l.slice(0, 300))); } catch (_) {}
+    console.warn("Export_Log write", e.code);
+  }
+  await loadExports(); renderLeads();
+}
 async function loadLeads() {
   const out = [];
   await Promise.all(SRC_COLS.map(async s => {
@@ -350,18 +425,18 @@ function fillFilter(sel, values, label) {
 }
 const inTab = (l, k = LTAB) => k === "all" || l.secs.includes(k);
 /* the date that matters inside a tab: last file opened for file walls, else when they joined */
-const tabDate = l => ((LTAB === "study" || LTAB === "resources") && l.lastAt) || l.date;
+/* range filters use the date the lead first came in, so a downloaded lead never shows up as new again */
+const tabDate = l => l.date;
 function filteredLeads() {
-  const q = $("#f-q").value.trim().toLowerCase(), st = $("#f-status").value, ch = $("#f-channel").value, cl = $("#f-class").value, r = +$("#f-range").value;
-  const since = r ? Date.now() - r * 864e5 : 0;
+  const q = $("#f-q").value.trim().toLowerCase(), st = $("#f-status").value, ch = $("#f-channel").value, cl = $("#f-class").value, R = currentRange();
   return LEADS.filter(l => inTab(l) && (!st || l.status === st) && (!ch || l.channel === ch) && (!cl || (l.cls || "") === cl)
-    && (!since || (tabDate(l) && +tabDate(l) >= since))
+    && (!R.from || (l.date && (R.excl ? +l.date > +R.from : +l.date >= +R.from))) && (!R.to || (l.date && +l.date <= +R.to))
     && (!q || [l.name, l.phone, l.email, l.msg, l.notes, filesOf(l, "all").join(" ")].join(" ").toLowerCase().includes(q)));
 }
 /* Columns change with the tab. Each column: label, value for export, cell HTML. */
 function columns() {
   const C = [
-    { h: "Date", v: l => l.date ? l.date.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "", td: l => fmt(l.date) },
+    { h: "Date", v: l => l.date ? l.date.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "", td: l => fmt(l.date) + (wasSent(l) ? `<br><span class="sent">✓ Downloaded</span>` : "") },
     { h: "Name", v: l => l.name || "", td: l => esc(l.name) || "—" },
     { h: "Phone", v: l => l.phone || "", td: l => l.phone ? `<a href="https://wa.me/91${esc(String(l.phone).replace(/\D/g, "").slice(-10))}" target="_blank" rel="noopener">${esc(l.phone)}</a>` : "—" },
     { h: "Email", v: l => l.email || "", td: l => esc(l.email) || "—" },
@@ -403,6 +478,7 @@ function renderLeads() {
   fillFilter($("#f-channel"), LEADS.map(l => l.channel), "Any source");
   fillFilter($("#f-class"), LEADS.map(l => l.cls), "Any class");
   renderTabs();
+  renderDlBar(); if (!$("#ld-hist").hidden) renderHistory();
   const rows = filteredLeads(), C = columns();
   renderSummary(rows);
   $("#ld-count").textContent = `${rows.length} shown · ${LEADS.length} total`;
@@ -417,7 +493,12 @@ function renderLeads() {
     : `<tr><td colspan="${C.length}" class="empty">No leads in “${esc(GATE_NAME[LTAB])}” for these filters.${LTAB !== "all" && LTAB !== "untracked" ? " New sign-ups will show up here." : ""}</td></tr>`;
 }
 $("#ld-tabs").addEventListener("click", e => { const b = e.target.closest(".ltab"); if (!b) return; LTAB = b.dataset.g; renderLeads(); b.scrollIntoView({ block: "nearest", inline: "nearest" }); });
-["#f-q", "#f-status", "#f-channel", "#f-class", "#f-range"].forEach(s => $(s).addEventListener("input", renderLeads));
+["#f-q", "#f-status", "#f-channel", "#f-class", "#f-from", "#f-to"].forEach(s => $(s).addEventListener("input", renderLeads));
+$("#f-range").addEventListener("input", () => {
+  const c = $("#f-range").value === "custom"; $("#f-custom").hidden = !c;
+  if (c && !$("#f-from").value) { const e = lastExport(); const d = e ? e.to : new Date(Date.now() - 30 * 864e5); $("#f-from").value = new Date(+d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); $("#f-to").value = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+  renderLeads();
+});
 $("#ld-body").addEventListener("change", async e => {
   const el = e.target.closest("[data-f]"); if (!el) return;
   const tr = el.closest("tr"), [col, id] = tr.dataset.k.split("/"), f = el.dataset.f;
@@ -440,7 +521,7 @@ function loadScript(src) { return LIBS[src] || (LIBS[src] = new Promise((ok, no)
 function exportTable() {
   const C = columns(), rows = filteredLeads();
   return { head: C.map(c => c.h), body: rows.map(l => C.map(c => String(c.v(l) ?? ""))), title: `Padhle India — ${GATE_NAME[LTAB]}`,
-    sub: `${rows.length} leads · ${$("#f-range").selectedOptions[0].text}${$("#f-q").value ? " · search “" + $("#f-q").value + "”" : ""} · downloaded ${new Date().toLocaleString("en-IN")}`,
+    rows, sub: `${rows.length} leads · ${currentRange().label}${$("#f-q").value ? " · search “" + $("#f-q").value + "”" : ""} · downloaded ${new Date().toLocaleString("en-IN")}`,
     file: `padhle-leads-${GATE_NAME[LTAB].toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${dayKey(new Date())}` };
 }
 async function exportXLSX(t) {
@@ -503,6 +584,7 @@ menu.addEventListener("click", async e => {
     else if (kind === "docx") await exportDOCX(t);
     else downloadCSV(t.file + ".csv", t.head, t.body);
     if (kind !== "pdf" || !/[\u0900-\u097F]/.test(JSON.stringify(t.body))) toast(`Downloaded ${t.body.length} rows`);
+    logExport(t, kind);
   } catch (err) { console.error(err); toast("Download failed — please try again", true); }
   finally { xbtn.disabled = false; xbtn.innerHTML = label; }
 });
@@ -543,7 +625,7 @@ function renderOverview() {
   barList($("#ov-channels"), ch); barList($("#ov-classes"), cl);
   $("#ov-updated").textContent = "Updated " + new Date().toLocaleTimeString("en-IN") + " · bars show last 30 days";
 }
-async function loadAll() { $("#ov-updated").textContent = "Loading…"; await loadLeads(); renderOverview(); renderLeads(); }
+async function loadAll() { $("#ov-updated").textContent = "Loading…"; await Promise.all([loadLeads(), loadExports()]); renderOverview(); renderLeads(); }
 
 /* ------------------------------ SITE CONTENT ------------------------------ */
 const SECTIONS = {
